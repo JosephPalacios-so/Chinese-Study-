@@ -1,0 +1,2644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 6 — Transcription (Characters, Pinyin &amp; English)</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-hover: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --pinyin: #0369a1;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --accent-soft: #dbeafe;
+      --danger-soft: #fee2e2;
+      --danger-text: #b91c1c;
+      --lang-bg: #ecfdf5;
+      --lang-text: #047857;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+
+      /* Tone Colors (Light) */
+      --tone-1: #dc2626; /* Red / Rojo */
+      --tone-2: #d97706; /* Amber / Ámbar */
+      --tone-3: #16a34a; /* Green / Verde */
+      --tone-4: #2563eb; /* Blue / Azul */
+      --tone-5: #64748b; /* Gray / Gris */
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f172a;
+        --surface: #1e293b;
+        --surface-hover: #263449;
+        --text: #f1f5f9;
+        --text-muted: #94a3b8;
+        --pinyin: #38bdf8;
+        --border: #334155;
+        --accent: #3b82f6;
+        --accent-soft: #1e3a5f;
+        --danger-soft: #451a1a;
+        --danger-text: #fca5a5;
+        --lang-bg: #064e3b;
+        --lang-text: #6ee7b7;
+        --shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+
+        /* Tone Colors (Dark) */
+        --tone-1: #f87171;
+        --tone-2: #fbbf24;
+        --tone-3: #4ade80;
+        --tone-4: #60a5fa;
+        --tone-5: #94a3b8;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 12px 20px;
+    }
+
+    .toolbar-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 12px;
+    }
+
+    .toolbar-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    button.toggle-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.88rem;
+      padding: 7px 13px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.05s ease;
+    }
+
+    button.toggle-btn:hover {
+      filter: brightness(0.96);
+    }
+
+    button.toggle-btn:active {
+      transform: scale(0.98);
+    }
+
+    button.toggle-btn.is-hidden {
+      background: var(--danger-soft);
+      color: var(--danger-text);
+      border-color: transparent;
+    }
+
+    button.toggle-btn.lang-btn {
+      background: var(--lang-bg);
+      color: var(--lang-text);
+      border-color: transparent;
+    }
+
+    .tone-legend {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      padding-top: 4px;
+      border-top: 1px dashed var(--border);
+    }
+
+    body:not(.show-colors) .tone-legend {
+      display: none;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 600;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      display: inline-block;
+    }
+
+    .dot.t1 { background: var(--tone-1); }
+    .dot.t2 { background: var(--tone-2); }
+    .dot.t3 { background: var(--tone-3); }
+    .dot.t4 { background: var(--tone-4); }
+    .dot.t5 { background: var(--tone-5); }
+
+    .hint {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      width: 100%;
+    }
+
+    main {
+      max-width: 920px;
+      margin: 24px auto 64px;
+      padding: 0 20px;
+    }
+
+    h1 {
+      font-size: 1.7rem;
+      margin: 0 0 8px;
+    }
+
+    h2 {
+      font-size: 1.3rem;
+      margin: 32px 0 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cards {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card {
+      display: flex;
+      gap: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      transition: background 0.15s ease;
+    }
+
+    .card:hover {
+      background: var(--surface-hover);
+    }
+
+    .card-left {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      min-width: 36px;
+    }
+
+    .num {
+      font-weight: 600;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      line-height: 1.2;
+    }
+
+    button.play-btn {
+      appearance: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-hover);
+      color: var(--accent);
+      font-size: 0.78rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      transition: background 0.15s ease, color 0.15s ease, transform 0.08s ease;
+    }
+
+    button.play-btn:hover {
+      background: var(--accent-soft);
+    }
+
+    button.play-btn.playing {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .zh {
+      font-size: 1.24rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    /* Vocabulary word underline */
+    .vocab-word {
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 5px;
+      text-decoration-color: var(--text-muted);
+    }
+
+    /* Tone colors when enabled */
+    body.show-colors .ch.t1 { color: var(--tone-1); }
+    body.show-colors .ch.t2 { color: var(--tone-2); }
+    body.show-colors .ch.t3 { color: var(--tone-3); }
+    body.show-colors .ch.t4 { color: var(--tone-4); }
+    body.show-colors .ch.t5 { color: var(--tone-5); }
+
+    .pinyin {
+      margin-top: 6px;
+      color: var(--pinyin);
+      font-style: italic;
+      font-size: 0.98rem;
+    }
+
+    .translation {
+      margin-top: 4px;
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    /* Active language visibility */
+    body.ui-en .lang-es { display: none; }
+    body.ui-es .lang-en { display: none; }
+
+    /* Global hide states */
+    body.hide-pinyin .pinyin,
+    body.hide-pinyin .pinyin-cell {
+      display: none;
+    }
+
+    body.hide-translation .translation,
+    body.hide-translation .translation-cell {
+      display: none;
+    }
+
+    /* Click a card to temporarily peek when globally hidden */
+    body.hide-pinyin .card.peek .pinyin {
+      display: block;
+    }
+    body.ui-en.hide-translation .card.peek .translation.lang-en,
+    body.ui-es.hide-translation .card.peek .translation.lang-es {
+      display: block;
+    }
+
+    body.hide-pinyin .card,
+    body.hide-translation .card {
+      cursor: pointer;
+    }
+
+    /* Vocabulary table */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    th, td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--surface-hover);
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .col-num {
+      width: 48px;
+      color: var(--text-muted);
+    }
+
+    .col-zh {
+      font-size: 1.14rem;
+      font-weight: 600;
+    }
+
+    .pinyin-cell {
+      color: var(--pinyin);
+      font-style: italic;
+    }
+
+    .translation-cell {
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body class="show-colors ui-en">
+  <header class="toolbar">
+    <div class="toolbar-inner">
+      <div class="toolbar-title" id="toolbar-title">Chapter 6 — Study Controls</div>
+      <div class="controls">
+        <button id="btn-lang" class="toggle-btn lang-btn" type="button" title="Switch language / Cambiar idioma">
+          Language: English
+        </button>
+        <button id="btn-colors" class="toggle-btn" type="button" aria-pressed="true">
+          Colors: ON
+        </button>
+        <button id="btn-pinyin" class="toggle-btn" type="button" aria-pressed="false">
+          Hide Pinyin
+        </button>
+        <button id="btn-trans" class="toggle-btn" type="button" aria-pressed="false">
+          Hide English
+        </button>
+        <button id="btn-speed" class="toggle-btn" type="button" title="Toggle audio playback speed">
+          Speed: 1.0x
+        </button>
+      </div>
+      <div class="tone-legend" id="tone-legend" aria-label="Tone color legend">
+        <span class="legend-item"><span class="dot t1"></span><span id="leg-1">1st Tone (ˉ) Red</span></span>
+        <span class="legend-item"><span class="dot t2"></span><span id="leg-2">2nd Tone (ˊ) Amber</span></span>
+        <span class="legend-item"><span class="dot t3"></span><span id="leg-3">3rd Tone (ˇ) Green</span></span>
+        <span class="legend-item"><span class="dot t4"></span><span id="leg-4">4th Tone (ˋ) Blue</span></span>
+        <span class="legend-item"><span class="dot t5"></span><span id="leg-5">Neutral Gray</span></span>
+      </div>
+      <div class="hint" id="study-hint" hidden>
+        Study mode active: click any sentence to show/hide its Pinyin or translation individually.
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <h1 id="page-heading">Chapter 6 — Transcription (Characters, Pinyin &amp; English)</h1>
+
+    <h2 id="story-heading">Story &amp; Dialogue</h2>
+    <section class="cards">
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">1.</div>
+          <button class="play-btn" type="button" data-audio="audio/001.mp3" aria-label="Play audio 1" title="Audio 001.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh"><span class="ch t1">星</span><span class="ch t1">期</span><span class="ch t4">六</span><span class="ch t3">早</span><span class="ch t5">上</span>，<span class="ch t1">天</span><span class="ch t4">气</span><span class="ch t3">很</span><span class="ch t3">好</span>。</div>
+          <div class="pinyin">Xīngqīliù zǎoshang, tiānqì hěn hǎo.</div>
+          <div class="translation lang-en">On Saturday morning, the weather was very nice.</div>
+          <div class="translation lang-es">El sábado por la mañana hacía muy buen tiempo.</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">2.</div>
+          <button class="play-btn" type="button" data-audio="audio/002.mp3" aria-label="Play audio 2" title="Audio 002.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh"><span class="ch t3">我</span><span class="ch t4">正</span><span class="ch t4">在</span><span class="ch t1">家</span><span class="ch t3">里</span><span class="ch t1">吃</span><span class="ch t3">早</span><span class="ch t4">饭</span>，<span class="ch t3">米</span><span class="ch t4">洛</span><span class="ch t4">坐</span><span class="ch t4">在</span><span class="ch t3">我</span><span class="ch t5">的</span><span class="ch t2">旁</span><span class="ch t1">边</span>。</div>
+          <div class="pinyin">Wǒ zhèngzài jiālǐ chī zǎofàn, Mǐluò zuò zài wǒ de pángbiān.</div>
+          <div class="translation lang-en">I was eating breakfast at home, and Miluo was sitting next to me.</div>
+          <div class="translation lang-es">Estaba desayunando en casa y Miluo estaba sentado a mi lado.</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">3.</div>
+          <button class="play-btn" type="button" data-audio="audio/003.mp3" aria-label="Play audio 3" title="Audio 003.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh"><span class="ch t3">我</span><span class="ch t3">打</span><span class="ch t1">开</span><span class="ch t1">冰</span><span class="ch t1">箱</span>，<span class="ch t2">没</span><span class="ch t3">有</span><span class="vocab-word"><span class="ch t1">鸡</span><span class="ch t4">蛋</span></span><span class="ch t5">了</span>，<span class="ch t2">没</span><span class="ch t3">有</span><span class="ch t2">牛</span><span class="ch t3">奶</span><span class="ch t5">了</span>，<span class="ch t2">连</span><span class="vocab-word"><span class="ch t2">苹</span><span class="ch t3">果</span></span><span class="ch t3">也</span><span class="ch t2">没</span><span class="ch t3">有</span><span class="ch t5">了</span>。</div>
+          <div class="pinyin">Wǒ dǎkāi bīngxiāng, méiyǒu jīdàn le, méiyǒu niúnǎi le, lián píngguǒ yě méiyǒu le.</div>
+          <div class="translation lang-en">I opened the fridge—there were no more eggs, no more milk, not even apples.</div>
+          <div class="translation lang-es">Abrí el refrigerador: ya no había huevos, ni leche, ni siquiera manzanas.</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">4.</div>
+          <button class="play-btn" type="button" data-audio="audio/004.mp3" aria-label="Play audio 4" title="Audio 004.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t3">米</span><span class="ch t4">洛</span>，<span class="ch t3">我</span><span class="ch t5">们</span><span class="ch t1">家</span><span class="ch t3">怎</span><span class="ch t5">么</span><span class="ch t2">什</span><span class="ch t5">么</span><span class="ch t1">都</span><span class="ch t2">没</span><span class="ch t3">有</span><span class="ch t5">了</span>？”</div>
+          <div class="pinyin">“Mǐluò, wǒmen jiā zěnme shénme dōu méiyǒu le?”</div>
+          <div class="translation lang-en">&quot;Miluo, how come we don&#x27;t have anything left at home?&quot;</div>
+          <div class="translation lang-es">«Miluo, ¿cómo es que ya no tenemos nada en casa?»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">5.</div>
+          <button class="play-btn" type="button" data-audio="audio/005.mp3" aria-label="Play audio 5" title="Audio 005.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh"><span class="ch t3">米</span><span class="ch t4">洛</span><span class="ch t4">看</span><span class="ch t5">着</span><span class="ch t3">我</span>，<span class="ch t4">叫</span><span class="ch t5">了</span><span class="ch t4">一</span><span class="ch t1">声</span>。</div>
+          <div class="pinyin">Mǐluò kànzhe wǒ, jiào le yì shēng.</div>
+          <div class="translation lang-en">Miluo looked at me and meowed.</div>
+          <div class="translation lang-es">Miluo me miró y maulló.</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">6.</div>
+          <button class="play-btn" type="button" data-audio="audio/006.mp3" aria-label="Play audio 6" title="Audio 006.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t3">好</span><span class="ch t5">吧</span>，<span class="ch t1">今</span><span class="ch t1">天</span><span class="ch t3">我</span><span class="ch t4">要</span><span class="ch t4">去</span><span class="vocab-word"><span class="ch t1">超</span><span class="ch t4">市</span></span><span class="ch t5">了</span>。”</div>
+          <div class="pinyin">“Hǎo ba, jīntiān wǒ yào qù chāoshì le.”</div>
+          <div class="translation lang-en">&quot;Okay, I have to go to the supermarket today.&quot;</div>
+          <div class="translation lang-es">«Bueno, hoy tengo que ir al supermercado.»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">7.</div>
+          <button class="play-btn" type="button" data-audio="audio/007.mp3" aria-label="Play audio 7" title="Audio 007.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh"><span class="ch t3">我</span><span class="ch t2">拿</span><span class="ch t3">起</span><span class="ch t3">手</span><span class="ch t1">机</span>，<span class="ch t3">给</span><span class="ch t3">凯</span><span class="ch t1">发</span><span class="ch t5">了</span><span class="ch t4">一</span><span class="ch t2">条</span><span class="ch t1">消</span><span class="ch t5">息</span>：</div>
+          <div class="pinyin">Wǒ náqǐ shǒujī, gěi Kǎi fā le yì tiáo xiāoxi:</div>
+          <div class="translation lang-en">I picked up my phone and sent Kai a message:</div>
+          <div class="translation lang-es">Tomé mi teléfono y le envié un mensaje a Kai:</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">8.</div>
+          <button class="play-btn" type="button" data-audio="audio/008.mp3" aria-label="Play audio 8" title="Audio 008.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t3">凯</span>，<span class="ch t3">早</span><span class="ch t5">上</span><span class="ch t3">好</span>！<span class="ch t3">你</span><span class="ch t1">今</span><span class="ch t1">天</span><span class="ch t3">有</span><span class="ch t2">时</span><span class="ch t1">间</span><span class="ch t5">吗</span>？<span class="ch t4">要</span><span class="ch t2">不</span><span class="ch t4">要</span><span class="ch t2">和</span><span class="ch t3">我</span><span class="ch t4">一</span><span class="ch t3">起</span><span class="ch t4">去</span><span class="vocab-word"><span class="ch t1">超</span><span class="ch t4">市</span></span>？”</div>
+          <div class="pinyin">“Kǎi, zǎoshang hǎo! Nǐ jīntiān yǒu shíjiān ma? Yào bú yào hé wǒ yìqǐ qù chāoshì?”</div>
+          <div class="translation lang-en">&quot;Kai, good morning! Do you have time today? Do you want to go to the supermarket with me?&quot;</div>
+          <div class="translation lang-es">«¡Kai, buenos días! ¿Tienes tiempo hoy? ¿Quieres ir al supermercado conmigo?»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">9.</div>
+          <button class="play-btn" type="button" data-audio="audio/009.mp3" aria-label="Play audio 9" title="Audio 009.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh"><span class="ch t1">他</span><span class="ch t3">很</span><span class="ch t4">快</span><span class="ch t4">就</span><span class="ch t2">回</span><span class="ch t4">复</span><span class="ch t5">了</span>：</div>
+          <div class="pinyin">Tā hěn kuài jiù huífù le:</div>
+          <div class="translation lang-en">He replied very quickly:</div>
+          <div class="translation lang-es">Él respondió muy rápido:</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">10.</div>
+          <button class="play-btn" type="button" data-audio="audio/010.mp3" aria-label="Play audio 10" title="Audio 010.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t3">好</span><span class="ch t5">啊</span>！<span class="ch t3">几</span><span class="ch t3">点</span><span class="ch t4">见</span>？”</div>
+          <div class="pinyin">“Hǎo a! Jǐ diǎn jiàn?”</div>
+          <div class="translation lang-en">&quot;Sure! What time should we meet?&quot;</div>
+          <div class="translation lang-es">«¡Claro! ¿A qué hora nos vemos?»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">11.</div>
+          <button class="play-btn" type="button" data-audio="audio/011.mp3" aria-label="Play audio 11" title="Audio 011.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t2">十</span><span class="ch t3">点</span>，<span class="ch t2">学</span><span class="ch t4">校</span><span class="ch t2">门</span><span class="ch t3">口</span><span class="ch t4">见</span>。”</div>
+          <div class="pinyin">“Shí diǎn, xuéxiào ménkǒu jiàn.”</div>
+          <div class="translation lang-en">&quot;Ten o&#x27;clock, meet at the school gate.&quot;</div>
+          <div class="translation lang-es">«A las diez, nos vemos en la entrada de la escuela.»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">12.</div>
+          <button class="play-btn" type="button" data-audio="audio/012.mp3" aria-label="Play audio 12" title="Audio 012.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t3">好</span><span class="ch t5">的</span>，<span class="ch t2">一</span><span class="ch t4">会</span><span class="ch t5">儿</span><span class="ch t4">见</span>。”</div>
+          <div class="pinyin">“Hǎo de, yíhuìr jiàn.”</div>
+          <div class="translation lang-en">&quot;Okay, see you in a bit.&quot;</div>
+          <div class="translation lang-es">«Está bien, nos vemos en un rato.»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">13.</div>
+          <button class="play-btn" type="button" data-audio="audio/013.mp3" aria-label="Play audio 13" title="Audio 013.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh"><span class="ch t2">十</span><span class="ch t3">点</span><span class="ch t5">的</span><span class="ch t2">时</span><span class="ch t5">候</span>，<span class="ch t3">我</span><span class="ch t4">到</span><span class="ch t5">了</span><span class="ch t2">学</span><span class="ch t4">校</span><span class="ch t2">门</span><span class="ch t3">口</span>。<span class="ch t3">凯</span><span class="ch t3">已</span><span class="ch t1">经</span><span class="ch t4">在</span><span class="ch t4">那</span><span class="ch t3">里</span><span class="ch t3">等</span><span class="ch t3">我</span><span class="ch t5">了</span>。<span class="ch t1">他</span><span class="ch t1">今</span><span class="ch t1">天</span><span class="ch t1">穿</span><span class="ch t5">着</span><span class="ch t2">一</span><span class="ch t4">件</span><span class="ch t2">蓝</span><span class="ch t4">色</span><span class="ch t4">外</span><span class="ch t4">套</span>。</div>
+          <div class="pinyin">Shí diǎn de shíhou, wǒ dào le xuéxiào ménkǒu. Kǎi yǐjīng zài nàlǐ děng wǒ le. Tā jīntiān chuānzhe yí jiàn lánsè wàitào.</div>
+          <div class="translation lang-en">At ten o&#x27;clock, I arrived at the school gate. Kai was already waiting for me there. Today he was wearing a blue jacket.</div>
+          <div class="translation lang-es">A las diez llegué a la entrada de la escuela. Kai ya estaba esperándome allí. Hoy llevaba una chaqueta azul.</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">14.</div>
+          <button class="play-btn" type="button" data-audio="audio/014.mp3" aria-label="Play audio 14" title="Audio 014.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t4">露</span><span class="ch t3">米</span>，<span class="ch t3">早</span><span class="ch t5">上</span><span class="ch t3">好</span>。”</div>
+          <div class="pinyin">“Lùmǐ, zǎoshang hǎo.”</div>
+          <div class="translation lang-en">&quot;Lumi, good morning.&quot;</div>
+          <div class="translation lang-es">«Lumi, buenos días.»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">15.</div>
+          <button class="play-btn" type="button" data-audio="audio/015.mp3" aria-label="Play audio 15" title="Audio 015.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t3">早</span><span class="ch t5">上</span><span class="ch t3">好</span>！<span class="ch t3">你</span><span class="ch t2">来</span><span class="ch t5">得</span><span class="ch t1">真</span><span class="ch t3">早</span>。”</div>
+          <div class="pinyin">“Zǎoshang hǎo! Nǐ lái de zhēn zǎo.”</div>
+          <div class="translation lang-en">&quot;Good morning! You came so early.&quot;</div>
+          <div class="translation lang-es">«¡Buenos días! Llegaste muy temprano.»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">16.</div>
+          <button class="play-btn" type="button" data-audio="audio/016.mp3" aria-label="Play audio 16" title="Audio 016.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t1">因</span><span class="ch t4">为</span><span class="ch t3">我</span><span class="ch t4">不</span><span class="ch t3">想</span><span class="ch t4">让</span><span class="ch t3">你</span><span class="ch t3">等</span><span class="ch t3">我</span>。”</div>
+          <div class="pinyin">“Yīnwèi wǒ bù xiǎng ràng nǐ děng wǒ.”</div>
+          <div class="translation lang-en">&quot;Because I didn&#x27;t want to make you wait for me.&quot;</div>
+          <div class="translation lang-es">«Porque no quería hacerte esperar.»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">17.</div>
+          <button class="play-btn" type="button" data-audio="audio/017.mp3" aria-label="Play audio 17" title="Audio 017.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh"><span class="ch t3">我</span><span class="ch t4">笑</span><span class="ch t5">着</span><span class="ch t1">说</span>：“<span class="ch t1">今</span><span class="ch t1">天</span><span class="ch t3">我</span><span class="ch t5">们</span><span class="ch t3">有</span><span class="ch t2">一</span><span class="ch t5">个</span><span class="ch t3">小</span><span class="ch t3">考</span><span class="ch t4">试</span>。”</div>
+          <div class="pinyin">Wǒ xiàozhe shuō: “Jīntiān wǒmen yǒu yí ge xiǎo kǎoshì.”</div>
+          <div class="translation lang-en">I said with a smile: &quot;Today we have a little test.&quot;</div>
+          <div class="translation lang-es">Dije sonriendo: «Hoy tenemos un pequeño examen.»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">18.</div>
+          <button class="play-btn" type="button" data-audio="audio/018.mp3" aria-label="Play audio 18" title="Audio 018.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t2">什</span><span class="ch t5">么</span><span class="ch t3">考</span><span class="ch t4">试</span>？”</div>
+          <div class="pinyin">“Shénme kǎoshì?”</div>
+          <div class="translation lang-en">&quot;What test?&quot;</div>
+          <div class="translation lang-es">«¿Qué examen?»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">19.</div>
+          <button class="play-btn" type="button" data-audio="audio/019.mp3" aria-label="Play audio 19" title="Audio 019.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="vocab-word"><span class="ch t1">超</span><span class="ch t4">市</span></span><span class="ch t1">中</span><span class="ch t2">文</span><span class="ch t3">考</span><span class="ch t4">试</span>！<span class="ch t1">今</span><span class="ch t1">天</span><span class="ch t3">我</span><span class="ch t5">们</span><span class="ch t3">只</span><span class="ch t1">说</span><span class="ch t1">中</span><span class="ch t2">文</span>，<span class="ch t4">不</span><span class="ch t1">说</span><span class="ch t1">英</span><span class="ch t3">语</span>。”</div>
+          <div class="pinyin">“Chāoshì Zhōngwén kǎoshì! Jīntiān wǒmen zhǐ shuō Zhōngwén, bù shuō Yīngyǔ.”</div>
+          <div class="translation lang-en">&quot;A supermarket Chinese test! Today we&#x27;ll only speak Chinese, no English.&quot;</div>
+          <div class="translation lang-es">«¡Un examen de chino en el supermercado! Hoy solo hablaremos chino, nada de inglés.»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">20.</div>
+          <button class="play-btn" type="button" data-audio="audio/020.mp3" aria-label="Play audio 20" title="Audio 020.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t2">没</span><span class="ch t4">问</span><span class="ch t2">题</span>，<span class="ch t3">我</span><span class="ch t5">的</span><span class="ch t1">中</span><span class="ch t2">文</span><span class="ch t3">已</span><span class="ch t1">经</span><span class="ch t3">很</span><span class="ch t3">好</span><span class="ch t5">了</span>。”</div>
+          <div class="pinyin">“Méi wèntí, wǒ de Zhōngwén yǐjīng hěn hǎo le.”</div>
+          <div class="translation lang-en">&quot;No problem, my Chinese is already very good.&quot;</div>
+          <div class="translation lang-es">«Sin problema, mi chino ya es muy bueno.»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">21.</div>
+          <button class="play-btn" type="button" data-audio="audio/021.mp3" aria-label="Play audio 21" title="Audio 021.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t1">真</span><span class="ch t5">的</span><span class="ch t5">吗</span>？”</div>
+          <div class="pinyin">“Zhēn de ma?”</div>
+          <div class="translation lang-en">&quot;Really?&quot;</div>
+          <div class="translation lang-es">«¿De verdad?»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">22.</div>
+          <button class="play-btn" type="button" data-audio="audio/022.mp3" aria-label="Play audio 22" title="Audio 022.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t1">当</span><span class="ch t2">然</span>。”</div>
+          <div class="pinyin">“Dāngrán.”</div>
+          <div class="translation lang-en">&quot;Of course.&quot;</div>
+          <div class="translation lang-es">«Por supuesto.»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">23.</div>
+          <button class="play-btn" type="button" data-audio="audio/023.mp3" aria-label="Play audio 23" title="Audio 023.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t3">好</span>，<span class="ch t4">那</span><span class="ch t3">我</span><span class="ch t5">们</span><span class="ch t3">走</span><span class="ch t5">吧</span>，<span class="ch t3">凯</span><span class="ch t2">同</span><span class="ch t2">学</span>！”</div>
+          <div class="pinyin">“Hǎo, nà wǒmen zǒu ba, Kǎi tóngxué!”</div>
+          <div class="translation lang-en">&quot;Okay, then let&#x27;s go, classmate Kai!&quot;</div>
+          <div class="translation lang-es">«Bien, ¡entonces vámonos, compañero Kai!»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">24.</div>
+          <button class="play-btn" type="button" data-audio="audio/024.mp3" aria-label="Play audio 24" title="Audio 024.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh"><span class="ch t3">我</span><span class="ch t5">们</span><span class="ch t4">一</span><span class="ch t3">起</span><span class="ch t3">走</span><span class="ch t4">进</span><span class="vocab-word"><span class="ch t1">超</span><span class="ch t4">市</span></span>。<span class="vocab-word"><span class="ch t1">超</span><span class="ch t4">市</span></span><span class="ch t3">里</span><span class="ch t3">有</span><span class="ch t3">很</span><span class="ch t1">多</span><span class="ch t2">人</span>，<span class="ch t3">也</span><span class="ch t3">有</span><span class="ch t3">很</span><span class="ch t1">多</span><span class="ch t3">好</span><span class="ch t1">吃</span><span class="ch t5">的</span><span class="ch t1">东</span><span class="ch t5">西</span>。<span class="ch t3">凯</span><span class="ch t2">拿</span><span class="ch t5">了</span><span class="ch t2">一</span><span class="ch t4">辆</span><span class="vocab-word"><span class="ch t4">购</span><span class="ch t4">物</span><span class="ch t1">车</span></span>。</div>
+          <div class="pinyin">Wǒmen yìqǐ zǒujìn chāoshì. Chāoshì lǐ yǒu hěn duō rén, yě yǒu hěn duō hǎochī de dōngxi. Kǎi ná le yí liàng gòuwùchē.</div>
+          <div class="translation lang-en">We walked into the supermarket together. There were many people in the supermarket, and lots of delicious things too. Kai grabbed a shopping cart.</div>
+          <div class="translation lang-es">Entramos juntos al supermercado. Había mucha gente y también muchas cosas deliciosas. Kai tomó un carrito de compras.</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">25.</div>
+          <button class="play-btn" type="button" data-audio="audio/025.mp3" aria-label="Play audio 25" title="Audio 025.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t4">露</span><span class="ch t3">米</span>，<span class="ch t3">我</span><span class="ch t5">们</span><span class="ch t1">先</span><span class="ch t3">买</span><span class="ch t2">什</span><span class="ch t5">么</span>？”</div>
+          <div class="pinyin">“Lùmǐ, wǒmen xiān mǎi shénme?”</div>
+          <div class="translation lang-en">&quot;Lumi, what should we buy first?&quot;</div>
+          <div class="translation lang-es">«Lumi, ¿qué compramos primero?»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">26.</div>
+          <button class="play-btn" type="button" data-audio="audio/026.mp3" aria-label="Play audio 26" title="Audio 026.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t1">先</span><span class="ch t3">买</span><span class="vocab-word"><span class="ch t3">水</span><span class="ch t3">果</span></span><span class="ch t5">吧</span>。<span class="ch t3">你</span><span class="ch t3">喜</span><span class="ch t5">欢</span><span class="ch t1">吃</span><span class="ch t2">什</span><span class="ch t5">么</span><span class="vocab-word"><span class="ch t3">水</span><span class="ch t3">果</span></span>？”</div>
+          <div class="pinyin">“Xiān mǎi shuǐguǒ ba. Nǐ xǐhuan chī shénme shuǐguǒ?”</div>
+          <div class="translation lang-en">&quot;Let&#x27;s buy fruit first. What fruit do you like to eat?&quot;</div>
+          <div class="translation lang-es">«Compremos fruta primero. ¿Qué fruta te gusta comer?»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">27.</div>
+          <button class="play-btn" type="button" data-audio="audio/027.mp3" aria-label="Play audio 27" title="Audio 027.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t3">我</span><span class="ch t3">喜</span><span class="ch t5">欢</span><span class="vocab-word"><span class="ch t2">苹</span><span class="ch t3">果</span></span>、<span class="ch t1">香</span><span class="ch t1">蕉</span><span class="ch t2">和</span><span class="vocab-word"><span class="ch t1">西</span><span class="ch t1">瓜</span></span>。”</div>
+          <div class="pinyin">“Wǒ xǐhuan píngguǒ, xiāngjiāo hé xīguā.”</div>
+          <div class="translation lang-en">&quot;I like apples, bananas, and watermelon.&quot;</div>
+          <div class="translation lang-es">«Me gustan las manzanas, los plátanos y la sandía.»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">28.</div>
+          <button class="play-btn" type="button" data-audio="audio/028.mp3" aria-label="Play audio 28" title="Audio 028.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t3">好</span>，<span class="ch t4">那</span><span class="ch t3">你</span><span class="ch t1">帮</span><span class="ch t3">我</span><span class="ch t3">买</span><span class="ch t3">五</span><span class="ch t5">个</span><span class="vocab-word"><span class="ch t2">苹</span><span class="ch t3">果</span></span>。”</div>
+          <div class="pinyin">“Hǎo, nà nǐ bāng wǒ mǎi wǔ ge píngguǒ.”</div>
+          <div class="translation lang-en">&quot;Okay, then help me buy five apples.&quot;</div>
+          <div class="translation lang-es">«Bien, entonces ayúdame a comprar cinco manzanas.»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">29.</div>
+          <button class="play-btn" type="button" data-audio="audio/029.mp3" aria-label="Play audio 29" title="Audio 029.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh"><span class="ch t3">凯</span><span class="ch t2">拿</span><span class="ch t3">起</span><span class="ch t2">一</span><span class="ch t5">个</span><span class="ch t2">红</span><span class="vocab-word"><span class="ch t2">苹</span><span class="ch t3">果</span></span>：“<span class="ch t4">这</span><span class="ch t5">个</span><span class="ch t3">怎</span><span class="ch t5">么</span><span class="ch t4">样</span>？”</div>
+          <div class="pinyin">Kǎi náqǐ yí ge hóng píngguǒ: “Zhège zěnmeyàng?”</div>
+          <div class="translation lang-en">Kai picked up a red apple: &quot;How about this one?&quot;</div>
+          <div class="translation lang-es">Kai tomó una manzana roja: «¿Qué tal esta?»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">30.</div>
+          <button class="play-btn" type="button" data-audio="audio/030.mp3" aria-label="Play audio 30" title="Audio 030.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t2">不</span><span class="ch t4">错</span>。<span class="ch t3">你</span><span class="ch t4">看</span><span class="ch t5">看</span><span class="ch t1">多</span><span class="ch t5">少</span><span class="ch t2">钱</span><span class="ch t4">一</span><span class="ch t1">斤</span>？”</div>
+          <div class="pinyin">“Búcuò. Nǐ kànkan duōshao qián yì jīn?”</div>
+          <div class="translation lang-en">&quot;Not bad. Take a look at how much it is per jin (500g)?&quot;</div>
+          <div class="translation lang-es">«Nada mal. Fíjate cuánto cuesta por jin (500 g).»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">31.</div>
+          <button class="play-btn" type="button" data-audio="audio/031.mp3" aria-label="Play audio 31" title="Audio 031.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh"><span class="ch t3">凯</span><span class="ch t4">看</span><span class="ch t5">了</span><span class="ch t4">看</span><span class="ch t4">价</span><span class="ch t2">格</span>：“<span class="ch t4">六</span><span class="ch t4">块</span><span class="ch t1">八</span>。”</div>
+          <div class="pinyin">Kǎi kàn le kàn jiàgé: “Liù kuài bā.”</div>
+          <div class="translation lang-en">Kai looked at the price: &quot;6.8 yuan.&quot;</div>
+          <div class="translation lang-es">Kai miró el precio: «6.8 yuanes.»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">32.</div>
+          <button class="play-btn" type="button" data-audio="audio/032.mp3" aria-label="Play audio 32" title="Audio 032.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t3">很</span><span class="ch t3">好</span>！<span class="ch t4">第</span><span class="ch t1">一</span><span class="ch t2">题</span>，<span class="ch t2">十</span><span class="ch t1">分</span>！”</div>
+          <div class="pinyin">“Hěn hǎo! Dì yī tí, shí fēn!”</div>
+          <div class="translation lang-en">&quot;Very good! First question, ten points!&quot;</div>
+          <div class="translation lang-es">«¡Muy bien! Primera pregunta, ¡diez puntos!»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">33.</div>
+          <button class="play-btn" type="button" data-audio="audio/033.mp3" aria-label="Play audio 33" title="Audio 033.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh"><span class="ch t3">凯</span><span class="ch t1">开</span><span class="ch t1">心</span><span class="ch t5">地</span><span class="ch t4">笑</span><span class="ch t5">了</span>：“<span class="ch t3">老</span><span class="ch t1">师</span>，<span class="ch t3">我</span><span class="ch t5">们</span><span class="ch t3">可</span><span class="ch t3">以</span><span class="ch t3">买</span><span class="ch t2">十</span><span class="ch t5">个</span><span class="vocab-word"><span class="ch t2">苹</span><span class="ch t3">果</span></span><span class="ch t5">吗</span>？”</div>
+          <div class="pinyin">Kǎi kāixīn de xiào le: “Lǎoshī, wǒmen kěyǐ mǎi shí ge píngguǒ ma?”</div>
+          <div class="translation lang-en">Kai laughed happily: &quot;Teacher, can we buy ten apples?&quot;</div>
+          <div class="translation lang-es">Kai se rió alegremente: «Profesora, ¿podemos comprar diez manzanas?»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">34.</div>
+          <button class="play-btn" type="button" data-audio="audio/034.mp3" aria-label="Play audio 34" title="Audio 034.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t4">为</span><span class="ch t2">什</span><span class="ch t5">么</span>？”</div>
+          <div class="pinyin">“Wèishénme?”</div>
+          <div class="translation lang-en">&quot;Why?&quot;</div>
+          <div class="translation lang-es">«¿Por qué?»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">35.</div>
+          <button class="play-btn" type="button" data-audio="audio/035.mp3" aria-label="Play audio 35" title="Audio 035.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t3">我</span><span class="ch t3">每</span><span class="ch t1">天</span><span class="ch t2">还</span><span class="ch t3">想</span><span class="ch t1">吃</span><span class="ch t2">一</span><span class="ch t5">个</span><span class="ch t5">呢</span>。”</div>
+          <div class="pinyin">“Wǒ měitiān hái xiǎng chī yí ge ne.”</div>
+          <div class="translation lang-en">&quot;I&#x27;d like to eat one every day too.&quot;</div>
+          <div class="translation lang-es">«Es que quiero comer una cada día.»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">36.</div>
+          <button class="play-btn" type="button" data-audio="audio/036.mp3" aria-label="Play audio 36" title="Audio 036.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh"><span class="ch t3">我</span><span class="ch t5">们</span><span class="ch t1">都</span><span class="ch t4">笑</span><span class="ch t5">了</span>。</div>
+          <div class="pinyin">Wǒmen dōu xiào le.</div>
+          <div class="translation lang-en">We both laughed.</div>
+          <div class="translation lang-es">Los dos nos reímos.</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">37.</div>
+          <button class="play-btn" type="button" data-audio="audio/037.mp3" aria-label="Play audio 37" title="Audio 037.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh"><span class="ch t3">买</span><span class="ch t2">完</span><span class="vocab-word"><span class="ch t3">水</span><span class="ch t3">果</span></span>，<span class="ch t3">我</span><span class="ch t5">们</span><span class="ch t4">去</span><span class="ch t3">买</span><span class="vocab-word"><span class="ch t1">蔬</span><span class="ch t4">菜</span></span>。<span class="ch t3">我</span><span class="ch t2">拿</span><span class="ch t5">了</span><span class="ch t3">几</span><span class="ch t5">个</span><span class="ch t1">西</span><span class="ch t2">红</span><span class="ch t4">柿</span>，<span class="ch t4">又</span><span class="ch t2">拿</span><span class="ch t5">了</span><span class="ch t3">两</span><span class="ch t1">根</span><span class="vocab-word"><span class="ch t2">黄</span><span class="ch t1">瓜</span></span>。</div>
+          <div class="pinyin">Mǎiwán shuǐguǒ, wǒmen qù mǎi shūcài. Wǒ ná le jǐ ge xīhóngshì, yòu ná le liǎng gēn huángguā.</div>
+          <div class="translation lang-en">After buying fruit, we went to buy vegetables. I took a few tomatoes, and also took two cucumbers.</div>
+          <div class="translation lang-es">Después de comprar fruta, fuimos a comprar verduras. Tomé unos cuantos tomates y también dos pepinos.</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">38.</div>
+          <button class="play-btn" type="button" data-audio="audio/038.mp3" aria-label="Play audio 38" title="Audio 038.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh"><span class="ch t3">凯</span><span class="ch t4">问</span>：“<span class="ch t4">露</span><span class="ch t3">米</span>，<span class="ch t4">这</span><span class="ch t5">个</span><span class="ch t4">是</span><span class="ch t2">什</span><span class="ch t5">么</span>？”</div>
+          <div class="pinyin">Kǎi wèn: “Lùmǐ, zhège shì shénme?”</div>
+          <div class="translation lang-en">Kai asked: &quot;Lumi, what is this?&quot;</div>
+          <div class="translation lang-es">Kai preguntó: «Lumi, ¿qué es esto?»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">39.</div>
+          <button class="play-btn" type="button" data-audio="audio/039.mp3" aria-label="Play audio 39" title="Audio 039.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="vocab-word"><span class="ch t2">黄</span><span class="ch t1">瓜</span></span>。”</div>
+          <div class="pinyin">“Huángguā.”</div>
+          <div class="translation lang-en">&quot;Cucumber (literally &#x27;yellow melon&#x27;).&quot;</div>
+          <div class="translation lang-es">«Pepino (literalmente &quot;melón amarillo&quot;).»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">40.</div>
+          <button class="play-btn" type="button" data-audio="audio/040.mp3" aria-label="Play audio 40" title="Audio 040.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="vocab-word"><span class="ch t2">黄</span><span class="ch t1">瓜</span></span>？<span class="ch t3">可</span><span class="ch t4">是</span><span class="ch t1">它</span><span class="ch t4">是</span><span class="ch t4">绿</span><span class="ch t4">色</span><span class="ch t5">的</span><span class="ch t5">啊</span>。”</div>
+          <div class="pinyin">“Huángguā? Kěshì tā shì lǜsè de a.”</div>
+          <div class="translation lang-en">&quot;Yellow melon? But it&#x27;s green!&quot;</div>
+          <div class="translation lang-es">«¿&quot;Melón amarillo&quot;? ¡Pero si es verde!»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">41.</div>
+          <button class="play-btn" type="button" data-audio="audio/041.mp3" aria-label="Play audio 41" title="Audio 041.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t4">对</span>。”</div>
+          <div class="pinyin">“Duì.”</div>
+          <div class="translation lang-en">&quot;Right.&quot;</div>
+          <div class="translation lang-es">«Exacto.»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">42.</div>
+          <button class="play-btn" type="button" data-audio="audio/042.mp3" aria-label="Play audio 42" title="Audio 042.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t4">那</span><span class="ch t4">为</span><span class="ch t2">什</span><span class="ch t5">么</span><span class="ch t2">不</span><span class="ch t4">叫</span><span class="ch t4">绿</span><span class="ch t1">瓜</span>？”</div>
+          <div class="pinyin">“Nà wèishénme bú jiào lǜguā?”</div>
+          <div class="translation lang-en">&quot;Then why isn&#x27;t it called &#x27;green melon&#x27;?&quot;</div>
+          <div class="translation lang-es">«Entonces, ¿por qué no se llama &quot;melón verde&quot;?»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">43.</div>
+          <button class="play-btn" type="button" data-audio="audio/043.mp3" aria-label="Play audio 43" title="Audio 043.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh"><span class="ch t3">我</span><span class="ch t4">笑</span><span class="ch t5">了</span>：“<span class="ch t4">这</span><span class="ch t4">是</span><span class="ch t2">一</span><span class="ch t5">个</span><span class="ch t3">好</span><span class="ch t4">问</span><span class="ch t2">题</span>。”</div>
+          <div class="pinyin">Wǒ xiào le: “Zhè shì yí ge hǎo wèntí.”</div>
+          <div class="translation lang-en">I laughed: &quot;That&#x27;s a good question.&quot;</div>
+          <div class="translation lang-es">Me reí: «Esa es una buena pregunta.»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">44.</div>
+          <button class="play-btn" type="button" data-audio="audio/044.mp3" aria-label="Play audio 44" title="Audio 044.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t4">那</span><span class="vocab-word"><span class="ch t1">西</span><span class="ch t1">瓜</span></span><span class="ch t4">为</span><span class="ch t2">什</span><span class="ch t5">么</span><span class="ch t2">不</span><span class="ch t4">叫</span><span class="ch t1">冬</span><span class="ch t1">瓜</span>？”</div>
+          <div class="pinyin">“Nà xīguā wèishénme bú jiào dōngguā?”</div>
+          <div class="translation lang-en">&quot;Then why isn&#x27;t watermelon (&#x27;west melon&#x27;) called winter melon?&quot;</div>
+          <div class="translation lang-es">«Y entonces, ¿por qué la sandía (&quot;melón del oeste&quot;) no se llama melón de invierno?»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">45.</div>
+          <button class="play-btn" type="button" data-audio="audio/045.mp3" aria-label="Play audio 45" title="Audio 045.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t1">因</span><span class="ch t4">为</span><span class="ch t1">冬</span><span class="ch t1">瓜</span><span class="ch t4">是</span><span class="ch t4">另</span><span class="ch t4">一</span><span class="ch t3">种</span><span class="ch t4">菜</span>。”</div>
+          <div class="pinyin">“Yīnwèi dōngguā shì lìng yì zhǒng cài.”</div>
+          <div class="translation lang-en">&quot;Because winter melon is another kind of vegetable.&quot;</div>
+          <div class="translation lang-es">«Porque el melón de invierno es otro tipo de verdura.»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">46.</div>
+          <button class="play-btn" type="button" data-audio="audio/046.mp3" aria-label="Play audio 46" title="Audio 046.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t2">什</span><span class="ch t5">么</span>？<span class="ch t2">还</span><span class="ch t3">有</span><span class="ch t1">冬</span><span class="ch t1">瓜</span>？”</div>
+          <div class="pinyin">“Shénme? Hái yǒu dōngguā?”</div>
+          <div class="translation lang-en">&quot;What? There&#x27;s also a winter melon?&quot;</div>
+          <div class="translation lang-es">«¿Qué? ¿También existe el melón de invierno?»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">47.</div>
+          <button class="play-btn" type="button" data-audio="audio/047.mp3" aria-label="Play audio 47" title="Audio 047.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t4">是</span><span class="ch t5">的</span>，<span class="ch t3">我</span><span class="ch t5">们</span><span class="ch t2">还</span><span class="ch t3">有</span><span class="ch t2">南</span><span class="ch t1">瓜</span>。”</div>
+          <div class="pinyin">“Shì de, wǒmen hái yǒu nánguā.”</div>
+          <div class="translation lang-en">&quot;Yes, and we also have pumpkin (&#x27;south melon&#x27;).&quot;</div>
+          <div class="translation lang-es">«Sí, y también tenemos calabaza (&quot;melón del sur&quot;).»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">48.</div>
+          <button class="play-btn" type="button" data-audio="audio/048.mp3" aria-label="Play audio 48" title="Audio 048.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh"><span class="ch t3">凯</span><span class="ch t4">看</span><span class="ch t5">着</span><span class="ch t3">我</span>，<span class="ch t4">一</span><span class="ch t3">脸</span><span class="ch t4">不</span><span class="ch t2">明</span><span class="ch t5">白</span>。</div>
+          <div class="pinyin">Kǎi kànzhe wǒ, yì liǎn bù míngbai.</div>
+          <div class="translation lang-en">Kai looked at me, completely confused.</div>
+          <div class="translation lang-es">Kai me miró completamente confundido.</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">49.</div>
+          <button class="play-btn" type="button" data-audio="audio/049.mp3" aria-label="Play audio 49" title="Audio 049.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t3">你</span><span class="ch t2">还</span><span class="ch t4">记</span><span class="ch t5">得</span><span class="ch t3">老</span><span class="ch t2">婆</span><span class="ch t3">饼</span><span class="ch t3">里</span><span class="ch t2">没</span><span class="ch t3">有</span><span class="ch t3">老</span><span class="ch t2">婆</span>，<span class="ch t1">夫</span><span class="ch t1">妻</span><span class="ch t4">肺</span><span class="ch t4">片</span><span class="ch t3">里</span><span class="ch t2">没</span><span class="ch t3">有</span><span class="ch t1">夫</span><span class="ch t1">妻</span><span class="ch t5">吗</span>？”</div>
+          <div class="pinyin">“Nǐ hái jìde lǎopóbǐng lǐ méiyǒu lǎopó, fūqī fèipiàn lǐ méiyǒu fūqī ma?”</div>
+          <div class="translation lang-en">&quot;Do you remember there&#x27;s no wife in wife cake, and no husband and wife in couple&#x27;s lung slices?&quot;</div>
+          <div class="translation lang-es">«¿Recuerdas que el pastel de esposa no lleva esposa y las láminas de pulmón de pareja no llevan pareja?»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">50.</div>
+          <button class="play-btn" type="button" data-audio="audio/050.mp3" aria-label="Play audio 50" title="Audio 050.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t1">中</span><span class="ch t2">文</span><span class="ch t1">真</span><span class="ch t5">的</span><span class="ch t4">太</span><span class="ch t3">有</span><span class="ch t4">意</span><span class="ch t5">思</span><span class="ch t5">了</span>！”</div>
+          <div class="pinyin">“Zhōngwén zhēn de tài yǒu yìsi le!”</div>
+          <div class="translation lang-en">&quot;Chinese is really so interesting!&quot;</div>
+          <div class="translation lang-es">«¡El chino realmente es muy interesante!»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">51.</div>
+          <button class="play-btn" type="button" data-audio="audio/051.mp3" aria-label="Play audio 51" title="Audio 051.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t3">你</span><span class="ch t4">看</span>，<span class="ch t1">今</span><span class="ch t1">天</span><span class="ch t2">来</span><span class="vocab-word"><span class="ch t1">超</span><span class="ch t4">市</span></span><span class="ch t3">比</span><span class="ch t4">在</span><span class="ch t4">教</span><span class="ch t4">室</span><span class="ch t4">上</span><span class="ch t4">课</span><span class="ch t4">更</span><span class="ch t3">有</span><span class="ch t4">意</span><span class="ch t5">思</span><span class="ch t5">吧</span>？”</div>
+          <div class="pinyin">“Nǐ kàn, jīntiān lái chāoshì bǐ zài jiàoshì shàngkè gèng yǒu yìsi ba?”</div>
+          <div class="translation lang-en">&quot;See, coming to the supermarket today is more interesting than having class in a classroom, isn&#x27;t it?&quot;</div>
+          <div class="translation lang-es">«¿Ves? Venir al supermercado hoy es más interesante que tener clase en el aula, ¿verdad?»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">52.</div>
+          <button class="play-btn" type="button" data-audio="audio/052.mp3" aria-label="Play audio 52" title="Audio 052.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t4">对</span>，<span class="ch t2">而</span><span class="ch t3">且</span><span class="ch t4">这</span><span class="ch t3">里</span><span class="ch t3">有</span><span class="ch t3">很</span><span class="ch t1">多</span><span class="ch t3">好</span><span class="ch t1">吃</span><span class="ch t5">的</span><span class="ch t1">东</span><span class="ch t5">西</span>。”</div>
+          <div class="pinyin">“Duì, érqiě zhèlǐ yǒu hěn duō hǎochī de dōngxi.”</div>
+          <div class="translation lang-en">&quot;Yes, and there are lots of delicious things here.&quot;</div>
+          <div class="translation lang-es">«Sí, y además aquí hay muchas cosas deliciosas.»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">53.</div>
+          <button class="play-btn" type="button" data-audio="audio/053.mp3" aria-label="Play audio 53" title="Audio 053.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh"><span class="ch t1">接</span><span class="ch t4">下</span><span class="ch t2">来</span>，<span class="ch t3">我</span><span class="ch t5">们</span><span class="ch t4">去</span><span class="ch t3">买</span><span class="vocab-word"><span class="ch t1">鸡</span><span class="ch t4">蛋</span></span>。<span class="ch t3">我</span><span class="ch t4">问</span><span class="ch t3">凯</span>：“<span class="ch t3">你</span><span class="ch t4">会</span><span class="ch t4">做</span><span class="ch t4">饭</span><span class="ch t5">吗</span>？”</div>
+          <div class="pinyin">Jiēxiàlái, wǒmen qù mǎi jīdàn. Wǒ wèn Kǎi: “Nǐ huì zuòfàn ma?”</div>
+          <div class="translation lang-en">Next, we went to buy eggs. I asked Kai: &quot;Do you know how to cook?&quot;</div>
+          <div class="translation lang-es">Luego fuimos a comprar huevos. Le pregunté a Kai: «¿Sabes cocinar?»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">54.</div>
+          <button class="play-btn" type="button" data-audio="audio/054.mp3" aria-label="Play audio 54" title="Audio 054.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t4">会</span><span class="ch t4">一</span><span class="ch t3">点</span>。”</div>
+          <div class="pinyin">“Huì yìdiǎn.”</div>
+          <div class="translation lang-en">&quot;A little bit.&quot;</div>
+          <div class="translation lang-es">«Un poco.»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">55.</div>
+          <button class="play-btn" type="button" data-audio="audio/055.mp3" aria-label="Play audio 55" title="Audio 055.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t3">你</span><span class="ch t4">会</span><span class="ch t4">做</span><span class="ch t2">什</span><span class="ch t5">么</span>？”</div>
+          <div class="pinyin">“Nǐ huì zuò shénme?”</div>
+          <div class="translation lang-en">&quot;What can you make?&quot;</div>
+          <div class="translation lang-es">«¿Qué sabes preparar?»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">56.</div>
+          <button class="play-btn" type="button" data-audio="audio/056.mp3" aria-label="Play audio 56" title="Audio 056.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t3">我</span><span class="ch t4">会</span><span class="ch t4">做</span><span class="vocab-word"><span class="ch t1">鸡</span><span class="ch t4">蛋</span></span>，<span class="ch t3">也</span><span class="ch t4">会</span><span class="ch t4">做</span><span class="ch t4">面</span><span class="ch t2">条</span>。”</div>
+          <div class="pinyin">“Wǒ huì zuò jīdàn, yě huì zuò miàntiáo.”</div>
+          <div class="translation lang-en">&quot;I can make eggs, and I can also make noodles.&quot;</div>
+          <div class="translation lang-es">«Sé preparar huevos y también fideos.»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">57.</div>
+          <button class="play-btn" type="button" data-audio="audio/057.mp3" aria-label="Play audio 57" title="Audio 057.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t2">还</span><span class="ch t3">有</span><span class="ch t5">呢</span>？”</div>
+          <div class="pinyin">“Hái yǒu ne?”</div>
+          <div class="translation lang-en">&quot;What else?&quot;</div>
+          <div class="translation lang-es">«¿Qué más?»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">58.</div>
+          <button class="play-btn" type="button" data-audio="audio/058.mp3" aria-label="Play audio 58" title="Audio 058.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t3">我</span><span class="ch t2">还</span><span class="ch t4">会</span><span class="ch t1">吃</span><span class="ch t4">饭</span>。”</div>
+          <div class="pinyin">“Wǒ hái huì chīfàn.”</div>
+          <div class="translation lang-en">&quot;I also know how to eat.&quot;</div>
+          <div class="translation lang-es">«También sé comer.»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">59.</div>
+          <button class="play-btn" type="button" data-audio="audio/059.mp3" aria-label="Play audio 59" title="Audio 059.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh"><span class="ch t3">我</span><span class="ch t4">笑</span><span class="ch t5">了</span><span class="ch t3">起</span><span class="ch t2">来</span>：“<span class="ch t4">这</span><span class="ch t5">个</span><span class="ch t3">我</span><span class="ch t1">知</span><span class="ch t4">道</span>，<span class="ch t3">你</span><span class="ch t3">很</span><span class="ch t4">会</span><span class="ch t1">吃</span><span class="ch t4">饭</span>。”</div>
+          <div class="pinyin">Wǒ xiào le qǐlái: “Zhège wǒ zhīdào, nǐ hěn huì chīfàn.”</div>
+          <div class="translation lang-en">I started laughing: &quot;That I know, you&#x27;re very good at eating.&quot;</div>
+          <div class="translation lang-es">Me eché a reír: «Eso ya lo sé, eres muy bueno comiendo.»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">60.</div>
+          <button class="play-btn" type="button" data-audio="audio/060.mp3" aria-label="Play audio 60" title="Audio 060.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t4">谢</span><span class="ch t5">谢</span><span class="ch t3">老</span><span class="ch t1">师</span>。”</div>
+          <div class="pinyin">“Xièxie lǎoshī.”</div>
+          <div class="translation lang-en">&quot;Thank you, teacher.&quot;</div>
+          <div class="translation lang-es">«Gracias, profesora.»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">61.</div>
+          <button class="play-btn" type="button" data-audio="audio/061.mp3" aria-label="Play audio 61" title="Audio 061.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t4">这</span><span class="ch t3">可</span><span class="ch t2">不</span><span class="ch t4">是</span><span class="ch t4">在</span><span class="ch t1">夸</span><span class="ch t3">你</span>。”</div>
+          <div class="pinyin">“Zhè kě bú shì zài kuā nǐ.”</div>
+          <div class="translation lang-en">&quot;That wasn&#x27;t a compliment.&quot;</div>
+          <div class="translation lang-es">«Eso no era un cumplido.»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">62.</div>
+          <button class="play-btn" type="button" data-audio="audio/062.mp3" aria-label="Play audio 62" title="Audio 062.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh"><span class="ch t3">买</span><span class="ch t2">完</span><span class="vocab-word"><span class="ch t1">鸡</span><span class="ch t4">蛋</span></span>，<span class="ch t3">我</span><span class="ch t5">们</span><span class="ch t4">又</span><span class="ch t4">去</span><span class="ch t3">买</span><span class="vocab-word"><span class="ch t3">饮</span><span class="ch t4">料</span></span>。</div>
+          <div class="pinyin">Mǎiwán jīdàn, wǒmen yòu qù mǎi yǐnliào.</div>
+          <div class="translation lang-en">After buying eggs, we went to buy drinks.</div>
+          <div class="translation lang-es">Después de comprar los huevos, fuimos a comprar bebidas.</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">63.</div>
+          <button class="play-btn" type="button" data-audio="audio/063.mp3" aria-label="Play audio 63" title="Audio 063.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t3">凯</span>，<span class="ch t3">你</span><span class="ch t3">想</span><span class="ch t1">喝</span><span class="ch t2">什</span><span class="ch t5">么</span>？<span class="ch t2">牛</span><span class="ch t3">奶</span>、<span class="ch t3">果</span><span class="ch t1">汁</span>，<span class="ch t2">还</span><span class="ch t5">是</span><span class="ch t4">豆</span><span class="ch t1">浆</span>？”</div>
+          <div class="pinyin">“Kǎi, nǐ xiǎng hē shénme? Niúnǎi, guǒzhī, háishi dòujiāng?”</div>
+          <div class="translation lang-en">&quot;Kai, what do you want to drink? Milk, fruit juice, or soy milk?&quot;</div>
+          <div class="translation lang-es">«Kai, ¿qué quieres beber? ¿Leche, jugo de frutas o leche de soya?»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">64.</div>
+          <button class="play-btn" type="button" data-audio="audio/064.mp3" aria-label="Play audio 64" title="Audio 064.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t4">豆</span><span class="ch t1">浆</span>，<span class="ch t3">我</span><span class="ch t4">要</span><span class="ch t4">豆</span><span class="ch t1">浆</span>。”</div>
+          <div class="pinyin">“Dòujiāng, wǒ yào dòujiāng.”</div>
+          <div class="translation lang-en">&quot;Soy milk, I want soy milk.&quot;</div>
+          <div class="translation lang-es">«Leche de soya, quiero leche de soya.»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">65.</div>
+          <button class="play-btn" type="button" data-audio="audio/065.mp3" aria-label="Play audio 65" title="Audio 065.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh"><span class="ch t3">我</span><span class="ch t2">拿</span><span class="ch t5">了</span><span class="ch t3">两</span><span class="ch t2">瓶</span><span class="ch t4">豆</span><span class="ch t1">浆</span>。</div>
+          <div class="pinyin">Wǒ ná le liǎng píng dòujiāng.</div>
+          <div class="translation lang-en">I took two bottles of soy milk.</div>
+          <div class="translation lang-es">Tomé dos botellas de leche de soya.</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">66.</div>
+          <button class="play-btn" type="button" data-audio="audio/066.mp3" aria-label="Play audio 66" title="Audio 066.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh"><span class="ch t4">这</span><span class="ch t2">时</span>，<span class="ch t3">凯</span><span class="ch t2">拿</span><span class="ch t3">起</span><span class="ch t4">一</span><span class="ch t2">瓶</span><span class="ch t1">黑</span><span class="ch t4">色</span><span class="ch t5">的</span><span class="ch t1">东</span><span class="ch t5">西</span>：“<span class="ch t4">露</span><span class="ch t3">米</span>，<span class="ch t4">这</span><span class="ch t4">是</span><span class="ch t2">什</span><span class="ch t5">么</span>？<span class="ch t4">是</span><span class="ch t3">可</span><span class="ch t4">乐</span><span class="ch t5">吗</span>？”</div>
+          <div class="pinyin">Zhè shí, Kǎi náqǐ yì píng hēisè de dōngxi: “Lùmǐ, zhè shì shénme? Shì kělè ma?”</div>
+          <div class="translation lang-en">At that moment, Kai picked up a bottle of something black: &quot;Lumi, what is this? Is it cola?&quot;</div>
+          <div class="translation lang-es">En ese momento, Kai tomó una botella con algo negro: «Lumi, ¿qué es esto? ¿Es cola?»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">67.</div>
+          <button class="play-btn" type="button" data-audio="audio/067.mp3" aria-label="Play audio 67" title="Audio 067.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh"><span class="ch t3">我</span><span class="ch t4">看</span><span class="ch t5">了</span><span class="ch t4">一</span><span class="ch t3">眼</span>，<span class="ch t3">马</span><span class="ch t4">上</span><span class="ch t1">说</span>：“<span class="ch t2">不</span><span class="ch t4">是</span>，<span class="ch t4">这</span><span class="ch t4">是</span><span class="vocab-word"><span class="ch t4">醋</span></span>！”</div>
+          <div class="pinyin">Wǒ kàn le yì yǎn, mǎshàng shuō: “Búshì, zhè shì cù!”</div>
+          <div class="translation lang-en">I took a glance and immediately said: &quot;No, that&#x27;s vinegar!&quot;</div>
+          <div class="translation lang-es">Eché un vistazo y dije de inmediato: «¡No, eso es vinagre!»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">68.</div>
+          <button class="play-btn" type="button" data-audio="audio/068.mp3" aria-label="Play audio 68" title="Audio 068.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="vocab-word"><span class="ch t4">醋</span></span>？<span class="ch t3">好</span><span class="ch t1">喝</span><span class="ch t5">吗</span>？”</div>
+          <div class="pinyin">“Cù? Hǎohē ma?”</div>
+          <div class="translation lang-en">&quot;Vinegar? Does it taste good?&quot;</div>
+          <div class="translation lang-es">«¿Vinagre? ¿Sabe bien?»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">69.</div>
+          <button class="play-btn" type="button" data-audio="audio/069.mp3" aria-label="Play audio 69" title="Audio 069.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t3">你</span><span class="ch t3">想</span><span class="ch t4">试</span><span class="ch t5">试</span><span class="ch t5">吗</span>？”</div>
+          <div class="pinyin">“Nǐ xiǎng shìshi ma?”</div>
+          <div class="translation lang-en">&quot;Do you want to try it?&quot;</div>
+          <div class="translation lang-es">«¿Quieres probarlo?»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">70.</div>
+          <button class="play-btn" type="button" data-audio="audio/070.mp3" aria-label="Play audio 70" title="Audio 070.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t3">可</span><span class="ch t3">以</span><span class="ch t5">吗</span>？”</div>
+          <div class="pinyin">“Kěyǐ ma?”</div>
+          <div class="translation lang-en">&quot;Can I?&quot;</div>
+          <div class="translation lang-es">«¿Puedo?»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">71.</div>
+          <button class="play-btn" type="button" data-audio="audio/071.mp3" aria-label="Play audio 71" title="Audio 071.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t4">不</span><span class="ch t3">可</span><span class="ch t3">以</span>！<span class="ch t4">这</span><span class="ch t4">是</span><span class="ch t4">做</span><span class="ch t4">饭</span><span class="ch t4">用</span><span class="ch t5">的</span>。”</div>
+          <div class="pinyin">“Bù kěyǐ! Zhè shì zuòfàn yòng de.”</div>
+          <div class="translation lang-en">&quot;No! This is for cooking.&quot;</div>
+          <div class="translation lang-es">«¡No puedes! Esto es para cocinar.»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">72.</div>
+          <button class="play-btn" type="button" data-audio="audio/072.mp3" aria-label="Play audio 72" title="Audio 072.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh"><span class="ch t3">凯</span><span class="ch t3">马</span><span class="ch t4">上</span><span class="ch t3">把</span><span class="vocab-word"><span class="ch t4">醋</span></span><span class="ch t4">放</span><span class="ch t5">了</span><span class="ch t2">回</span><span class="ch t4">去</span>：“<span class="ch t2">还</span><span class="ch t3">好</span><span class="ch t3">有</span><span class="ch t3">你</span><span class="ch t4">在</span>。”</div>
+          <div class="pinyin">Kǎi mǎshàng bǎ cù fàng le huíqù: “Hái hǎo yǒu nǐ zài.”</div>
+          <div class="translation lang-en">Kai immediately put the vinegar back: &quot;Good thing you&#x27;re here.&quot;</div>
+          <div class="translation lang-es">Kai volvió a dejar el vinagre de inmediato: «Menos mal que estás aquí.»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">73.</div>
+          <button class="play-btn" type="button" data-audio="audio/073.mp3" aria-label="Play audio 73" title="Audio 073.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t3">凯</span><span class="ch t2">同</span><span class="ch t2">学</span>，<span class="ch t4">这</span><span class="ch t4">一</span><span class="ch t2">题</span><span class="ch t2">零</span><span class="ch t1">分</span>！”</div>
+          <div class="pinyin">“Kǎi tóngxué, zhè yì tí líng fēn!”</div>
+          <div class="translation lang-en">&quot;Classmate Kai, zero points for this question!&quot;</div>
+          <div class="translation lang-es">«¡Compañero Kai, cero puntos en esta pregunta!»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">74.</div>
+          <button class="play-btn" type="button" data-audio="audio/074.mp3" aria-label="Play audio 74" title="Audio 074.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t3">老</span><span class="ch t1">师</span>，<span class="ch t3">可</span><span class="ch t3">以</span><span class="ch t4">再</span><span class="ch t3">给</span><span class="ch t3">我</span><span class="ch t2">一</span><span class="ch t4">次</span><span class="ch t1">机</span><span class="ch t4">会</span><span class="ch t5">吗</span>？”</div>
+          <div class="pinyin">“Lǎoshī, kěyǐ zài gěi wǒ yí cì jīhuì ma?”</div>
+          <div class="translation lang-en">&quot;Teacher, can you give me one more chance?&quot;</div>
+          <div class="translation lang-es">«Profesora, ¿me puede dar otra oportunidad?»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">75.</div>
+          <button class="play-btn" type="button" data-audio="audio/075.mp3" aria-label="Play audio 75" title="Audio 075.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t3">好</span><span class="ch t5">吧</span>，<span class="ch t4">下</span><span class="ch t4">一</span><span class="ch t2">题</span>。”</div>
+          <div class="pinyin">“Hǎo ba, xià yì tí.”</div>
+          <div class="translation lang-en">&quot;Okay, next question.&quot;</div>
+          <div class="translation lang-es">«Está bien, siguiente pregunta.»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">76.</div>
+          <button class="play-btn" type="button" data-audio="audio/076.mp3" aria-label="Play audio 76" title="Audio 076.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh"><span class="ch t3">我</span><span class="ch t5">们</span><span class="ch t2">来</span><span class="ch t4">到</span><span class="vocab-word"><span class="ch t2">零</span><span class="ch t2">食</span></span><span class="ch t1">区</span>，<span class="ch t3">凯</span><span class="ch t2">拿</span><span class="ch t3">起</span><span class="ch t2">一</span><span class="ch t4">袋</span><span class="ch t3">饼</span><span class="ch t1">干</span>：“<span class="ch t4">露</span><span class="ch t3">米</span>，<span class="ch t3">你</span><span class="ch t3">喜</span><span class="ch t5">欢</span><span class="ch t1">吃</span><span class="ch t4">这</span><span class="ch t5">个</span><span class="ch t5">吗</span>？”</div>
+          <div class="pinyin">Wǒmen láidào língshí qū, Kǎi náqǐ yí dài bǐnggān: “Lùmǐ, nǐ xǐhuan chī zhège ma?”</div>
+          <div class="translation lang-en">We arrived at the snack section, and Kai picked up a bag of cookies/biscuits: &quot;Lumi, do you like eating this?&quot;</div>
+          <div class="translation lang-es">Llegamos a la sección de botanas y Kai tomó una bolsa de galletas: «Lumi, ¿te gusta comer esto?»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">77.</div>
+          <button class="play-btn" type="button" data-audio="audio/077.mp3" aria-label="Play audio 77" title="Audio 077.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t3">喜</span><span class="ch t5">欢</span>，<span class="ch t4">但</span><span class="ch t4">是</span><span class="ch t4">不</span><span class="ch t2">能</span><span class="ch t1">吃</span><span class="ch t4">太</span><span class="ch t1">多</span>。”</div>
+          <div class="pinyin">“Xǐhuan, dànshì bù néng chī tài duō.”</div>
+          <div class="translation lang-en">&quot;I do, but I can&#x27;t eat too much.&quot;</div>
+          <div class="translation lang-es">«Sí me gusta, pero no puedo comer demasiado.»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">78.</div>
+          <button class="play-btn" type="button" data-audio="audio/078.mp3" aria-label="Play audio 78" title="Audio 078.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh"><span class="ch t1">他</span><span class="ch t4">又</span><span class="ch t2">拿</span><span class="ch t3">起</span><span class="ch t2">一</span><span class="ch t4">袋</span>：“<span class="ch t4">那</span><span class="ch t3">我</span><span class="ch t5">们</span><span class="ch t3">买</span><span class="ch t3">两</span><span class="ch t4">袋</span>，<span class="ch t2">一</span><span class="ch t4">袋</span><span class="ch t3">给</span><span class="ch t3">你</span>，<span class="ch t2">一</span><span class="ch t4">袋</span><span class="ch t3">给</span><span class="ch t3">我</span>。”</div>
+          <div class="pinyin">Tā yòu náqǐ yí dài: “Nà wǒmen mǎi liǎng dài, yí dài gěi nǐ, yí dài gěi wǒ.”</div>
+          <div class="translation lang-en">He picked up another bag: &quot;Then let&#x27;s buy two bags—one bag for you, one bag for me.&quot;</div>
+          <div class="translation lang-es">Tomó otra bolsa: «Entonces compremos dos bolsas: una para ti y otra para mí.»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">79.</div>
+          <button class="play-btn" type="button" data-audio="audio/079.mp3" aria-label="Play audio 79" title="Audio 079.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t3">好</span>。”</div>
+          <div class="pinyin">“Hǎo.”</div>
+          <div class="translation lang-en">&quot;Okay.&quot;</div>
+          <div class="translation lang-es">«Está bien.»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">80.</div>
+          <button class="play-btn" type="button" data-audio="audio/080.mp3" aria-label="Play audio 80" title="Audio 080.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh"><span class="ch t1">他</span><span class="ch t4">看</span><span class="ch t5">了</span><span class="ch t4">看</span><span class="vocab-word"><span class="ch t4">购</span><span class="ch t4">物</span><span class="ch t1">车</span></span>，<span class="ch t4">又</span><span class="ch t4">问</span>：“<span class="ch t3">我</span><span class="ch t5">们</span><span class="ch t4">要</span><span class="ch t2">不</span><span class="ch t4">要</span><span class="ch t3">给</span><span class="ch t3">米</span><span class="ch t4">洛</span><span class="ch t3">买</span><span class="ch t3">点</span><span class="ch t1">东</span><span class="ch t5">西</span>？”</div>
+          <div class="pinyin">Tā kàn le kàn gòuwùchē, yòu wèn: “Wǒmen yào bú yào gěi Mǐluò mǎi diǎn dōngxi?”</div>
+          <div class="translation lang-en">He looked at the shopping cart and asked again: &quot;Should we buy something for Miluo?&quot;</div>
+          <div class="translation lang-es">Miró el carrito de compras y volvió a preguntar: «¿Deberíamos comprarle algo a Miluo?»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">81.</div>
+          <button class="play-btn" type="button" data-audio="audio/081.mp3" aria-label="Play audio 81" title="Audio 081.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t3">你</span><span class="ch t2">还</span><span class="ch t4">记</span><span class="ch t5">得</span><span class="ch t3">米</span><span class="ch t4">洛</span><span class="ch t5">啊</span>？”</div>
+          <div class="pinyin">“Nǐ hái jìde Mǐluò a?”</div>
+          <div class="translation lang-en">&quot;You still remember Miluo?&quot;</div>
+          <div class="translation lang-es">«¿Todavía te acuerdas de Miluo?»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">82.</div>
+          <button class="play-btn" type="button" data-audio="audio/082.mp3" aria-label="Play audio 82" title="Audio 082.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t1">当</span><span class="ch t2">然</span>，<span class="ch t1">他</span><span class="ch t3">也</span><span class="ch t4">是</span><span class="ch t3">我</span><span class="ch t5">的</span><span class="ch t2">朋</span><span class="ch t5">友</span>。”</div>
+          <div class="pinyin">“Dāngrán, tā yě shì wǒ de péngyou.”</div>
+          <div class="translation lang-en">&quot;Of course, he&#x27;s my friend too.&quot;</div>
+          <div class="translation lang-es">«Por supuesto, él también es mi amigo.»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">83.</div>
+          <button class="play-btn" type="button" data-audio="audio/083.mp3" aria-label="Play audio 83" title="Audio 083.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh"><span class="ch t3">我</span><span class="ch t5">们</span><span class="ch t3">给</span><span class="ch t3">米</span><span class="ch t4">洛</span><span class="ch t3">买</span><span class="ch t5">了</span><span class="ch t4">一</span><span class="ch t3">小</span><span class="ch t4">袋</span><span class="ch t1">猫</span><span class="vocab-word"><span class="ch t2">零</span><span class="ch t2">食</span></span>。<span class="ch t3">凯</span><span class="ch t4">笑</span><span class="ch t5">着</span><span class="ch t1">说</span>：“<span class="ch t4">这</span><span class="ch t4">是</span><span class="ch t3">我</span><span class="ch t4">送</span><span class="ch t3">给</span><span class="ch t3">米</span><span class="ch t4">洛</span><span class="ch t5">的</span><span class="ch t3">礼</span><span class="ch t4">物</span>。”</div>
+          <div class="pinyin">Wǒmen gěi Mǐluò mǎi le yì xiǎo dài māo língshí. Kǎi xiàozhe shuō: “Zhè shì wǒ sònggěi Mǐluò de lǐwù.”</div>
+          <div class="translation lang-en">We bought a small bag of cat treats for Miluo. Kai said with a smile: &quot;This is my gift for Miluo.&quot;</div>
+          <div class="translation lang-es">Le compramos a Miluo una bolsita de premios para gato. Kai dijo sonriendo: «Este es mi regalo para Miluo.»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">84.</div>
+          <button class="play-btn" type="button" data-audio="audio/084.mp3" aria-label="Play audio 84" title="Audio 084.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t4">谢</span><span class="ch t5">谢</span>，<span class="ch t1">他</span><span class="ch t2">一</span><span class="ch t4">定</span><span class="ch t4">会</span><span class="ch t3">喜</span><span class="ch t5">欢</span><span class="ch t5">的</span>。”</div>
+          <div class="pinyin">“Xièxie, tā yídìng huì xǐhuan de.”</div>
+          <div class="translation lang-en">&quot;Thank you, he will definitely like it.&quot;</div>
+          <div class="translation lang-es">«Gracias, seguro que le va a encantar.»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">85.</div>
+          <button class="play-btn" type="button" data-audio="audio/085.mp3" aria-label="Play audio 85" title="Audio 085.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh"><span class="ch t3">买</span><span class="ch t2">完</span><span class="ch t1">东</span><span class="ch t5">西</span>，<span class="ch t3">我</span><span class="ch t5">们</span><span class="ch t2">来</span><span class="ch t4">到</span><span class="vocab-word"><span class="ch t1">收</span><span class="ch t2">银</span><span class="ch t2">台</span></span>。</div>
+          <div class="pinyin">Mǎiwán dōngxi, wǒmen láidào shōuyíntái.</div>
+          <div class="translation lang-en">After buying everything, we came to the checkout counter.</div>
+          <div class="translation lang-es">Después de comprar todo, llegamos a la caja.</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">86.</div>
+          <button class="play-btn" type="button" data-audio="audio/086.mp3" aria-label="Play audio 86" title="Audio 086.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh"><span class="ch t1">收</span><span class="ch t2">银</span><span class="ch t2">员</span><span class="ch t4">问</span>：“<span class="ch t2">您</span><span class="ch t3">好</span>，<span class="ch t1">需</span><span class="ch t4">要</span><span class="ch t4">袋</span><span class="ch t5">子</span><span class="ch t5">吗</span>？”</div>
+          <div class="pinyin">Shōuyínyuán wèn: “Nínhǎo, xūyào dàizi ma?”</div>
+          <div class="translation lang-en">The cashier asked: &quot;Hello, do you need bags?&quot;</div>
+          <div class="translation lang-es">El cajero preguntó: «Hola, ¿necesitan bolsas?»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">87.</div>
+          <button class="play-btn" type="button" data-audio="audio/087.mp3" aria-label="Play audio 87" title="Audio 087.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh"><span class="ch t3">凯</span><span class="ch t3">马</span><span class="ch t4">上</span><span class="ch t2">回</span><span class="ch t2">答</span>：“<span class="ch t1">需</span><span class="ch t4">要</span>，<span class="ch t4">谢</span><span class="ch t5">谢</span>。<span class="ch t3">两</span><span class="ch t5">个</span><span class="ch t4">袋</span><span class="ch t5">子</span>。”</div>
+          <div class="pinyin">Kǎi mǎshàng huídá: “Xūyào, xièxie. Liǎng ge dàizi.”</div>
+          <div class="translation lang-en">Kai immediately answered: &quot;Yes, thank you. Two bags.&quot;</div>
+          <div class="translation lang-es">Kai respondió enseguida: «Sí, gracias. Dos bolsas.»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">88.</div>
+          <button class="play-btn" type="button" data-audio="audio/088.mp3" aria-label="Play audio 88" title="Audio 088.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh"><span class="ch t1">收</span><span class="ch t2">银</span><span class="ch t2">员</span><span class="ch t1">说</span>：“<span class="vocab-word"><span class="ch t2">一</span><span class="ch t4">共</span></span><span class="ch t4">一</span><span class="ch t3">百</span><span class="ch t4">二</span><span class="ch t2">十</span><span class="ch t1">八</span><span class="ch t4">块</span><span class="ch t2">钱</span>。”</div>
+          <div class="pinyin">Shōuyínyuán shuō: “Yígòng yìbǎi èrshíbā kuài qián.”</div>
+          <div class="translation lang-en">The cashier said: &quot;That&#x27;s 128 yuan in total.&quot;</div>
+          <div class="translation lang-es">El cajero dijo: «Son 128 yuanes en total.»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">89.</div>
+          <button class="play-btn" type="button" data-audio="audio/089.mp3" aria-label="Play audio 89" title="Audio 089.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh"><span class="ch t3">凯</span><span class="ch t2">拿</span><span class="ch t1">出</span><span class="ch t3">手</span><span class="ch t1">机</span>：“<span class="ch t3">我</span><span class="ch t2">来</span><span class="ch t4">付</span><span class="ch t2">钱</span><span class="ch t5">吧</span>。”</div>
+          <div class="pinyin">Kǎi náchū shǒujī: “Wǒ lái fùqián ba.”</div>
+          <div class="translation lang-en">Kai took out his phone: &quot;Let me pay.&quot;</div>
+          <div class="translation lang-es">Kai sacó su teléfono: «Yo pago.»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">90.</div>
+          <button class="play-btn" type="button" data-audio="audio/090.mp3" aria-label="Play audio 90" title="Audio 090.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t2">不</span><span class="ch t4">用</span>，<span class="ch t4">这</span><span class="ch t4">是</span><span class="ch t3">我</span><span class="ch t3">买</span><span class="ch t5">的</span><span class="ch t1">东</span><span class="ch t5">西</span>。”</div>
+          <div class="pinyin">“Búyòng, zhè shì wǒ mǎi de dōngxi.”</div>
+          <div class="translation lang-en">&quot;No need, these are things I&#x27;m buying.&quot;</div>
+          <div class="translation lang-es">«No hace falta, estas son las cosas que estoy comprando yo.»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">91.</div>
+          <button class="play-btn" type="button" data-audio="audio/091.mp3" aria-label="Play audio 91" title="Audio 091.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t4">那</span><span class="ch t3">我</span><span class="ch t3">请</span><span class="ch t3">你</span><span class="ch t1">吃</span><span class="ch t3">午</span><span class="ch t4">饭</span>，<span class="ch t3">好</span><span class="ch t5">吗</span>？”</div>
+          <div class="pinyin">“Nà wǒ qǐng nǐ chī wǔfàn, hǎo ma?”</div>
+          <div class="translation lang-en">&quot;Then let me treat you to lunch, okay?&quot;</div>
+          <div class="translation lang-es">«Entonces déjame invitarte a almorzar, ¿sí?»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">92.</div>
+          <button class="play-btn" type="button" data-audio="audio/092.mp3" aria-label="Play audio 92" title="Audio 092.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t3">好</span><span class="ch t5">啊</span>！<span class="ch t2">不</span><span class="ch t4">过</span><span class="ch t4">下</span><span class="ch t4">次</span><span class="ch t3">我</span><span class="ch t3">请</span><span class="ch t3">你</span>。”</div>
+          <div class="pinyin">“Hǎo a! Búguò xià cì wǒ qǐng nǐ.”</div>
+          <div class="translation lang-en">&quot;Sure! Next time I&#x27;ll treat you though.&quot;</div>
+          <div class="translation lang-es">«¡Claro! Pero la próxima vez te invito yo.»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">93.</div>
+          <button class="play-btn" type="button" data-audio="audio/093.mp3" aria-label="Play audio 93" title="Audio 093.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh"><span class="ch t3">凯</span><span class="ch t4">笑</span><span class="ch t5">着</span><span class="ch t1">说</span>：“<span class="vocab-word"><span class="ch t4">一</span><span class="ch t2">言</span><span class="ch t2">为</span><span class="ch t4">定</span></span>。”</div>
+          <div class="pinyin">Kǎi xiàozhe shuō: “Yì yán wéi dìng.”</div>
+          <div class="translation lang-en">Kai said with a smile: &quot;It&#x27;s a deal.&quot;</div>
+          <div class="translation lang-es">Kai dijo sonriendo: «Trato hecho.»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">94.</div>
+          <button class="play-btn" type="button" data-audio="audio/094.mp3" aria-label="Play audio 94" title="Audio 094.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t5">哇</span>，<span class="ch t3">你</span><span class="ch t2">还</span><span class="ch t4">会</span><span class="ch t1">说</span><span class="ch t2">成</span><span class="ch t3">语</span>？”</div>
+          <div class="pinyin">“Wa, nǐ hái huì shuō chéngyǔ?”</div>
+          <div class="translation lang-en">&quot;Whoa, you even know idioms?&quot;</div>
+          <div class="translation lang-es">«¡Vaya, hasta sabes usar modismos (chéngyǔ)?»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">95.</div>
+          <button class="play-btn" type="button" data-audio="audio/095.mp3" aria-label="Play audio 95" title="Audio 095.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t1">当</span><span class="ch t2">然</span>，<span class="ch t3">我</span><span class="ch t2">昨</span><span class="ch t1">天</span><span class="ch t1">刚</span><span class="ch t2">学</span><span class="ch t5">的</span>。”</div>
+          <div class="pinyin">“Dāngrán, wǒ zuótiān gāng xué de.”</div>
+          <div class="translation lang-en">&quot;Of course, I just learned it yesterday.&quot;</div>
+          <div class="translation lang-es">«Por supuesto, lo acabo de aprender ayer.»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">96.</div>
+          <button class="play-btn" type="button" data-audio="audio/096.mp3" aria-label="Play audio 96" title="Audio 096.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t3">你</span><span class="ch t1">知</span><span class="ch t4">道</span><span class="ch t4">是</span><span class="ch t2">什</span><span class="ch t5">么</span><span class="ch t4">意</span><span class="ch t5">思</span><span class="ch t5">吗</span>？”</div>
+          <div class="pinyin">“Nǐ zhīdào shì shénme yìsi ma?”</div>
+          <div class="translation lang-en">&quot;Do you know what it means?&quot;</div>
+          <div class="translation lang-es">«¿Sabes qué significa?»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">97.</div>
+          <button class="play-btn" type="button" data-audio="audio/097.mp3" aria-label="Play audio 97" title="Audio 097.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t4">就</span><span class="ch t4">是</span><span class="ch t3">我</span><span class="ch t5">们</span><span class="ch t1">说</span><span class="ch t3">好</span><span class="ch t5">了</span>，<span class="ch t4">不</span><span class="ch t2">能</span><span class="ch t4">变</span>。”</div>
+          <div class="pinyin">“Jiùshì wǒmen shuōhǎo le, bù néng biàn.”</div>
+          <div class="translation lang-en">&quot;It means we&#x27;ve agreed on it, and it can&#x27;t be changed.&quot;</div>
+          <div class="translation lang-es">«Significa que ya quedamos de acuerdo y no se puede cambiar.»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">98.</div>
+          <button class="play-btn" type="button" data-audio="audio/098.mp3" aria-label="Play audio 98" title="Audio 098.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t1">非</span><span class="ch t2">常</span><span class="ch t3">好</span>！<span class="ch t4">这</span><span class="ch t4">一</span><span class="ch t2">题</span><span class="ch t3">给</span><span class="ch t3">你</span><span class="ch t4">二</span><span class="ch t2">十</span><span class="ch t1">分</span>！”</div>
+          <div class="pinyin">“Fēicháng hǎo! Zhè yì tí gěi nǐ èrshí fēn!”</div>
+          <div class="translation lang-en">&quot;Very good! I&#x27;ll give you twenty points for this question!&quot;</div>
+          <div class="translation lang-es">«¡Muy bien! ¡En esta pregunta te doy veinte puntos!»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">99.</div>
+          <button class="play-btn" type="button" data-audio="audio/099.mp3" aria-label="Play audio 99" title="Audio 099.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t4">谢</span><span class="ch t5">谢</span><span class="ch t3">老</span><span class="ch t1">师</span>。”</div>
+          <div class="pinyin">“Xièxie lǎoshī.”</div>
+          <div class="translation lang-en">&quot;Thank you, teacher.&quot;</div>
+          <div class="translation lang-es">«Gracias, profesora.»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">100.</div>
+          <button class="play-btn" type="button" data-audio="audio/100.mp3" aria-label="Play audio 100" title="Audio 100.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh"><span class="ch t3">走</span><span class="ch t1">出</span><span class="vocab-word"><span class="ch t1">超</span><span class="ch t4">市</span></span><span class="ch t3">以</span><span class="ch t4">后</span>，<span class="ch t3">凯</span><span class="ch t4">看</span><span class="ch t5">了</span><span class="ch t4">看</span><span class="ch t3">手</span><span class="ch t1">机</span>：“<span class="ch t3">已</span><span class="ch t1">经</span><span class="ch t2">十</span><span class="ch t4">二</span><span class="ch t3">点</span><span class="ch t5">了</span>，<span class="ch t4">露</span><span class="ch t3">米</span>，<span class="ch t3">你</span><span class="ch t4">饿</span><span class="ch t5">了</span><span class="ch t5">吗</span>？”</div>
+          <div class="pinyin">Zǒuchū chāoshì yǐhòu, Kǎi kàn le kàn shǒujī: “Yǐjīng shí&#x27;èr diǎn le, Lùmǐ, nǐ è le ma?”</div>
+          <div class="translation lang-en">After walking out of the supermarket, Kai looked at his phone: &quot;It&#x27;s already twelve o&#x27;clock, Lumi, are you hungry?&quot;</div>
+          <div class="translation lang-es">Después de salir del supermercado, Kai miró su teléfono: «Ya son las doce, Lumi, ¿tienes hambre?»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">101.</div>
+          <button class="play-btn" type="button" data-audio="audio/101.mp3" aria-label="Play audio 101" title="Audio 101.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t3">有</span><span class="ch t4">一</span><span class="ch t3">点</span>。<span class="ch t3">你</span><span class="ch t3">想</span><span class="ch t1">吃</span><span class="ch t2">什</span><span class="ch t5">么</span>？”</div>
+          <div class="pinyin">“Yǒu yìdiǎn. Nǐ xiǎng chī shénme?”</div>
+          <div class="translation lang-en">&quot;A little bit. What do you want to eat?&quot;</div>
+          <div class="translation lang-es">«Un poco. ¿Qué quieres comer?»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">102.</div>
+          <button class="play-btn" type="button" data-audio="audio/102.mp3" aria-label="Play audio 102" title="Audio 102.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t1">宫</span><span class="ch t3">保</span><span class="ch t1">鸡</span><span class="ch t1">丁</span>。”</div>
+          <div class="pinyin">“Gōngbǎo jīdīng.”</div>
+          <div class="translation lang-en">&quot;Kung Pao chicken.&quot;</div>
+          <div class="translation lang-es">«Pollo Kung Pao.»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">103.</div>
+          <button class="play-btn" type="button" data-audio="audio/103.mp3" aria-label="Play audio 103" title="Audio 103.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t4">又</span><span class="ch t4">是</span><span class="ch t1">宫</span><span class="ch t3">保</span><span class="ch t1">鸡</span><span class="ch t1">丁</span>？”</div>
+          <div class="pinyin">“Yòu shì gōngbǎo jīdīng?”</div>
+          <div class="translation lang-en">&quot;Kung Pao chicken again?&quot;</div>
+          <div class="translation lang-es">«¿Otra vez pollo Kung Pao?»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">104.</div>
+          <button class="play-btn" type="button" data-audio="audio/104.mp3" aria-label="Play audio 104" title="Audio 104.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t1">因</span><span class="ch t4">为</span><span class="ch t1">真</span><span class="ch t5">的</span><span class="ch t3">很</span><span class="ch t3">好</span><span class="ch t1">吃</span>。”</div>
+          <div class="pinyin">“Yīnwèi zhēn de hěn hǎochī.”</div>
+          <div class="translation lang-en">&quot;Because it&#x27;s really delicious.&quot;</div>
+          <div class="translation lang-es">«Porque de verdad está delicioso.»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">105.</div>
+          <button class="play-btn" type="button" data-audio="audio/105.mp3" aria-label="Play audio 105" title="Audio 105.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t1">今</span><span class="ch t1">天</span><span class="ch t3">我</span><span class="ch t5">们</span><span class="ch t4">去</span><span class="ch t1">吃</span><span class="vocab-word"><span class="ch t2">牛</span><span class="ch t4">肉</span><span class="ch t4">面</span></span><span class="ch t5">吧</span>。”</div>
+          <div class="pinyin">“Jīntiān wǒmen qù chī niúròumiàn ba.”</div>
+          <div class="translation lang-en">&quot;Let&#x27;s go eat beef noodles today.&quot;</div>
+          <div class="translation lang-es">«Hoy vayamos a comer fideos con carne de res.»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">106.</div>
+          <button class="play-btn" type="button" data-audio="audio/106.mp3" aria-label="Play audio 106" title="Audio 106.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t3">好</span>，<span class="ch t3">我</span><span class="ch t3">也</span><span class="ch t3">喜</span><span class="ch t5">欢</span><span class="vocab-word"><span class="ch t2">牛</span><span class="ch t4">肉</span><span class="ch t4">面</span></span>。”</div>
+          <div class="pinyin">“Hǎo, wǒ yě xǐhuan niúròumiàn.”</div>
+          <div class="translation lang-en">&quot;Okay, I like beef noodles too.&quot;</div>
+          <div class="translation lang-es">«Bien, a mí también me gustan los fideos con carne de res.»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">107.</div>
+          <button class="play-btn" type="button" data-audio="audio/107.mp3" aria-label="Play audio 107" title="Audio 107.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh"><span class="ch t3">我</span><span class="ch t5">们</span><span class="ch t2">来</span><span class="ch t4">到</span><span class="ch t4">一</span><span class="ch t1">家</span><span class="ch t3">小</span><span class="ch t4">面</span><span class="ch t3">馆</span>。<span class="ch t3">我</span><span class="ch t4">对</span><span class="ch t3">凯</span><span class="ch t1">说</span>：“<span class="ch t1">今</span><span class="ch t1">天</span><span class="ch t3">你</span><span class="ch t2">来</span><span class="ch t3">点</span><span class="ch t4">菜</span>。”</div>
+          <div class="pinyin">Wǒmen láidào yì jiā xiǎo miànguǎn. Wǒ duì Kǎi shuō: “Jīntiān nǐ lái diǎncài.”</div>
+          <div class="translation lang-en">We arrived at a small noodle shop. I said to Kai: &quot;Today you order the food.&quot;</div>
+          <div class="translation lang-es">Llegamos a un pequeño restaurante de fideos. Le dije a Kai: «Hoy pides tú la comida.»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">108.</div>
+          <button class="play-btn" type="button" data-audio="audio/108.mp3" aria-label="Play audio 108" title="Audio 108.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t2">没</span><span class="ch t4">问</span><span class="ch t2">题</span>。”</div>
+          <div class="pinyin">“Méi wèntí.”</div>
+          <div class="translation lang-en">&quot;No problem.&quot;</div>
+          <div class="translation lang-es">«Sin problema.»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">109.</div>
+          <button class="play-btn" type="button" data-audio="audio/109.mp3" aria-label="Play audio 109" title="Audio 109.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh"><span class="ch t3">凯</span><span class="ch t4">对</span><span class="ch t2">服</span><span class="ch t4">务</span><span class="ch t2">员</span><span class="ch t1">说</span>：“<span class="ch t2">您</span><span class="ch t3">好</span>，<span class="ch t3">我</span><span class="ch t4">要</span><span class="ch t3">两</span><span class="ch t3">碗</span><span class="vocab-word"><span class="ch t2">牛</span><span class="ch t4">肉</span><span class="ch t4">面</span></span>，<span class="ch t4">谢</span><span class="ch t5">谢</span>。”</div>
+          <div class="pinyin">Kǎi duì fúwùyuán shuō: “Nínhǎo, wǒ yào liǎng wǎn niúròumiàn, xièxie.”</div>
+          <div class="translation lang-en">Kai said to the waiter: &quot;Hello, I&#x27;d like two bowls of beef noodles, thank you.&quot;</div>
+          <div class="translation lang-es">Kai le dijo al mesero: «Hola, quiero dos tazones de fideos con carne de res, gracias.»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">110.</div>
+          <button class="play-btn" type="button" data-audio="audio/110.mp3" aria-label="Play audio 110" title="Audio 110.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh"><span class="ch t2">服</span><span class="ch t4">务</span><span class="ch t2">员</span><span class="ch t4">问</span>：“<span class="ch t4">要</span><span class="vocab-word"><span class="ch t4">辣</span></span><span class="ch t5">的</span><span class="ch t5">吗</span>？”</div>
+          <div class="pinyin">Fúwùyuán wèn: “Yào là de ma?”</div>
+          <div class="translation lang-en">The waiter asked: &quot;Do you want them spicy?&quot;</div>
+          <div class="translation lang-es">El mesero preguntó: «¿Los quieren picantes?»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">111.</div>
+          <button class="play-btn" type="button" data-audio="audio/111.mp3" aria-label="Play audio 111" title="Audio 111.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh"><span class="ch t3">凯</span><span class="ch t3">转</span><span class="ch t4">过</span><span class="ch t2">头</span><span class="ch t4">问</span><span class="ch t3">我</span>：“<span class="ch t4">露</span><span class="ch t3">米</span>，<span class="ch t3">你</span><span class="ch t1">吃</span><span class="vocab-word"><span class="ch t4">辣</span></span><span class="ch t5">吗</span>？”</div>
+          <div class="pinyin">Kǎi zhuǎnguò tóu wèn wǒ: “Lùmǐ, nǐ chī là ma?”</div>
+          <div class="translation lang-en">Kai turned his head and asked me: &quot;Lumi, do you eat spicy food?&quot;</div>
+          <div class="translation lang-es">Kai volteó y me preguntó: «Lumi, ¿comes picante?»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">112.</div>
+          <button class="play-btn" type="button" data-audio="audio/112.mp3" aria-label="Play audio 112" title="Audio 112.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t3">我</span><span class="ch t1">吃</span><span class="ch t4">一</span><span class="ch t3">点</span><span class="vocab-word"><span class="ch t4">辣</span></span>。”</div>
+          <div class="pinyin">“Wǒ chī yìdiǎn là.”</div>
+          <div class="translation lang-en">&quot;I eat a little spicy.&quot;</div>
+          <div class="translation lang-es">«Como un poco de picante.»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">113.</div>
+          <button class="play-btn" type="button" data-audio="audio/113.mp3" aria-label="Play audio 113" title="Audio 113.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh"><span class="ch t3">凯</span><span class="ch t4">对</span><span class="ch t2">服</span><span class="ch t4">务</span><span class="ch t2">员</span><span class="ch t1">说</span>：“<span class="ch t4">一</span><span class="ch t3">碗</span><span class="vocab-word"><span class="ch t4">辣</span></span><span class="ch t5">的</span>，<span class="ch t4">一</span><span class="ch t3">碗</span><span class="ch t2">不</span><span class="vocab-word"><span class="ch t4">辣</span></span><span class="ch t5">的</span>。<span class="ch t4">谢</span><span class="ch t5">谢</span>。”</div>
+          <div class="pinyin">Kǎi duì fúwùyuán shuō: “Yì wǎn là de, yì wǎn bú là de. Xièxie.”</div>
+          <div class="translation lang-en">Kai said to the waiter: &quot;One spicy, one not spicy. Thank you.&quot;</div>
+          <div class="translation lang-es">Kai le dijo al mesero: «Uno picante y uno sin picante. Gracias.»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">114.</div>
+          <button class="play-btn" type="button" data-audio="audio/114.mp3" aria-label="Play audio 114" title="Audio 114.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh"><span class="ch t3">我</span><span class="ch t4">笑</span><span class="ch t5">着</span><span class="ch t4">问</span><span class="ch t1">他</span>：“<span class="ch t3">你</span><span class="ch t2">不</span><span class="ch t4">是</span><span class="ch t3">很</span><span class="ch t3">喜</span><span class="ch t5">欢</span><span class="ch t1">吃</span><span class="vocab-word"><span class="ch t4">辣</span></span><span class="ch t5">吗</span>？”</div>
+          <div class="pinyin">Wǒ xiàozhe wèn tā: “Nǐ bú shì hěn xǐhuan chī là ma?”</div>
+          <div class="translation lang-en">I smiled and asked him: &quot;Don&#x27;t you really like eating spicy food?&quot;</div>
+          <div class="translation lang-es">Le pregunté sonriendo: «¿No te gustaba mucho comer picante?»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">115.</div>
+          <button class="play-btn" type="button" data-audio="audio/115.mp3" aria-label="Play audio 115" title="Audio 115.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t3">喜</span><span class="ch t5">欢</span>，<span class="ch t4">但</span><span class="ch t4">是</span><span class="ch t3">我</span><span class="ch t5">的</span><span class="ch t3">嘴</span><span class="ch t5">巴</span><span class="ch t4">不</span><span class="ch t3">喜</span><span class="ch t5">欢</span>。”</div>
+          <div class="pinyin">“Xǐhuan, dànshì wǒ de zuǐba bù xǐhuan.”</div>
+          <div class="translation lang-en">&quot;I do, but my mouth doesn&#x27;t like it.&quot;</div>
+          <div class="translation lang-es">«Sí me gusta, pero a mi boca no le gusta.»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">116.</div>
+          <button class="play-btn" type="button" data-audio="audio/116.mp3" aria-label="Play audio 116" title="Audio 116.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh"><span class="ch t4">过</span><span class="ch t5">了</span><span class="ch t2">一</span><span class="ch t4">会</span><span class="ch t5">儿</span>，<span class="ch t3">两</span><span class="ch t3">碗</span><span class="ch t4">热</span><span class="ch t4">热</span><span class="ch t5">的</span><span class="vocab-word"><span class="ch t2">牛</span><span class="ch t4">肉</span><span class="ch t4">面</span></span><span class="ch t2">来</span><span class="ch t5">了</span>。<span class="ch t3">凯</span><span class="ch t1">吃</span><span class="ch t5">了</span><span class="ch t4">一</span><span class="ch t3">口</span>：“<span class="ch t5">哇</span>，<span class="ch t1">真</span><span class="ch t3">好</span><span class="ch t1">吃</span>！”</div>
+          <div class="pinyin">Guò le yíhuìr, liǎng wǎn rèrè de niúròumiàn lái le. Kǎi chī le yì kǒu: “Wa, zhēn hǎochī!”</div>
+          <div class="translation lang-en">After a while, two steaming hot bowls of beef noodles arrived. Kai took a bite: &quot;Wow, so delicious!&quot;</div>
+          <div class="translation lang-es">Al rato llegaron dos tazones bien calientes de fideos con carne de res. Kai probó un bocado: «¡Guau, qué delicioso!»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">117.</div>
+          <button class="play-btn" type="button" data-audio="audio/117.mp3" aria-label="Play audio 117" title="Audio 117.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t4">慢</span><span class="ch t4">一</span><span class="ch t3">点</span><span class="ch t5">儿</span>，<span class="ch t3">小</span><span class="ch t1">心</span><span class="ch t4">烫</span>！”</div>
+          <div class="pinyin">“Màn yìdiǎnr, xiǎoxīn tàng!”</div>
+          <div class="translation lang-en">&quot;Slow down a bit, careful it&#x27;s hot!&quot;</div>
+          <div class="translation lang-es">«¡Come más despacio, cuidado que quema!»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">118.</div>
+          <button class="play-btn" type="button" data-audio="audio/118.mp3" aria-label="Play audio 118" title="Audio 118.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t1">知</span><span class="ch t4">道</span><span class="ch t5">了</span>，<span class="ch t3">老</span><span class="ch t1">师</span>。”</div>
+          <div class="pinyin">“Zhīdào le, lǎoshī.”</div>
+          <div class="translation lang-en">&quot;Got it, teacher.&quot;</div>
+          <div class="translation lang-es">«Entendido, profesora.»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">119.</div>
+          <button class="play-btn" type="button" data-audio="audio/119.mp3" aria-label="Play audio 119" title="Audio 119.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh"><span class="ch t1">吃</span><span class="ch t4">饭</span><span class="ch t5">的</span><span class="ch t2">时</span><span class="ch t5">候</span>，<span class="ch t3">凯</span><span class="ch t1">突</span><span class="ch t2">然</span><span class="ch t4">问</span><span class="ch t3">我</span>：“<span class="ch t4">露</span><span class="ch t3">米</span>，<span class="ch t3">你</span><span class="ch t4">会</span><span class="ch t4">做</span><span class="ch t1">宫</span><span class="ch t3">保</span><span class="ch t1">鸡</span><span class="ch t1">丁</span><span class="ch t5">吗</span>？”</div>
+          <div class="pinyin">Chīfàn de shíhou, Kǎi tūrán wèn wǒ: “Lùmǐ, nǐ huì zuò gōngbǎo jīdīng ma?”</div>
+          <div class="translation lang-en">While eating, Kai suddenly asked me: &quot;Lumi, do you know how to make Kung Pao chicken?&quot;</div>
+          <div class="translation lang-es">Mientras comíamos, Kai me preguntó de repente: «Lumi, ¿sabes preparar pollo Kung Pao?»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">120.</div>
+          <button class="play-btn" type="button" data-audio="audio/120.mp3" aria-label="Play audio 120" title="Audio 120.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t1">当</span><span class="ch t2">然</span><span class="ch t4">会</span>。”</div>
+          <div class="pinyin">“Dāngrán huì.”</div>
+          <div class="translation lang-en">&quot;Of course I do.&quot;</div>
+          <div class="translation lang-es">«Claro que sí.»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">121.</div>
+          <button class="play-btn" type="button" data-audio="audio/121.mp3" aria-label="Play audio 121" title="Audio 121.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t2">难</span><span class="ch t4">不</span><span class="ch t2">难</span>？”</div>
+          <div class="pinyin">“Nán bù nán?”</div>
+          <div class="translation lang-en">&quot;Is it hard?&quot;</div>
+          <div class="translation lang-es">«¿Es difícil?»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">122.</div>
+          <button class="play-btn" type="button" data-audio="audio/122.mp3" aria-label="Play audio 122" title="Audio 122.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t2">不</span><span class="ch t4">太</span><span class="ch t2">难</span>。”</div>
+          <div class="pinyin">“Bú tài nán.”</div>
+          <div class="translation lang-en">&quot;Not too hard.&quot;</div>
+          <div class="translation lang-es">«No es muy difícil.»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">123.</div>
+          <button class="play-btn" type="button" data-audio="audio/123.mp3" aria-label="Play audio 123" title="Audio 123.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t4">那</span><span class="ch t3">你</span><span class="ch t3">可</span><span class="ch t3">以</span><span class="ch t1">教</span><span class="ch t3">我</span><span class="ch t5">吗</span>？”</div>
+          <div class="pinyin">“Nà nǐ kěyǐ jiāo wǒ ma?”</div>
+          <div class="translation lang-en">&quot;Then can you teach me?&quot;</div>
+          <div class="translation lang-es">«Entonces, ¿me puedes enseñar?»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">124.</div>
+          <button class="play-btn" type="button" data-audio="audio/124.mp3" aria-label="Play audio 124" title="Audio 124.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t3">可</span><span class="ch t3">以</span><span class="ch t5">呀</span>。”</div>
+          <div class="pinyin">“Kěyǐ ya.”</div>
+          <div class="translation lang-en">&quot;Sure.&quot;</div>
+          <div class="translation lang-es">«Claro que sí.»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">125.</div>
+          <button class="play-btn" type="button" data-audio="audio/125.mp3" aria-label="Play audio 125" title="Audio 125.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t4">下</span><span class="ch t5">个</span><span class="ch t1">星</span><span class="ch t1">期</span>，<span class="ch t3">你</span><span class="ch t2">来</span><span class="ch t3">我</span><span class="ch t1">家</span><span class="ch t1">吃</span><span class="ch t4">饭</span><span class="ch t5">吧</span>。<span class="ch t3">我</span><span class="ch t3">想</span><span class="ch t3">给</span><span class="ch t3">你</span><span class="ch t4">做</span><span class="ch t1">宫</span><span class="ch t3">保</span><span class="ch t1">鸡</span><span class="ch t1">丁</span>。”</div>
+          <div class="pinyin">“Xià ge xīngqī, nǐ lái wǒ jiā chīfàn ba. Wǒ xiǎng gěi nǐ zuò gōngbǎo jīdīng.”</div>
+          <div class="translation lang-en">&quot;Next week, come over to my place for dinner. I want to make Kung Pao chicken for you.&quot;</div>
+          <div class="translation lang-es">«La próxima semana ven a comer a mi casa. Quiero prepararte pollo Kung Pao.»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">126.</div>
+          <button class="play-btn" type="button" data-audio="audio/126.mp3" aria-label="Play audio 126" title="Audio 126.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t3">你</span><span class="ch t1">真</span><span class="ch t5">的</span><span class="ch t4">会</span><span class="ch t4">做</span><span class="ch t5">吗</span>？”</div>
+          <div class="pinyin">“Nǐ zhēn de huì zuò ma?”</div>
+          <div class="translation lang-en">&quot;Do you really know how to make it?&quot;</div>
+          <div class="translation lang-es">«¿De verdad sabes prepararlo?»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">127.</div>
+          <button class="play-btn" type="button" data-audio="audio/127.mp3" aria-label="Play audio 127" title="Audio 127.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t4">现</span><span class="ch t4">在</span><span class="ch t2">不</span><span class="ch t4">会</span>，<span class="ch t4">但</span><span class="ch t4">是</span><span class="ch t4">下</span><span class="ch t5">个</span><span class="ch t1">星</span><span class="ch t1">期</span><span class="ch t4">就</span><span class="ch t4">会</span><span class="ch t5">了</span>。”</div>
+          <div class="pinyin">“Xiànzài bú huì, dànshì xià ge xīngqī jiù huì le.”</div>
+          <div class="translation lang-en">&quot;Not right now, but by next week I will.&quot;</div>
+          <div class="translation lang-es">«Ahora mismo no sé, pero para la próxima semana ya sabré.»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">128.</div>
+          <button class="play-btn" type="button" data-audio="audio/128.mp3" aria-label="Play audio 128" title="Audio 128.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t4">这</span><span class="ch t5">么</span><span class="ch t4">快</span>？”</div>
+          <div class="pinyin">“Zhème kuài?”</div>
+          <div class="translation lang-en">&quot;That fast?&quot;</div>
+          <div class="translation lang-es">«¿Tan rápido?»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">129.</div>
+          <button class="play-btn" type="button" data-audio="audio/129.mp3" aria-label="Play audio 129" title="Audio 129.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t3">我</span><span class="ch t5">的</span><span class="ch t1">中</span><span class="ch t2">文</span><span class="ch t3">老</span><span class="ch t1">师</span><span class="ch t1">说</span><span class="ch t4">过</span>，<span class="ch t2">熟</span><span class="ch t2">能</span><span class="ch t1">生</span><span class="ch t3">巧</span>。”</div>
+          <div class="pinyin">“Wǒ de Zhōngwén lǎoshī shuōguò, shú néng shēng qiǎo.”</div>
+          <div class="translation lang-en">&quot;My Chinese teacher once said, practice makes perfect.&quot;</div>
+          <div class="translation lang-es">«Mi profesora de chino dijo una vez: la práctica hace al maestro.»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">130.</div>
+          <button class="play-btn" type="button" data-audio="audio/130.mp3" aria-label="Play audio 130" title="Audio 130.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh"><span class="ch t3">我</span><span class="ch t4">笑</span><span class="ch t5">着</span><span class="ch t1">说</span>：“<span class="ch t3">好</span><span class="ch t5">吧</span>，<span class="ch t4">但</span><span class="ch t4">是</span><span class="ch t4">记</span><span class="ch t5">得</span><span class="ch t1">先</span><span class="ch t3">买</span><span class="ch t1">鸡</span><span class="ch t4">肉</span>，<span class="ch t2">不</span><span class="ch t4">要</span><span class="ch t3">买</span><span class="ch t4">错</span><span class="ch t5">了</span>！”</div>
+          <div class="pinyin">Wǒ xiàozhe shuō: “Hǎo ba, dànshì jìde xiān mǎi jīròu, búyào mǎi cuò le!”</div>
+          <div class="translation lang-en">I said with a smile: &quot;Okay, but remember to buy chicken first, don&#x27;t buy the wrong thing!&quot;</div>
+          <div class="translation lang-es">Dije sonriendo: «Está bien, pero recuerda comprar pollo primero, ¡no te vayas a equivocar!»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">131.</div>
+          <button class="play-btn" type="button" data-audio="audio/131.mp3" aria-label="Play audio 131" title="Audio 131.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t4">放</span><span class="ch t1">心</span><span class="ch t5">吧</span>，<span class="ch t3">我</span><span class="ch t2">一</span><span class="ch t4">定</span><span class="ch t4">会</span><span class="ch t3">买</span><span class="ch t1">鸡</span><span class="ch t4">肉</span>，<span class="ch t2">不</span><span class="ch t4">会</span><span class="ch t3">买</span><span class="ch t2">鱼</span>。”</div>
+          <div class="pinyin">“Fàngxīn ba, wǒ yídìng huì mǎi jīròu, bú huì mǎi yú.”</div>
+          <div class="translation lang-en">&quot;Don&#x27;t worry, I&#x27;ll definitely buy chicken, I won&#x27;t buy fish.&quot;</div>
+          <div class="translation lang-es">«Tranquila, seguro que compro pollo, no compraré pescado.»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">132.</div>
+          <button class="play-btn" type="button" data-audio="audio/132.mp3" aria-label="Play audio 132" title="Audio 132.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh"><span class="ch t1">吃</span><span class="ch t2">完</span><span class="ch t4">饭</span><span class="ch t3">以</span><span class="ch t4">后</span>，<span class="ch t3">我</span><span class="ch t5">们</span><span class="ch t4">一</span><span class="ch t3">起</span><span class="ch t3">往</span><span class="ch t2">学</span><span class="ch t4">校</span><span class="ch t3">走</span>。<span class="ch t3">凯</span><span class="ch t1">帮</span><span class="ch t3">我</span><span class="ch t2">拿</span><span class="ch t5">着</span><span class="ch t3">两</span><span class="ch t5">个</span><span class="ch t4">购</span><span class="ch t4">物</span><span class="ch t4">袋</span>。</div>
+          <div class="pinyin">Chīwán fàn yǐhòu, wǒmen yìqǐ wǎng xuéxiào zǒu. Kǎi bāng wǒ názhe liǎng ge gòuwùdài.</div>
+          <div class="translation lang-en">After finishing the meal, we walked toward the school together. Kai helped me carry the two shopping bags.</div>
+          <div class="translation lang-es">Después de comer, caminamos juntos hacia la escuela. Kai me ayudó a llevar las dos bolsas de compras.</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">133.</div>
+          <button class="play-btn" type="button" data-audio="audio/133.mp3" aria-label="Play audio 133" title="Audio 133.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t3">凯</span>，<span class="ch t1">今</span><span class="ch t1">天</span><span class="ch t5">的</span><span class="ch t1">中</span><span class="ch t2">文</span><span class="ch t3">考</span><span class="ch t4">试</span><span class="ch t2">结</span><span class="ch t4">束</span><span class="ch t5">了</span>。”</div>
+          <div class="pinyin">“Kǎi, jīntiān de Zhōngwén kǎoshì jiéshù le.”</div>
+          <div class="translation lang-en">&quot;Kai, today&#x27;s Chinese test is over.&quot;</div>
+          <div class="translation lang-es">«Kai, el examen de chino de hoy ha terminado.»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">134.</div>
+          <button class="play-btn" type="button" data-audio="audio/134.mp3" aria-label="Play audio 134" title="Audio 134.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t3">老</span><span class="ch t1">师</span>，<span class="ch t3">我</span><span class="ch t3">有</span><span class="ch t1">多</span><span class="ch t5">少</span><span class="ch t1">分</span>？”</div>
+          <div class="pinyin">“Lǎoshī, wǒ yǒu duōshao fēn?”</div>
+          <div class="translation lang-en">&quot;Teacher, how many points did I get?&quot;</div>
+          <div class="translation lang-es">«Profesora, ¿cuántos puntos saqué?»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">135.</div>
+          <button class="play-btn" type="button" data-audio="audio/135.mp3" aria-label="Play audio 135" title="Audio 135.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t3">九</span><span class="ch t2">十</span><span class="ch t1">分</span>。”</div>
+          <div class="pinyin">“Jiǔshí fēn.”</div>
+          <div class="translation lang-en">&quot;Ninety points.&quot;</div>
+          <div class="translation lang-es">«Noventa puntos.»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">136.</div>
+          <button class="play-btn" type="button" data-audio="audio/136.mp3" aria-label="Play audio 136" title="Audio 136.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t4">为</span><span class="ch t2">什</span><span class="ch t5">么</span><span class="ch t2">不</span><span class="ch t4">是</span><span class="ch t4">一</span><span class="ch t3">百</span><span class="ch t1">分</span>？”</div>
+          <div class="pinyin">“Wèishénme bú shì yìbǎi fēn?”</div>
+          <div class="translation lang-en">&quot;Why wasn&#x27;t it a hundred points?&quot;</div>
+          <div class="translation lang-es">«¿Por qué no cien puntos?»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">137.</div>
+          <button class="play-btn" type="button" data-audio="audio/137.mp3" aria-label="Play audio 137" title="Audio 137.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t1">因</span><span class="ch t4">为</span><span class="ch t3">你</span><span class="ch t4">差</span><span class="ch t4">一</span><span class="ch t3">点</span><span class="ch t1">喝</span><span class="ch t5">了</span><span class="vocab-word"><span class="ch t4">醋</span></span>。”</div>
+          <div class="pinyin">“Yīnwèi nǐ chà yìdiǎn hē le cù.”</div>
+          <div class="translation lang-en">&quot;Because you almost drank vinegar.&quot;</div>
+          <div class="translation lang-es">«Porque casi te tomas el vinagre.»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">138.</div>
+          <button class="play-btn" type="button" data-audio="audio/138.mp3" aria-label="Play audio 138" title="Audio 138.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t4">那</span><span class="ch t3">我</span><span class="ch t1">帮</span><span class="ch t3">你</span><span class="ch t2">拿</span><span class="ch t1">东</span><span class="ch t5">西</span>，<span class="ch t3">可</span><span class="ch t3">以</span><span class="ch t4">再</span><span class="ch t1">加</span><span class="ch t2">十</span><span class="ch t1">分</span><span class="ch t5">吗</span>？”</div>
+          <div class="pinyin">“Nà wǒ bāng nǐ ná dōngxi, kěyǐ zài jiā shí fēn ma?”</div>
+          <div class="translation lang-en">&quot;Then since I&#x27;m helping you carry your things, can you add ten more points?&quot;</div>
+          <div class="translation lang-es">«Entonces, como te estoy ayudando a cargar las cosas, ¿me puedes sumar diez puntos más?»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">139.</div>
+          <button class="play-btn" type="button" data-audio="audio/139.mp3" aria-label="Play audio 139" title="Audio 139.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t1">哈</span><span class="ch t1">哈</span>，<span class="ch t3">好</span><span class="ch t5">吧</span>，<span class="ch t4">一</span><span class="ch t3">百</span><span class="ch t1">分</span>！”</div>
+          <div class="pinyin">“Hāhā, hǎo ba, yìbǎi fēn!”</div>
+          <div class="translation lang-en">&quot;Haha, okay, a hundred points!&quot;</div>
+          <div class="translation lang-es">«Jaja, está bien, ¡cien puntos!»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">140.</div>
+          <button class="play-btn" type="button" data-audio="audio/140.mp3" aria-label="Play audio 140" title="Audio 140.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t4">太</span><span class="ch t3">好</span><span class="ch t5">了</span>！<span class="ch t3">我</span><span class="ch t1">今</span><span class="ch t1">天</span><span class="ch t4">是</span><span class="ch t5">个</span><span class="ch t3">好</span><span class="ch t2">学</span><span class="ch t5">生</span>。”</div>
+          <div class="pinyin">“Tài hǎo le! Wǒ jīntiān shì ge hǎo xuésheng.”</div>
+          <div class="translation lang-en">&quot;Awesome! Today I&#x27;m a good student.&quot;</div>
+          <div class="translation lang-es">«¡Genial! Hoy soy un buen estudiante.»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">141.</div>
+          <button class="play-btn" type="button" data-audio="audio/141.mp3" aria-label="Play audio 141" title="Audio 141.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t4">对</span>，<span class="ch t2">一</span><span class="ch t5">个</span><span class="ch t3">很</span><span class="ch t4">会</span><span class="ch t1">吃</span><span class="ch t4">饭</span><span class="ch t5">的</span><span class="ch t3">好</span><span class="ch t2">学</span><span class="ch t5">生</span>。”</div>
+          <div class="pinyin">“Duì, yí ge hěn huì chīfàn de hǎo xuésheng.”</div>
+          <div class="translation lang-en">&quot;Yes, a good student who is very good at eating.&quot;</div>
+          <div class="translation lang-es">«Sí, un buen estudiante que es muy bueno comiendo.»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">142.</div>
+          <button class="play-btn" type="button" data-audio="audio/142.mp3" aria-label="Play audio 142" title="Audio 142.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh"><span class="ch t3">我</span><span class="ch t5">们</span><span class="ch t1">都</span><span class="ch t4">笑</span><span class="ch t5">了</span>。</div>
+          <div class="pinyin">Wǒmen dōu xiào le.</div>
+          <div class="translation lang-en">We both laughed.</div>
+          <div class="translation lang-es">Los dos nos reímos.</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">143.</div>
+          <button class="play-btn" type="button" data-audio="audio/143.mp3" aria-label="Play audio 143" title="Audio 143.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh"><span class="ch t4">到</span><span class="ch t5">了</span><span class="ch t2">学</span><span class="ch t4">校</span><span class="ch t2">门</span><span class="ch t3">口</span>，<span class="ch t3">凯</span><span class="ch t3">把</span><span class="ch t4">购</span><span class="ch t4">物</span><span class="ch t4">袋</span><span class="ch t3">给</span><span class="ch t3">我</span>：“<span class="ch t4">露</span><span class="ch t3">米</span>，<span class="ch t4">谢</span><span class="ch t5">谢</span><span class="ch t3">你</span>，<span class="ch t1">今</span><span class="ch t1">天</span><span class="ch t3">我</span><span class="ch t3">很</span><span class="ch t1">开</span><span class="ch t1">心</span>。”</div>
+          <div class="pinyin">Dào le xuéxiào ménkǒu, Kǎi bǎ gòuwùdài gěi wǒ: “Lùmǐ, xièxie nǐ, jīntiān wǒ hěn kāixīn.”</div>
+          <div class="translation lang-en">When we arrived at the school gate, Kai handed the shopping bags to me: &quot;Lumi, thank you, I was very happy today.&quot;</div>
+          <div class="translation lang-es">Al llegar a la entrada de la escuela, Kai me dio las bolsas de compras: «Lumi, gracias, hoy estuve muy feliz.»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">144.</div>
+          <button class="play-btn" type="button" data-audio="audio/144.mp3" aria-label="Play audio 144" title="Audio 144.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t3">我</span><span class="ch t3">也</span><span class="ch t4">是</span>。<span class="ch t4">下</span><span class="ch t5">个</span><span class="ch t1">星</span><span class="ch t1">期</span><span class="ch t4">见</span>！”</div>
+          <div class="pinyin">“Wǒ yě shì. Xià ge xīngqī jiàn!”</div>
+          <div class="translation lang-en">&quot;Me too. See you next week!&quot;</div>
+          <div class="translation lang-es">«Yo también. ¡Nos vemos la próxima semana!»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">145.</div>
+          <button class="play-btn" type="button" data-audio="audio/145.mp3" aria-label="Play audio 145" title="Audio 145.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t2">别</span><span class="ch t4">忘</span><span class="ch t5">了</span>，<span class="ch t2">来</span><span class="ch t3">我</span><span class="ch t1">家</span><span class="ch t1">吃</span><span class="ch t4">饭</span>。”</div>
+          <div class="pinyin">“Bié wàng le, lái wǒ jiā chīfàn.”</div>
+          <div class="translation lang-en">&quot;Don&#x27;t forget, come to my place for dinner.&quot;</div>
+          <div class="translation lang-es">«No te olvides de venir a comer a mi casa.»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">146.</div>
+          <button class="play-btn" type="button" data-audio="audio/146.mp3" aria-label="Play audio 146" title="Audio 146.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t3">好</span>，<span class="vocab-word"><span class="ch t4">一</span><span class="ch t2">言</span><span class="ch t2">为</span><span class="ch t4">定</span></span>！”</div>
+          <div class="pinyin">“Hǎo, yì yán wéi dìng!”</div>
+          <div class="translation lang-en">&quot;Okay, it&#x27;s a deal!&quot;</div>
+          <div class="translation lang-es">«¡Bueno, trato hecho!»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">147.</div>
+          <button class="play-btn" type="button" data-audio="audio/147.mp3" aria-label="Play audio 147" title="Audio 147.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh"><span class="ch t2">回</span><span class="ch t4">到</span><span class="ch t1">家</span>，<span class="ch t3">米</span><span class="ch t4">洛</span><span class="ch t3">马</span><span class="ch t4">上</span><span class="ch t3">跑</span><span class="ch t5">了</span><span class="ch t4">过</span><span class="ch t2">来</span>：“<span class="ch t1">喵</span>——”</div>
+          <div class="pinyin">Huídào jiā, Mǐluò mǎshàng pǎo le guòlái: “Miāo——”</div>
+          <div class="translation lang-en">When I got home, Miluo immediately ran over: &quot;Meow—&quot;</div>
+          <div class="translation lang-es">Al volver a casa, Miluo vino corriendo de inmediato: «Miau—»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">148.</div>
+          <button class="play-btn" type="button" data-audio="audio/148.mp3" aria-label="Play audio 148" title="Audio 148.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t3">米</span><span class="ch t4">洛</span>，<span class="ch t3">你</span><span class="ch t4">看</span>，<span class="ch t3">凯</span><span class="ch t3">给</span><span class="ch t3">你</span><span class="ch t3">买</span><span class="ch t5">了</span><span class="ch t3">礼</span><span class="ch t4">物</span>。”</div>
+          <div class="pinyin">“Mǐluò, nǐ kàn, Kǎi gěi nǐ mǎi le lǐwù.”</div>
+          <div class="translation lang-en">&quot;Miluo, look, Kai bought a gift for you.&quot;</div>
+          <div class="translation lang-es">«Miluo, mira, Kai te compró un regalo.»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">149.</div>
+          <button class="play-btn" type="button" data-audio="audio/149.mp3" aria-label="Play audio 149" title="Audio 149.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh"><span class="ch t3">我</span><span class="ch t3">打</span><span class="ch t1">开</span><span class="ch t1">猫</span><span class="vocab-word"><span class="ch t2">零</span><span class="ch t2">食</span></span>，<span class="ch t3">米</span><span class="ch t4">洛</span><span class="ch t1">开</span><span class="ch t1">心</span><span class="ch t5">地</span><span class="ch t1">吃</span><span class="ch t5">了</span><span class="ch t3">起</span><span class="ch t2">来</span>。</div>
+          <div class="pinyin">Wǒ dǎkāi māo língshí, Mǐluò kāixīn de chī le qǐlái.</div>
+          <div class="translation lang-en">I opened the cat treats, and Miluo happily started eating.</div>
+          <div class="translation lang-es">Abrí los premios para gato y Miluo empezó a comer feliz.</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">150.</div>
+          <button class="play-btn" type="button" data-audio="audio/150.mp3" aria-label="Play audio 150" title="Audio 150.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh"><span class="ch t4">这</span><span class="ch t2">时</span>，<span class="ch t3">我</span><span class="ch t5">的</span><span class="ch t3">手</span><span class="ch t1">机</span><span class="ch t3">响</span><span class="ch t5">了</span>，<span class="ch t4">是</span><span class="ch t3">凯</span><span class="ch t1">发</span><span class="ch t2">来</span><span class="ch t5">的</span><span class="ch t1">消</span><span class="ch t5">息</span>：</div>
+          <div class="pinyin">Zhè shí, wǒ de shǒujī xiǎng le, shì Kǎi fā lái de xiāoxi:</div>
+          <div class="translation lang-en">At that moment, my phone rang—it was a message from Kai:</div>
+          <div class="translation lang-es">En ese momento sonó mi teléfono; era un mensaje de Kai:</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">151.</div>
+          <button class="play-btn" type="button" data-audio="audio/151.mp3" aria-label="Play audio 151" title="Audio 151.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t4">露</span><span class="ch t3">米</span>，<span class="ch t3">我</span><span class="ch t3">有</span><span class="ch t2">一</span><span class="ch t5">个</span><span class="ch t3">小</span><span class="ch t4">问</span><span class="ch t2">题</span>。”</div>
+          <div class="pinyin">“Lùmǐ, wǒ yǒu yí ge xiǎo wèntí.”</div>
+          <div class="translation lang-en">&quot;Lumi, I have a small question.&quot;</div>
+          <div class="translation lang-es">«Lumi, tengo una pequeña pregunta.»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">152.</div>
+          <button class="play-btn" type="button" data-audio="audio/152.mp3" aria-label="Play audio 152" title="Audio 152.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t2">什</span><span class="ch t5">么</span><span class="ch t4">问</span><span class="ch t2">题</span>？”</div>
+          <div class="pinyin">“Shénme wèntí?”</div>
+          <div class="translation lang-en">&quot;What question?&quot;</div>
+          <div class="translation lang-es">«¿Qué pregunta?»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">153.</div>
+          <button class="play-btn" type="button" data-audio="audio/153.mp3" aria-label="Play audio 153" title="Audio 153.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh">“<span class="ch t4">做</span><span class="ch t1">宫</span><span class="ch t3">保</span><span class="ch t1">鸡</span><span class="ch t1">丁</span>，<span class="ch t1">需</span><span class="ch t4">要</span><span class="ch t4">放</span><span class="ch t2">糖</span><span class="ch t2">还</span><span class="ch t5">是</span><span class="ch t2">盐</span>？”</div>
+          <div class="pinyin">“Zuò gōngbǎo jīdīng, xūyào fàng táng háishi yán?”</div>
+          <div class="translation lang-en">&quot;When making Kung Pao chicken, do you need to add sugar or salt?&quot;</div>
+          <div class="translation lang-es">«Al hacer pollo Kung Pao, ¿hay que echarle azúcar o sal?»</div>
+        </div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card-left">
+          <div class="num">154.</div>
+          <button class="play-btn" type="button" data-audio="audio/154.mp3" aria-label="Play audio 154" title="Audio 154.mp3">&#9654;</button>
+        </div>
+        <div class="content">
+          <div class="zh"><span class="ch t3">我</span><span class="ch t4">看</span><span class="ch t5">着</span><span class="ch t3">手</span><span class="ch t1">机</span>，<span class="ch t4">笑</span><span class="ch t5">了</span><span class="ch t3">起</span><span class="ch t2">来</span>。<span class="ch t3">凯</span><span class="ch t2">同</span><span class="ch t2">学</span>，<span class="ch t3">你</span><span class="ch t2">还</span><span class="ch t3">有</span><span class="ch t3">很</span><span class="ch t1">多</span><span class="ch t1">东</span><span class="ch t5">西</span><span class="ch t4">要</span><span class="ch t2">学</span><span class="ch t5">啊</span>！</div>
+          <div class="pinyin">Wǒ kànzhe shǒujī, xiào le qǐlái. Kǎi tóngxué, nǐ hái yǒu hěn duō dōngxi yào xué a!</div>
+          <div class="translation lang-en">I looked at my phone and started laughing. Classmate Kai, you still have a lot of things to learn!</div>
+          <div class="translation lang-es">Miré el teléfono y me eché a reír. Compañero Kai, ¡todavía te quedan muchas cosas por aprender!</div>
+        </div>
+      </article>
+    </section>
+
+    <h2 id="vocab-heading">Vocabulary List (End of Video)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th id="th-chars">Characters</th>
+            <th>Pinyin</th>
+            <th id="th-trans">English</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="col-num">1</td>
+            <td class="col-zh"><span class="vocab-word"><span class="ch t1">超</span><span class="ch t4">市</span></span></td>
+            <td class="col-pinyin"><span class="pinyin-cell">chāoshì</span></td>
+            <td class="col-translation">
+              <span class="translation-cell lang-en">supermarket</span>
+              <span class="translation-cell lang-es">supermercado</span>
+            </td>
+          </tr>
+          <tr>
+            <td class="col-num">2</td>
+            <td class="col-zh"><span class="vocab-word"><span class="ch t4">购</span><span class="ch t4">物</span><span class="ch t1">车</span></span></td>
+            <td class="col-pinyin"><span class="pinyin-cell">gòuwùchē</span></td>
+            <td class="col-translation">
+              <span class="translation-cell lang-en">shopping cart</span>
+              <span class="translation-cell lang-es">carrito de compras</span>
+            </td>
+          </tr>
+          <tr>
+            <td class="col-num">3</td>
+            <td class="col-zh"><span class="vocab-word"><span class="ch t3">水</span><span class="ch t3">果</span></span></td>
+            <td class="col-pinyin"><span class="pinyin-cell">shuǐguǒ</span></td>
+            <td class="col-translation">
+              <span class="translation-cell lang-en">fruit</span>
+              <span class="translation-cell lang-es">fruta</span>
+            </td>
+          </tr>
+          <tr>
+            <td class="col-num">4</td>
+            <td class="col-zh"><span class="vocab-word"><span class="ch t2">苹</span><span class="ch t3">果</span></span></td>
+            <td class="col-pinyin"><span class="pinyin-cell">píngguǒ</span></td>
+            <td class="col-translation">
+              <span class="translation-cell lang-en">apple</span>
+              <span class="translation-cell lang-es">manzana</span>
+            </td>
+          </tr>
+          <tr>
+            <td class="col-num">5</td>
+            <td class="col-zh"><span class="vocab-word"><span class="ch t1">蔬</span><span class="ch t4">菜</span></span></td>
+            <td class="col-pinyin"><span class="pinyin-cell">shūcài</span></td>
+            <td class="col-translation">
+              <span class="translation-cell lang-en">vegetable(s)</span>
+              <span class="translation-cell lang-es">verdura(s)</span>
+            </td>
+          </tr>
+          <tr>
+            <td class="col-num">6</td>
+            <td class="col-zh"><span class="vocab-word"><span class="ch t2">黄</span><span class="ch t1">瓜</span></span></td>
+            <td class="col-pinyin"><span class="pinyin-cell">huángguā</span></td>
+            <td class="col-translation">
+              <span class="translation-cell lang-en">cucumber</span>
+              <span class="translation-cell lang-es">pepino</span>
+            </td>
+          </tr>
+          <tr>
+            <td class="col-num">7</td>
+            <td class="col-zh"><span class="vocab-word"><span class="ch t1">西</span><span class="ch t1">瓜</span></span></td>
+            <td class="col-pinyin"><span class="pinyin-cell">xīguā</span></td>
+            <td class="col-translation">
+              <span class="translation-cell lang-en">watermelon</span>
+              <span class="translation-cell lang-es">sandía</span>
+            </td>
+          </tr>
+          <tr>
+            <td class="col-num">8</td>
+            <td class="col-zh"><span class="vocab-word"><span class="ch t1">鸡</span><span class="ch t4">蛋</span></span></td>
+            <td class="col-pinyin"><span class="pinyin-cell">jīdàn</span></td>
+            <td class="col-translation">
+              <span class="translation-cell lang-en">egg</span>
+              <span class="translation-cell lang-es">huevo</span>
+            </td>
+          </tr>
+          <tr>
+            <td class="col-num">9</td>
+            <td class="col-zh"><span class="vocab-word"><span class="ch t3">饮</span><span class="ch t4">料</span></span></td>
+            <td class="col-pinyin"><span class="pinyin-cell">yǐnliào</span></td>
+            <td class="col-translation">
+              <span class="translation-cell lang-en">drink / beverage</span>
+              <span class="translation-cell lang-es">bebida</span>
+            </td>
+          </tr>
+          <tr>
+            <td class="col-num">10</td>
+            <td class="col-zh"><span class="vocab-word"><span class="ch t4">醋</span></span></td>
+            <td class="col-pinyin"><span class="pinyin-cell">cù</span></td>
+            <td class="col-translation">
+              <span class="translation-cell lang-en">vinegar</span>
+              <span class="translation-cell lang-es">vinagre</span>
+            </td>
+          </tr>
+          <tr>
+            <td class="col-num">11</td>
+            <td class="col-zh"><span class="vocab-word"><span class="ch t2">零</span><span class="ch t2">食</span></span></td>
+            <td class="col-pinyin"><span class="pinyin-cell">língshí</span></td>
+            <td class="col-translation">
+              <span class="translation-cell lang-en">snack(s)</span>
+              <span class="translation-cell lang-es">botana(s) / snack(s)</span>
+            </td>
+          </tr>
+          <tr>
+            <td class="col-num">12</td>
+            <td class="col-zh"><span class="vocab-word"><span class="ch t1">收</span><span class="ch t2">银</span><span class="ch t2">台</span></span></td>
+            <td class="col-pinyin"><span class="pinyin-cell">shōuyíntái</span></td>
+            <td class="col-translation">
+              <span class="translation-cell lang-en">checkout counter</span>
+              <span class="translation-cell lang-es">caja (mostrador de pago)</span>
+            </td>
+          </tr>
+          <tr>
+            <td class="col-num">13</td>
+            <td class="col-zh"><span class="vocab-word"><span class="ch t2">一</span><span class="ch t4">共</span></span></td>
+            <td class="col-pinyin"><span class="pinyin-cell">yígòng</span></td>
+            <td class="col-translation">
+              <span class="translation-cell lang-en">in total / altogether</span>
+              <span class="translation-cell lang-es">en total</span>
+            </td>
+          </tr>
+          <tr>
+            <td class="col-num">14</td>
+            <td class="col-zh"><span class="vocab-word"><span class="ch t2">牛</span><span class="ch t4">肉</span><span class="ch t4">面</span></span></td>
+            <td class="col-pinyin"><span class="pinyin-cell">niúròumiàn</span></td>
+            <td class="col-translation">
+              <span class="translation-cell lang-en">beef noodles</span>
+              <span class="translation-cell lang-es">fideos con carne de res</span>
+            </td>
+          </tr>
+          <tr>
+            <td class="col-num">15</td>
+            <td class="col-zh"><span class="vocab-word"><span class="ch t4">辣</span></span></td>
+            <td class="col-pinyin"><span class="pinyin-cell">là</span></td>
+            <td class="col-translation">
+              <span class="translation-cell lang-en">spicy</span>
+              <span class="translation-cell lang-es">picante</span>
+            </td>
+          </tr>
+          <tr>
+            <td class="col-num">16</td>
+            <td class="col-zh"><span class="vocab-word"><span class="ch t4">一</span><span class="ch t2">言</span><span class="ch t2">为</span><span class="ch t4">定</span></span></td>
+            <td class="col-pinyin"><span class="pinyin-cell">yì yán wéi dìng</span></td>
+            <td class="col-translation">
+              <span class="translation-cell lang-en">it&#x27;s a deal / settled</span>
+              <span class="translation-cell lang-es">trato hecho / palabra dada</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const I18N = {
+        en: {
+          docTitle: "Chapter 6 — Transcription (Characters, Pinyin & English)",
+          toolbarTitle: "Chapter 6 — Study Controls",
+          langBtn: "Language: English",
+          colorsOn: "Colors: ON",
+          colorsOff: "Colors: OFF",
+          hidePinyin: "Hide Pinyin",
+          showPinyin: "Show Pinyin",
+          hideTrans: "Hide English",
+          showTrans: "Show English",
+          speedLabel: "Speed",
+          legend: [
+            "1st Tone (ˉ) Red",
+            "2nd Tone (ˊ) Amber",
+            "3rd Tone (ˇ) Green",
+            "4th Tone (ˋ) Blue",
+            "Neutral Gray"
+          ],
+          hint: "Study mode active: click any sentence to show/hide its Pinyin or translation individually.",
+          pageHeading: "Chapter 6 — Transcription (Characters, Pinyin & English)",
+          storyHeading: "Story & Dialogue",
+          vocabHeading: "Vocabulary List (End of Video)",
+          thChars: "Characters",
+          thTrans: "English"
+        },
+        es: {
+          docTitle: "Capítulo 6 — Transcripción (Caracteres, Pinyin y Español)",
+          toolbarTitle: "Capítulo 6 — Controles de estudio",
+          langBtn: "Idioma: Español",
+          colorsOn: "Colores: SÍ",
+          colorsOff: "Colores: NO",
+          hidePinyin: "Ocultar Pinyin",
+          showPinyin: "Mostrar Pinyin",
+          hideTrans: "Ocultar Español",
+          showTrans: "Mostrar Español",
+          speedLabel: "Velocidad",
+          legend: [
+            "1.º Tono (ˉ) Rojo",
+            "2.º Tono (ˊ) Ámbar",
+            "3.º Tono (ˇ) Verde",
+            "4.º Tono (ˋ) Azul",
+            "Neutro Gris"
+          ],
+          hint: "Modo estudio activo: haz clic en cualquier frase para mostrar/ocultar su Pinyin o traducción individualmente.",
+          pageHeading: "Capítulo 6 — Transcripción (Caracteres, Pinyin y Español)",
+          storyHeading: "Historia y Diálogo",
+          vocabHeading: "Lista de vocabulario (Final del video)",
+          thChars: "Caracteres",
+          thTrans: "Español"
+        }
+      };
+
+      const btnLang = document.getElementById("btn-lang");
+      const btnColors = document.getElementById("btn-colors");
+      const btnPinyin = document.getElementById("btn-pinyin");
+      const btnTrans = document.getElementById("btn-trans");
+      const btnSpeed = document.getElementById("btn-speed");
+      const hint = document.getElementById("study-hint");
+
+      const toolbarTitle = document.getElementById("toolbar-title");
+      const pageHeading = document.getElementById("page-heading");
+      const storyHeading = document.getElementById("story-heading");
+      const vocabHeading = document.getElementById("vocab-heading");
+      const thChars = document.getElementById("th-chars");
+      const thTrans = document.getElementById("th-trans");
+      const legEls = [
+        document.getElementById("leg-1"),
+        document.getElementById("leg-2"),
+        document.getElementById("leg-3"),
+        document.getElementById("leg-4"),
+        document.getElementById("leg-5")
+      ];
+
+      let lang = "en";
+      let showColors = true;
+      let hidePinyin = false;
+      let hideTrans = false;
+      let playbackRate = 1.0;
+
+      const player = new Audio();
+      let activeBtn = null;
+
+      function clearPlaying() {
+        if (activeBtn) {
+          activeBtn.classList.remove("playing");
+          activeBtn.innerHTML = "&#9654;";
+          activeBtn = null;
+        }
+      }
+
+      player.addEventListener("ended", clearPlaying);
+      player.addEventListener("error", clearPlaying);
+
+      try {
+        const savedLang = localStorage.getItem("ch6_lang");
+        if (savedLang === "es" || savedLang === "en") lang = savedLang;
+        const savedColors = localStorage.getItem("ch6_show_colors");
+        if (savedColors !== null) showColors = savedColors === "1";
+        hidePinyin = localStorage.getItem("ch6_hide_pinyin") === "1";
+        hideTrans = localStorage.getItem("ch6_hide_trans") === "1";
+        const savedSpeed = localStorage.getItem("ch6_speed");
+        if (savedSpeed === "0.75") playbackRate = 0.75;
+      } catch (_) {}
+
+      function render() {
+        const t = I18N[lang];
+        document.documentElement.lang = lang;
+        document.title = t.docTitle;
+
+        document.body.classList.toggle("ui-en", lang === "en");
+        document.body.classList.toggle("ui-es", lang === "es");
+        document.body.classList.toggle("show-colors", showColors);
+        document.body.classList.toggle("hide-pinyin", hidePinyin);
+        document.body.classList.toggle("hide-translation", hideTrans);
+
+        toolbarTitle.textContent = t.toolbarTitle;
+        pageHeading.textContent = t.pageHeading;
+        storyHeading.textContent = t.storyHeading;
+        vocabHeading.textContent = t.vocabHeading;
+        thChars.textContent = t.thChars;
+        thTrans.textContent = t.thTrans;
+        hint.textContent = t.hint;
+
+        btnLang.textContent = t.langBtn;
+
+        btnColors.classList.toggle("is-hidden", !showColors);
+        btnColors.setAttribute("aria-pressed", String(showColors));
+        btnColors.textContent = showColors ? t.colorsOn : t.colorsOff;
+
+        btnPinyin.classList.toggle("is-hidden", hidePinyin);
+        btnPinyin.setAttribute("aria-pressed", String(hidePinyin));
+        btnPinyin.textContent = hidePinyin ? t.showPinyin : t.hidePinyin;
+
+        btnTrans.classList.toggle("is-hidden", hideTrans);
+        btnTrans.setAttribute("aria-pressed", String(hideTrans));
+        btnTrans.textContent = hideTrans ? t.showTrans : t.hideTrans;
+
+        btnSpeed.textContent = `${t.speedLabel}: ${playbackRate === 0.75 ? "0.75x" : "1.0x"}`;
+        player.playbackRate = playbackRate;
+
+        t.legend.forEach(function (label, idx) {
+          legEls[idx].textContent = label;
+        });
+
+        hint.hidden = !(hidePinyin || hideTrans);
+      }
+
+      btnLang.addEventListener("click", function () {
+        lang = lang === "en" ? "es" : "en";
+        try { localStorage.setItem("ch6_lang", lang); } catch (_) {}
+        render();
+      });
+
+      btnColors.addEventListener("click", function () {
+        showColors = !showColors;
+        try { localStorage.setItem("ch6_show_colors", showColors ? "1" : "0"); } catch (_) {}
+        render();
+      });
+
+      btnPinyin.addEventListener("click", function () {
+        hidePinyin = !hidePinyin;
+        try { localStorage.setItem("ch6_hide_pinyin", hidePinyin ? "1" : "0"); } catch (_) {}
+        render();
+      });
+
+      btnTrans.addEventListener("click", function () {
+        hideTrans = !hideTrans;
+        try { localStorage.setItem("ch6_hide_trans", hideTrans ? "1" : "0"); } catch (_) {}
+        render();
+      });
+
+      btnSpeed.addEventListener("click", function () {
+        playbackRate = playbackRate === 1.0 ? 0.75 : 1.0;
+        try { localStorage.setItem("ch6_speed", String(playbackRate)); } catch (_) {}
+        render();
+      });
+
+      document.querySelectorAll(".play-btn").forEach(function (btn) {
+        btn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          const src = btn.getAttribute("data-audio");
+          if (activeBtn === btn && !player.paused) {
+            player.pause();
+            clearPlaying();
+            return;
+          }
+          clearPlaying();
+          activeBtn = btn;
+          btn.classList.add("playing");
+          btn.innerHTML = "&#9632;";
+          player.src = src;
+          player.playbackRate = playbackRate;
+          player.play().catch(clearPlaying);
+        });
+      });
+
+      document.querySelectorAll(".card").forEach(function (card) {
+        card.addEventListener("click", function () {
+          if (hidePinyin || hideTrans) {
+            card.classList.toggle("peek");
+          }
+        });
+        card.addEventListener("keydown", function (e) {
+          if ((e.key === "Enter" || e.key === " ") && (hidePinyin || hideTrans)) {
+            e.preventDefault();
+            card.classList.toggle("peek");
+          }
+        });
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

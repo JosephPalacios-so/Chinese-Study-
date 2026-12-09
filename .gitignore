@@ -1,0 +1,14 @@
+# Large video/raw audio source files (exceed GitHub 100 MB limit)
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.wav
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+__pycache__/
+*.pyc

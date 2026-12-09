@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chinese Study — Interactive Transcriptions</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-hover: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --accent-soft: #dbeafe;
+      --lang-bg: #ecfdf5;
+      --lang-text: #047857;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+
+      --tone-1: #dc2626;
+      --tone-2: #d97706;
+      --tone-3: #16a34a;
+      --tone-4: #2563eb;
+      --tone-5: #64748b;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f172a;
+        --surface: #1e293b;
+        --surface-hover: #263449;
+        --text: #f1f5f9;
+        --text-muted: #94a3b8;
+        --border: #334155;
+        --accent: #3b82f6;
+        --accent-soft: #1e3a5f;
+        --lang-bg: #064e3b;
+        --lang-text: #6ee7b7;
+        --shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+
+        --tone-1: #f87171;
+        --tone-2: #fbbf24;
+        --tone-3: #4ade80;
+        --tone-4: #60a5fa;
+        --tone-5: #94a3b8;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 12px 20px;
+    }
+
+    .topbar-inner {
+      max-width: 880px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    button.lang-btn {
+      appearance: none;
+      border: none;
+      background: var(--lang-bg);
+      color: var(--lang-text);
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 7px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    button.lang-btn:hover {
+      filter: brightness(0.96);
+    }
+
+    main {
+      max-width: 880px;
+      margin: 28px auto 64px;
+      padding: 0 20px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.75rem;
+    }
+
+    .subtitle {
+      margin: 0 0 24px;
+      color: var(--text-muted);
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .panel h2 {
+      margin: 0 0 12px;
+      font-size: 1.15rem;
+    }
+
+    .tone-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+    }
+
+    .tone-chip {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      background: var(--bg);
+    }
+
+    .tone-chip .sample {
+      font-size: 1.4rem;
+      font-weight: 700;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .tone-chip .label {
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .t1 { color: var(--tone-1); }
+    .t2 { color: var(--tone-2); }
+    .t3 { color: var(--tone-3); }
+    .t4 { color: var(--tone-4); }
+    .t5 { color: var(--tone-5); }
+
+    .chapters {
+      display: grid;
+      gap: 14px;
+    }
+
+    a.chapter-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      text-decoration: none;
+      color: inherit;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      transition: background 0.15s ease, transform 0.08s ease;
+    }
+
+    a.chapter-card:hover {
+      background: var(--surface-hover);
+      transform: translateY(-1px);
+    }
+
+    .chapter-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .chapter-meta {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .open-pill {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 8px 14px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" id="brand">Chinese Study — Chinese with Lumi</div>
+      <button id="btn-lang" class="lang-btn" type="button">Language: English</button>
+    </div>
+  </header>
+
+  <main>
+    <h1 id="heading">Interactive Chinese Transcriptions</h1>
+    <p class="subtitle" id="subtitle">
+      Study stories and dialogues with tone-colored characters, toggleable Pinyin &amp; translations, underlined vocabulary, and sentence audio.
+    </p>
+
+    <section class="panel">
+      <h2 id="legend-heading">Tone Color Guide</h2>
+      <div class="tone-grid">
+        <div class="tone-chip">
+          <span class="sample t1">妈 (mā)</span>
+          <span class="label" id="t1-label">1st Tone (ˉ) — Red</span>
+        </div>
+        <div class="tone-chip">
+          <span class="sample t2">麻 (má)</span>
+          <span class="label" id="t2-label">2nd Tone (ˊ) — Amber</span>
+        </div>
+        <div class="tone-chip">
+          <span class="sample t3">马 (mǎ)</span>
+          <span class="label" id="t3-label">3rd Tone (ˇ) — Green</span>
+        </div>
+        <div class="tone-chip">
+          <span class="sample t4">骂 (mà)</span>
+          <span class="label" id="t4-label">4th Tone (ˋ) — Blue</span>
+        </div>
+        <div class="tone-chip">
+          <span class="sample t5">吗 (ma)</span>
+          <span class="label" id="t5-label">Neutral — Gray</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapters">
+      <a class="chapter-card" href="./chapter-6/">
+        <div>
+          <div class="chapter-title" id="ch6-title">Chapter 6 — Supermarket Chinese Test</div>
+          <div class="chapter-meta" id="ch6-meta">154 sentences with audio · 16 underlined vocabulary words · EN / ES</div>
+        </div>
+        <span class="open-pill" id="ch6-btn">Open Chapter →</span>
+      </a>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const I18N = {
+        en: {
+          docTitle: "Chinese Study — Interactive Transcriptions",
+          brand: "Chinese Study — Chinese with Lumi",
+          langBtn: "Language: English",
+          heading: "Interactive Chinese Transcriptions",
+          subtitle: "Study stories and dialogues with tone-colored characters, toggleable Pinyin & translations, underlined vocabulary, and sentence audio.",
+          legendHeading: "Tone Color Guide",
+          tones: [
+            "1st Tone (ˉ) — Red",
+            "2nd Tone (ˊ) — Amber",
+            "3rd Tone (ˇ) — Green",
+            "4th Tone (ˋ) — Blue",
+            "Neutral — Gray"
+          ],
+          ch6Title: "Chapter 6 — Supermarket Chinese Test",
+          ch6Meta: "154 sentences with audio · 16 underlined vocabulary words · EN / ES",
+          ch6Btn: "Open Chapter →"
+        },
+        es: {
+          docTitle: "Estudio de Chino — Transcripciones Interactivas",
+          brand: "Estudio de Chino — Chinese with Lumi",
+          langBtn: "Idioma: Español",
+          heading: "Transcripciones Interactivas de Chino",
+          subtitle: "Estudia historias y diálogos con caracteres coloreados por tono, Pinyin y traducciones ocultables, vocabulario subrayado y audio por frase.",
+          legendHeading: "Guía de Colores por Tono",
+          tones: [
+            "1.º Tono (ˉ) — Rojo",
+            "2.º Tono (ˊ) — Ámbar",
+            "3.º Tono (ˇ) — Verde",
+            "4.º Tono (ˋ) — Azul",
+            "Neutro — Gris"
+          ],
+          ch6Title: "Capítulo 6 — Examen de chino en el supermercado",
+          ch6Meta: "154 frases con audio · 16 palabras de vocabulario subrayadas · EN / ES",
+          ch6Btn: "Abrir capítulo →"
+        }
+      };
+
+      const btnLang = document.getElementById("btn-lang");
+      let lang = "en";
+      try {
+        const saved = localStorage.getItem("ch6_lang");
+        if (saved === "es" || saved === "en") lang = saved;
+      } catch (_) {}
+
+      function render() {
+        const t = I18N[lang];
+        document.documentElement.lang = lang;
+        document.title = t.docTitle;
+        document.getElementById("brand").textContent = t.brand;
+        btnLang.textContent = t.langBtn;
+        document.getElementById("heading").textContent = t.heading;
+        document.getElementById("subtitle").textContent = t.subtitle;
+        document.getElementById("legend-heading").textContent = t.legendHeading;
+        t.tones.forEach(function (label, idx) {
+          document.getElementById("t" + (idx + 1) + "-label").textContent = label;
+        });
+        document.getElementById("ch6-title").textContent = t.ch6Title;
+        document.getElementById("ch6-meta").textContent = t.ch6Meta;
+        document.getElementById("ch6-btn").textContent = t.ch6Btn;
+      }
+
+      btnLang.addEventListener("click", function () {
+        lang = lang === "en" ? "es" : "en";
+        try { localStorage.setItem("ch6_lang", lang); } catch (_) {}
+        render();
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
