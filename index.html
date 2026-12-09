@@ -99,8 +99,24 @@
 
     main {
       max-width: 880px;
-      margin: 28px auto 64px;
+      margin: 22px auto 64px;
       padding: 0 20px;
+    }
+
+    .hero-banner {
+      width: 100%;
+      overflow: hidden;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+      background: var(--surface);
+    }
+
+    .hero-banner img {
+      width: 100%;
+      height: auto;
+      display: block;
     }
 
     h1 {
@@ -203,6 +219,41 @@
       border-radius: 8px;
       white-space: nowrap;
     }
+
+    @media (max-width: 600px) {
+      .topbar {
+        padding: 10px 14px;
+      }
+
+      main {
+        margin: 16px auto 48px;
+        padding: 0 14px;
+      }
+
+      .hero-banner {
+        border-radius: 10px;
+        margin-bottom: 16px;
+      }
+
+      h1 {
+        font-size: 1.4rem;
+      }
+
+      .panel {
+        padding: 14px;
+      }
+
+      .tone-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      a.chapter-card {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 14px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -214,6 +265,9 @@
   </header>
 
   <main>
+    <div class="hero-banner">
+      <img id="channel-banner" src="./channels4_banner.jpg" alt="Chinese with Lumi — Learn Chinese Through Stories" />
+    </div>
     <h1 id="heading">Interactive Chinese Transcriptions</h1>
     <p class="subtitle" id="subtitle">
       Study stories and dialogues with tone-colored characters, toggleable Pinyin &amp; translations, underlined vocabulary, and sentence audio.
@@ -262,6 +316,7 @@
         en: {
           docTitle: "Chinese Study — Interactive Transcriptions",
           brand: "Chinese Study — Chinese with Lumi",
+          bannerAlt: "Chinese with Lumi — Learn Chinese Through Stories",
           langBtn: "Language: English",
           heading: "Interactive Chinese Transcriptions",
           subtitle: "Study stories and dialogues with tone-colored characters, toggleable Pinyin & translations, underlined vocabulary, and sentence audio.",
@@ -280,6 +335,7 @@
         es: {
           docTitle: "Estudio de Chino — Transcripciones Interactivas",
           brand: "Estudio de Chino — Chinese with Lumi",
+          bannerAlt: "Chinese with Lumi — Aprende chino con historias",
           langBtn: "Idioma: Español",
           heading: "Transcripciones Interactivas de Chino",
           subtitle: "Estudia historias y diálogos con caracteres coloreados por tono, Pinyin y traducciones ocultables, vocabulario subrayado y audio por frase.",
@@ -309,6 +365,7 @@
         document.documentElement.lang = lang;
         document.title = t.docTitle;
         document.getElementById("brand").textContent = t.brand;
+        document.getElementById("channel-banner").alt = t.bannerAlt;
         btnLang.textContent = t.langBtn;
         document.getElementById("heading").textContent = t.heading;
         document.getElementById("subtitle").textContent = t.subtitle;
