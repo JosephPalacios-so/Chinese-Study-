@@ -300,6 +300,13 @@
     </section>
 
     <section class="chapters">
+      <a class="chapter-card" href="chapter-1/">
+        <div>
+          <div class="chapter-title" id="ch1-title">Chapter 1 — Lumi's Daily Life &amp; Hobbies</div>
+          <div class="chapter-meta" id="ch1-meta">61 lines · Synced continuous audio &amp; tap-to-lookup · EN / ES</div>
+        </div>
+        <span class="open-pill" id="ch1-btn">Open Chapter →</span>
+      </a>
       <a class="chapter-card" href="chapter-6/">
         <div>
           <div class="chapter-title" id="ch6-title">Chapter 6 — Supermarket Chinese Test</div>
@@ -328,6 +335,9 @@
             "4th Tone (ˋ) — Blue",
             "Neutral — Gray"
           ],
+          ch1Title: "Chapter 1 — Lumi's Daily Life & Hobbies",
+          ch1Meta: "61 lines · Synced continuous audio & tap-to-lookup · EN / ES",
+          ch1Btn: "Open Chapter →",
           ch6Title: "Chapter 6 — Supermarket Chinese Test",
           ch6Meta: "154 sentences with audio · 16 underlined vocabulary words · EN / ES",
           ch6Btn: "Open Chapter →"
@@ -347,6 +357,9 @@
             "4.º Tono (ˋ) — Azul",
             "Neutro — Gris"
           ],
+          ch1Title: "Capítulo 1 — La vida diaria y pasatiempos de Lumi",
+          ch1Meta: "61 frases · Audio continuo sincronizado y consulta por palabra · EN / ES",
+          ch1Btn: "Abrir capítulo →",
           ch6Title: "Capítulo 6 — Examen de chino en el supermercado",
           ch6Meta: "154 frases con audio · 16 palabras de vocabulario subrayadas · EN / ES",
           ch6Btn: "Abrir capítulo →"
@@ -373,6 +386,9 @@
         t.tones.forEach(function (label, idx) {
           document.getElementById("t" + (idx + 1) + "-label").textContent = label;
         });
+        document.getElementById("ch1-title").textContent = t.ch1Title;
+        document.getElementById("ch1-meta").textContent = t.ch1Meta;
+        document.getElementById("ch1-btn").textContent = t.ch1Btn;
         document.getElementById("ch6-title").textContent = t.ch6Title;
         document.getElementById("ch6-meta").textContent = t.ch6Meta;
         document.getElementById("ch6-btn").textContent = t.ch6Btn;

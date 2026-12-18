@@ -1,9 +1,11 @@
-# Large video/raw audio source files (exceed GitHub 100 MB limit)
+# Large video/raw audio & subtitle source files (exceed GitHub 100 MB limit / raw downloads)
 *.mp4
 *.mov
 *.mkv
 *.avi
 *.wav
+*.m4a
+*.vtt
 
 # OS & editor files
 .DS_Store
