@@ -92,7 +92,7 @@ def ensure_cbr_mp3(chapter_dir: pathlib.Path, force: bool = False) -> tuple[path
         cmd = [
             ffmpeg, "-y", "-i", str(src),
             "-vn", "-ac", "1", "-ar", "44100",
-            "-c:a", "libmp3lame", "-b:a", "64k", "-write_xing", "0",
+            "-c:a", "libmp3lame", "-b:a", "64k",
             str(mp3_path),
         ]
         p = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
@@ -324,6 +324,13 @@ def build_chapter(chapter_dir: pathlib.Path, whisper_cache: pathlib.Path | None,
     lexicon_meta: dict[str, dict[str, Any]] = meta.get("lexicon", {})
     es_sentences: dict[str, str] = meta.get("esSentences", {})
 
+    vocab_index_path = chapter_dir.parent / "vocab-audio" / "index.json"
+    vocab_index: dict[str, dict[str, Any]] = (
+        json.loads(vocab_index_path.read_text(encoding="utf-8"))
+        if vocab_index_path.exists()
+        else {}
+    )
+
     # Detect end-of-video key vocabulary timestamps from whisper segments after story end
     vocab_audio_map: dict[str, dict[str, float]] = {}
     for seg in whisper_segs:
@@ -443,6 +450,9 @@ def build_chapter(chapter_dir: pathlib.Path, whisper_cache: pathlib.Path | None,
                 }
                 if tok in vocab_audio_map:
                     lex_obj["vocabAudio"] = vocab_audio_map[tok]
+                v_entry = vocab_index.get(f"{tok}|{word_py}")
+                if v_entry:
+                    lex_obj["wordAudio"] = f"../vocab-audio/{v_entry['file']}"
                 lexicon_out[tok] = lex_obj
 
             words_out.append({
