@@ -109,6 +109,10 @@
       box-sizing: border-box;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
@@ -253,10 +257,15 @@
 
     .video-source-row {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       margin-top: 8px;
       font-size: 0.84rem;
+    }
+
+    .source-sep {
+      color: var(--text-muted);
     }
 
     a.video-ext-link {
@@ -528,6 +537,79 @@
     .vocab-chip-tr {
       font-size: 0.85rem;
       color: var(--text-muted);
+    }
+
+    .anki-section {
+      margin-top: 20px;
+    }
+
+    .anki-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .anki-info {
+      min-width: 0;
+    }
+
+    .anki-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+      margin-bottom: 3px;
+    }
+
+    .anki-meta {
+      font-size: 0.85rem;
+      color: var(--pinyin);
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+
+    .anki-note {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    a.anki-dl-btn {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 10px 14px;
+      border-radius: 10px;
+      white-space: nowrap;
+      transition: opacity 0.14s ease, transform 0.06s ease;
+    }
+
+    a.anki-dl-btn:hover {
+      opacity: 0.92;
+    }
+
+    a.anki-dl-btn:active {
+      transform: scale(0.98);
+    }
+
+    @media (max-width: 560px) {
+      .anki-card {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      a.anki-dl-btn {
+        justify-content: center;
+      }
     }
 
     .chapter-nav {
@@ -964,6 +1046,8 @@
         <a id="video-ext-link" class="video-ext-link" href="https://www.youtube.com/watch?v=cV_jUrWEQis" target="_blank" rel="noopener noreferrer">
           Open original video on YouTube ↗
         </a>
+        <span class="source-sep" aria-hidden="true">·</span>
+        <a id="anki-top-link" class="video-ext-link" href="#anki-section">↓ Anki Deck (.apkg)</a>
       </div>
     </div>
 
@@ -1000,6 +1084,20 @@
       <div class="vocab-grid" id="vocab-grid"></div>
     </section>
 
+    <section class="anki-section" id="anki-section">
+      <div class="section-title" id="anki-heading">Study Materials · Anki Deck</div>
+      <div class="anki-card">
+        <div class="anki-info">
+          <div class="anki-title" id="anki-title">Anki Flashcard Deck (.apkg)</div>
+          <div class="anki-meta" id="anki-meta">10 key words · 20 interactive cards with audio &amp; illustrations · ~774 KB</div>
+          <div class="anki-note" id="anki-note">Import into Anki Desktop, AnkiDroid, or AnkiWeb for spaced-repetition review.</div>
+        </div>
+        <a class="anki-dl-btn" id="anki-dl-btn" href="Chapter_2_Chinese_with_Lumi.apkg" download="Chapter_2_Chinese_with_Lumi.apkg">
+          ↓ Download .apkg
+        </a>
+      </div>
+    </section>
+
     <noscript>
       <section class="panel" style="padding:14px;border:1px solid var(--border);border-radius:12px;background:var(--surface);margin-top:16px;">
         <h2>Chapter 2 — Lumi Meets Kai at a Café (HSK 1-2)</h2>
@@ -1011,7 +1109,7 @@
     <nav class="chapter-nav" aria-label="Chapter navigation">
       <a href="../chapter-1/">← Chapter 1</a>
       <a href="../">Tone Guide</a>
-      <a href="../chapter-6/">Next: Chapter 6 →</a>
+      <a href="../chapter-3/">Next: Chapter 3 →</a>
     </nav>
   </main>
 
@@ -1081,6 +1179,11 @@
           studyHint: "Study mode: tap 👁 on any line to peek, or tap a word for instant lookup.",
           storyHeading: "Story & Dialogue",
           vocabHeading: "Key Vocabulary (End of Video)",
+          ankiTopLink: "↓ Anki Deck (.apkg)",
+          ankiHeading: "Study Materials · Anki Deck",
+          ankiTitle: "Anki Flashcard Deck (.apkg)",
+          ankiNote: "Import into Anki Desktop, AnkiDroid, or AnkiWeb for spaced-repetition review.",
+          ankiBtn: "↓ Download .apkg",
           popListenHere: "▶ Listen from here",
           popRepeatSent: "↻ Repeat sentence",
           popVocabAudio: "🔊 Vocab clip",
@@ -1110,6 +1213,11 @@
           studyHint: "Modo estudio: toca 👁 en una línea para revelarla o toca cualquier palabra para consultarla.",
           storyHeading: "Historia y Diálogo",
           vocabHeading: "Vocabulario clave (Final del video)",
+          ankiTopLink: "↓ Mazo Anki (.apkg)",
+          ankiHeading: "Materiales de estudio · Mazo Anki",
+          ankiTitle: "Mazo de tarjetas Anki (.apkg)",
+          ankiNote: "Impórtalo en Anki Desktop, AnkiDroid o AnkiWeb para repasar con repetición espaciada.",
+          ankiBtn: "↓ Descargar .apkg",
           popListenHere: "▶ Escuchar desde aquí",
           popRepeatSent: "↻ Repetir frase",
           popVocabAudio: "🔊 Audio palabra",
@@ -1156,6 +1264,13 @@
       const vocabSection = document.getElementById("vocab-section");
       const vocabHeading = document.getElementById("vocab-heading");
       const vocabGrid = document.getElementById("vocab-grid");
+      const ankiTopLink = document.getElementById("anki-top-link");
+      const ankiSection = document.getElementById("anki-section");
+      const ankiHeading = document.getElementById("anki-heading");
+      const ankiTitle = document.getElementById("anki-title");
+      const ankiMeta = document.getElementById("anki-meta");
+      const ankiNote = document.getElementById("anki-note");
+      const ankiDlBtn = document.getElementById("anki-dl-btn");
 
       const wordPopover = document.getElementById("word-popover");
       const popZh = document.getElementById("pop-zh");
@@ -1277,6 +1392,11 @@
         studyHint.hidden = !(hidePinyin || hideTrans);
         storyHeading.textContent = t.storyHeading;
         vocabHeading.textContent = t.vocabHeading;
+        ankiTopLink.textContent = t.ankiTopLink;
+        ankiHeading.textContent = t.ankiHeading;
+        ankiTitle.textContent = t.ankiTitle;
+        ankiNote.textContent = t.ankiNote;
+        ankiDlBtn.textContent = t.ankiBtn;
 
         popPlayWord.textContent = t.popListenHere;
         popRepeatSent.textContent = t.popRepeatSent;
@@ -1291,6 +1411,15 @@
           document.title = title;
           pageHeading.textContent = title;
           chapterSub.textContent = `${chapterData.chapter.level} · ${formatTime(chapterData.audio.duration)} · ${t.subMeta}`;
+          if (chapterData.anki) {
+            ankiSection.hidden = false;
+            ankiTopLink.hidden = false;
+            ankiMeta.textContent = lang === "es"
+              ? `${chapterData.anki.words} palabras clave · ${chapterData.anki.cards} tarjetas con audio e ilustraciones · ${chapterData.anki.sizeLabel}`
+              : `${chapterData.anki.words} key words · ${chapterData.anki.cards} interactive cards with audio & illustrations · ${chapterData.anki.sizeLabel}`;
+            ankiDlBtn.href = chapterData.anki.file;
+            ankiDlBtn.setAttribute("download", chapterData.anki.file);
+          }
           renderVocabSection();
         }
         if (selectedWordCtx && !wordPopover.hidden) {

@@ -1,0 +1,2572 @@
+{
+  "id": "chapter-6",
+  "number": 6,
+  "level": "HSK 1-3",
+  "title": {
+    "zh": "露米的世界 · 超市中文考试",
+    "en": "Chapter 6 — Supermarket Chinese Test",
+    "es": "Capítulo 6 — Examen de chino en el supermercado"
+  },
+  "youtubeId": "mBCeCx7a-MM",
+  "youtubeUrl": "https://www.youtube.com/watch?v=mBCeCx7a-MM",
+  "anki": {
+    "file": "Chapter_6_Chinese_with_Lumi.apkg",
+    "words": 16,
+    "cards": 32,
+    "sizeLabel": "~1.44 MB"
+  },
+  "whisperPrompt": "星期六早上，天气很好。我正在家里吃早饭，米洛坐在我的旁边。凯，超市，购物车。",
+  "customWords": [
+    "露米",
+    "米洛",
+    "凯",
+    "一会儿",
+    "一点儿",
+    "一块儿",
+    "购物",
+    "购物车",
+    "购物袋",
+    "收银台",
+    "收银员",
+    "牛肉面",
+    "西红柿",
+    "一言为定",
+    "差一点",
+    "对不起",
+    "没问题",
+    "没什么",
+    "不好意思",
+    "绿瓜",
+    "冬瓜",
+    "南瓜",
+    "老婆饼",
+    "夫妻肺片",
+    "宫保鸡丁",
+    "熟能生巧",
+    "试试",
+    "面馆",
+    "豆浆",
+    "可乐",
+    "饼干",
+    "早上好",
+    "看起来",
+    "站起来",
+    "二十八",
+    "一百",
+    "多少钱",
+    "怎么了",
+    "什么样"
+  ],
+  "splitOverrides": {
+    "一会儿见": [
+      "一会儿",
+      "见"
+    ],
+    "拿了一辆": [
+      "拿",
+      "了",
+      "一",
+      "辆"
+    ],
+    "买完": [
+      "买",
+      "完"
+    ],
+    "买点": [
+      "买",
+      "点"
+    ],
+    "吃一点": [
+      "吃",
+      "一点"
+    ],
+    "吃完饭": [
+      "吃",
+      "完",
+      "饭"
+    ],
+    "点菜": [
+      "点",
+      "菜"
+    ],
+    "一点也不": [
+      "一点",
+      "也",
+      "不"
+    ],
+    "拿出": [
+      "拿",
+      "出"
+    ],
+    "拿起": [
+      "拿",
+      "起"
+    ],
+    "走过去": [
+      "走",
+      "过去"
+    ],
+    "走出": [
+      "走",
+      "出"
+    ],
+    "走进": [
+      "走",
+      "进"
+    ],
+    "回到": [
+      "回",
+      "到"
+    ],
+    "来到": [
+      "来",
+      "到"
+    ],
+    "坐在": [
+      "坐",
+      "在"
+    ],
+    "发来": [
+      "发",
+      "来"
+    ],
+    "来得": [
+      "来",
+      "得"
+    ],
+    "热热": [
+      "热",
+      "热"
+    ],
+    "下个星期": [
+      "下",
+      "个",
+      "星期"
+    ],
+    "一百二十八": [
+      "一百",
+      "二十八"
+    ],
+    "一百分": [
+      "一百",
+      "分"
+    ],
+    "二十分": [
+      "二十",
+      "分"
+    ],
+    "零分": [
+      "零",
+      "分"
+    ],
+    "放糖": [
+      "放",
+      "糖"
+    ],
+    "付钱": [
+      "付",
+      "钱"
+    ],
+    "太好了": [
+      "太",
+      "好",
+      "了"
+    ],
+    "笑了起来": [
+      "笑",
+      "了",
+      "起来"
+    ],
+    "先买": [
+      "先",
+      "买"
+    ],
+    "不难": [
+      "不",
+      "难"
+    ],
+    "我会": [
+      "我",
+      "会"
+    ],
+    "我家": [
+      "我",
+      "家"
+    ],
+    "拿了": [
+      "拿",
+      "了"
+    ],
+    "六块": [
+      "六",
+      "块"
+    ],
+    "十点": [
+      "十",
+      "点"
+    ],
+    "十二点": [
+      "十二",
+      "点"
+    ],
+    "十个": [
+      "十",
+      "个"
+    ],
+    "五个": [
+      "五",
+      "个"
+    ],
+    "两个": [
+      "两",
+      "个"
+    ],
+    "几个": [
+      "几",
+      "个"
+    ],
+    "两根": [
+      "两",
+      "根"
+    ],
+    "两瓶": [
+      "两",
+      "瓶"
+    ],
+    "两碗": [
+      "两",
+      "碗"
+    ],
+    "两袋": [
+      "两",
+      "袋"
+    ],
+    "小袋": [
+      "小",
+      "袋"
+    ],
+    "一袋": [
+      "一",
+      "袋"
+    ],
+    "一瓶": [
+      "一",
+      "瓶"
+    ],
+    "一碗": [
+      "一",
+      "碗"
+    ],
+    "一口": [
+      "一",
+      "口"
+    ],
+    "一声": [
+      "一",
+      "声"
+    ],
+    "一斤": [
+      "一",
+      "斤"
+    ],
+    "一脸": [
+      "一",
+      "脸"
+    ],
+    "一辆": [
+      "一",
+      "辆"
+    ],
+    "一种": [
+      "一",
+      "种"
+    ],
+    "转过": [
+      "转",
+      "过"
+    ]
+  },
+  "pinyinOverrides": {
+    "露米": [
+      [
+        "Lù",
+        4
+      ],
+      [
+        "mǐ",
+        3
+      ]
+    ],
+    "米洛": [
+      [
+        "Mǐ",
+        3
+      ],
+      [
+        "luò",
+        4
+      ]
+    ],
+    "凯": [
+      [
+        "Kǎi",
+        3
+      ]
+    ],
+    "中国": [
+      [
+        "Zhōng",
+        1
+      ],
+      [
+        "guó",
+        2
+      ]
+    ],
+    "中文": [
+      [
+        "Zhōng",
+        1
+      ],
+      [
+        "wén",
+        2
+      ]
+    ],
+    "英语": [
+      [
+        "Yīng",
+        1
+      ],
+      [
+        "yǔ",
+        3
+      ]
+    ],
+    "宫保鸡丁": [
+      [
+        "Gōng",
+        1
+      ],
+      [
+        "bǎo",
+        3
+      ],
+      [
+        "jī",
+        1
+      ],
+      [
+        "dīng",
+        1
+      ]
+    ],
+    "一言为定": [
+      [
+        "yì",
+        4
+      ],
+      [
+        "yán",
+        2
+      ],
+      [
+        "wéi",
+        2
+      ],
+      [
+        "dìng",
+        4
+      ]
+    ],
+    "一": [
+      [
+        "yī",
+        1
+      ]
+    ],
+    "一个": [
+      [
+        "yí",
+        2
+      ],
+      [
+        "ge",
+        5
+      ]
+    ],
+    "一件": [
+      [
+        "yí",
+        2
+      ],
+      [
+        "jiàn",
+        4
+      ]
+    ],
+    "一会儿": [
+      [
+        "yí",
+        2
+      ],
+      [
+        "huì",
+        4
+      ],
+      [
+        "r",
+        5
+      ]
+    ],
+    "一共": [
+      [
+        "yí",
+        2
+      ],
+      [
+        "gòng",
+        4
+      ]
+    ],
+    "一家": [
+      [
+        "yì",
+        4
+      ],
+      [
+        "jiā",
+        1
+      ]
+    ],
+    "一条": [
+      [
+        "yì",
+        4
+      ],
+      [
+        "tiáo",
+        2
+      ]
+    ],
+    "一次": [
+      [
+        "yí",
+        2
+      ],
+      [
+        "cì",
+        4
+      ]
+    ],
+    "一点": [
+      [
+        "yì",
+        4
+      ],
+      [
+        "diǎn",
+        3
+      ]
+    ],
+    "一点儿": [
+      [
+        "yì",
+        4
+      ],
+      [
+        "diǎn",
+        3
+      ],
+      [
+        "r",
+        5
+      ]
+    ],
+    "一块儿": [
+      [
+        "yí",
+        2
+      ],
+      [
+        "kuài",
+        4
+      ],
+      [
+        "r",
+        5
+      ]
+    ],
+    "一眼": [
+      [
+        "yì",
+        4
+      ],
+      [
+        "yǎn",
+        3
+      ]
+    ],
+    "一起": [
+      [
+        "yì",
+        4
+      ],
+      [
+        "qǐ",
+        3
+      ]
+    ],
+    "不用": [
+      [
+        "bú",
+        2
+      ],
+      [
+        "yòng",
+        4
+      ]
+    ],
+    "不过": [
+      [
+        "bú",
+        2
+      ],
+      [
+        "guò",
+        4
+      ]
+    ],
+    "不错": [
+      [
+        "bú",
+        2
+      ],
+      [
+        "cuò",
+        4
+      ]
+    ],
+    "东西": [
+      [
+        "dōng",
+        1
+      ],
+      [
+        "xi",
+        5
+      ]
+    ],
+    "个": [
+      [
+        "ge",
+        5
+      ]
+    ],
+    "喜欢": [
+      [
+        "xǐ",
+        3
+      ],
+      [
+        "huan",
+        5
+      ]
+    ],
+    "嘴巴": [
+      [
+        "zuǐ",
+        3
+      ],
+      [
+        "ba",
+        5
+      ]
+    ],
+    "地": [
+      [
+        "de",
+        5
+      ]
+    ],
+    "多少": [
+      [
+        "duō",
+        1
+      ],
+      [
+        "shao",
+        5
+      ]
+    ],
+    "多少钱": [
+      [
+        "duō",
+        1
+      ],
+      [
+        "shao",
+        5
+      ],
+      [
+        "qián",
+        2
+      ]
+    ],
+    "学生": [
+      [
+        "xué",
+        2
+      ],
+      [
+        "sheng",
+        5
+      ]
+    ],
+    "得": [
+      [
+        "de",
+        5
+      ]
+    ],
+    "教": [
+      [
+        "jiāo",
+        1
+      ]
+    ],
+    "早上": [
+      [
+        "zǎo",
+        3
+      ],
+      [
+        "shang",
+        5
+      ]
+    ],
+    "早上好": [
+      [
+        "zǎo",
+        3
+      ],
+      [
+        "shang",
+        5
+      ],
+      [
+        "hǎo",
+        3
+      ]
+    ],
+    "时候": [
+      [
+        "shí",
+        2
+      ],
+      [
+        "hou",
+        5
+      ]
+    ],
+    "明白": [
+      [
+        "míng",
+        2
+      ],
+      [
+        "bai",
+        5
+      ]
+    ],
+    "朋友": [
+      [
+        "péng",
+        2
+      ],
+      [
+        "you",
+        5
+      ]
+    ],
+    "消息": [
+      [
+        "xiāo",
+        1
+      ],
+      [
+        "xi",
+        5
+      ]
+    ],
+    "看看": [
+      [
+        "kàn",
+        4
+      ],
+      [
+        "kan",
+        5
+      ]
+    ],
+    "试试": [
+      [
+        "shì",
+        4
+      ],
+      [
+        "shi",
+        5
+      ]
+    ],
+    "谢谢": [
+      [
+        "xiè",
+        4
+      ],
+      [
+        "xie",
+        5
+      ]
+    ],
+    "还是": [
+      [
+        "hái",
+        2
+      ],
+      [
+        "shi",
+        5
+      ]
+    ],
+    "地方": [
+      [
+        "dì",
+        4
+      ],
+      [
+        "fang",
+        5
+      ]
+    ],
+    "椅子": [
+      [
+        "yǐ",
+        3
+      ],
+      [
+        "zi",
+        5
+      ]
+    ],
+    "饺子": [
+      [
+        "jiǎo",
+        3
+      ],
+      [
+        "zi",
+        5
+      ]
+    ],
+    "桌子": [
+      [
+        "zhuō",
+        1
+      ],
+      [
+        "zi",
+        5
+      ]
+    ],
+    "袋子": [
+      [
+        "dài",
+        4
+      ],
+      [
+        "zi",
+        5
+      ]
+    ],
+    "西红柿": [
+      [
+        "xī",
+        1
+      ],
+      [
+        "hóng",
+        2
+      ],
+      [
+        "shì",
+        4
+      ]
+    ],
+    "看起来": [
+      [
+        "kàn",
+        4
+      ],
+      [
+        "qǐ",
+        3
+      ],
+      [
+        "lai",
+        5
+      ]
+    ],
+    "起来": [
+      [
+        "qǐ",
+        3
+      ],
+      [
+        "lai",
+        5
+      ]
+    ],
+    "认识": [
+      [
+        "rèn",
+        4
+      ],
+      [
+        "shi",
+        5
+      ]
+    ],
+    "怎么": [
+      [
+        "zěn",
+        3
+      ],
+      [
+        "me",
+        5
+      ]
+    ],
+    "怎么样": [
+      [
+        "zěn",
+        3
+      ],
+      [
+        "me",
+        5
+      ],
+      [
+        "yàng",
+        4
+      ]
+    ],
+    "什么": [
+      [
+        "shén",
+        2
+      ],
+      [
+        "me",
+        5
+      ]
+    ],
+    "没什么": [
+      [
+        "méi",
+        2
+      ],
+      [
+        "shén",
+        2
+      ],
+      [
+        "me",
+        5
+      ]
+    ],
+    "为什么": [
+      [
+        "wèi",
+        4
+      ],
+      [
+        "shén",
+        2
+      ],
+      [
+        "me",
+        5
+      ]
+    ],
+    "意思": [
+      [
+        "yì",
+        4
+      ],
+      [
+        "si",
+        5
+      ]
+    ],
+    "有意思": [
+      [
+        "yǒu",
+        3
+      ],
+      [
+        "yì",
+        4
+      ],
+      [
+        "si",
+        5
+      ]
+    ],
+    "今天": [
+      [
+        "jīn",
+        1
+      ],
+      [
+        "tiān",
+        1
+      ]
+    ],
+    "衣服": [
+      [
+        "yī",
+        1
+      ],
+      [
+        "fu",
+        5
+      ]
+    ],
+    "爸爸": [
+      [
+        "bà",
+        4
+      ],
+      [
+        "ba",
+        5
+      ]
+    ],
+    "妈妈": [
+      [
+        "mā",
+        1
+      ],
+      [
+        "ma",
+        5
+      ]
+    ],
+    "关系": [
+      [
+        "guān",
+        1
+      ],
+      [
+        "xi",
+        5
+      ]
+    ],
+    "没关系": [
+      [
+        "méi",
+        2
+      ],
+      [
+        "guān",
+        1
+      ],
+      [
+        "xi",
+        5
+      ]
+    ],
+    "记得": [
+      [
+        "jì",
+        4
+      ],
+      [
+        "de",
+        5
+      ]
+    ],
+    "哈哈": [
+      [
+        "hā",
+        1
+      ],
+      [
+        "hā",
+        1
+      ]
+    ]
+  },
+  "properNouns": [
+    "露米",
+    "米洛",
+    "凯",
+    "中国",
+    "中文",
+    "英语",
+    "宫保鸡丁"
+  ],
+  "lexicon": {
+    "一": {
+      "en": "one",
+      "es": "uno / un",
+      "hsk": 1
+    },
+    "一个": {
+      "en": "one / a",
+      "es": "un / uno",
+      "hsk": 1
+    },
+    "一件": {
+      "en": "a (piece of clothing)",
+      "es": "una (prenda)",
+      "hsk": 2
+    },
+    "一会儿": {
+      "en": "a little while",
+      "es": "un momento / un rato",
+      "hsk": 2
+    },
+    "一共": {
+      "en": "in total / altogether",
+      "es": "en total",
+      "hsk": 3
+    },
+    "一定": {
+      "en": "definitely / surely",
+      "es": "sin duda / seguro",
+      "hsk": 3
+    },
+    "一家": {
+      "en": "a (shop / café)",
+      "es": "una (tienda / cafetería)",
+      "hsk": 1
+    },
+    "一条": {
+      "en": "one (long/thin thing)",
+      "es": "una (cosa larga)",
+      "hsk": 2
+    },
+    "一次": {
+      "en": "one time",
+      "es": "una vez",
+      "hsk": 2
+    },
+    "一点": {
+      "en": "a little",
+      "es": "un poco",
+      "hsk": 1
+    },
+    "一点儿": {
+      "en": "a little bit",
+      "es": "un poco",
+      "hsk": 1
+    },
+    "一百": {
+      "en": "one hundred",
+      "es": "cien",
+      "hsk": 2
+    },
+    "一眼": {
+      "en": "a glance",
+      "es": "un vistazo",
+      "hsk": 2
+    },
+    "一言为定": {
+      "en": "it's a deal / settled",
+      "es": "trato hecho / palabra dada",
+      "hsk": null
+    },
+    "一起": {
+      "en": "together",
+      "es": "juntos",
+      "hsk": 2
+    },
+    "上课": {
+      "en": "to attend class",
+      "es": "ir a clase / empezar la clase",
+      "hsk": 2
+    },
+    "下": {
+      "en": "next / down",
+      "es": "próximo / abajo",
+      "hsk": 1
+    },
+    "下次": {
+      "en": "next time",
+      "es": "la próxima vez",
+      "hsk": 2
+    },
+    "不": {
+      "en": "not / no",
+      "es": "no",
+      "hsk": 1
+    },
+    "不会": {
+      "en": "cannot (don't know how)",
+      "es": "no saber hacer / no poder",
+      "hsk": 1
+    },
+    "不想": {
+      "en": "don't want to",
+      "es": "no querer",
+      "hsk": 1
+    },
+    "不是": {
+      "en": "is not / no",
+      "es": "no ser / no",
+      "hsk": 1
+    },
+    "不用": {
+      "en": "don't have to / no need",
+      "es": "no tener que / no hace falta",
+      "hsk": 2
+    },
+    "不能": {
+      "en": "cannot / must not",
+      "es": "no poder",
+      "hsk": 1
+    },
+    "不要": {
+      "en": "don't want / must not",
+      "es": "no querer / no",
+      "hsk": 2
+    },
+    "不过": {
+      "en": "however / though",
+      "es": "sin embargo / aunque",
+      "hsk": 3
+    },
+    "不错": {
+      "en": "nice / pretty good",
+      "es": "bueno / agradable",
+      "hsk": 2
+    },
+    "东西": {
+      "en": "thing / stuff",
+      "es": "cosa",
+      "hsk": 1
+    },
+    "两": {
+      "en": "two (before measure word)",
+      "es": "dos",
+      "hsk": 2
+    },
+    "个": {
+      "en": "(general measure word)",
+      "es": "(clasificador general)",
+      "hsk": 1
+    },
+    "中文": {
+      "en": "Chinese language",
+      "es": "chino (idioma)",
+      "hsk": 1
+    },
+    "为什么": {
+      "en": "why",
+      "es": "por qué",
+      "hsk": 2
+    },
+    "九": {
+      "en": "nine",
+      "es": "nueve",
+      "hsk": 1
+    },
+    "也": {
+      "en": "also / too",
+      "es": "también",
+      "hsk": 1
+    },
+    "买": {
+      "en": "to buy",
+      "es": "comprar",
+      "hsk": 1
+    },
+    "了": {
+      "en": "(completed / change particle)",
+      "es": "(partícula de acción cumplida)",
+      "hsk": 1
+    },
+    "二十": {
+      "en": "twenty",
+      "es": "veinte",
+      "hsk": 1
+    },
+    "二十八": {
+      "en": "twenty-eight",
+      "es": "veintiocho",
+      "hsk": 1
+    },
+    "五": {
+      "en": "five",
+      "es": "cinco",
+      "hsk": 1
+    },
+    "人": {
+      "en": "person / people",
+      "es": "persona / gente",
+      "hsk": 1
+    },
+    "什么": {
+      "en": "what",
+      "es": "qué",
+      "hsk": 1
+    },
+    "今天": {
+      "en": "today",
+      "es": "hoy",
+      "hsk": 1
+    },
+    "他": {
+      "en": "he / him",
+      "es": "él",
+      "hsk": 1
+    },
+    "付": {
+      "en": "to pay",
+      "es": "pagar",
+      "hsk": 3
+    },
+    "以后": {
+      "en": "after / later",
+      "es": "después de",
+      "hsk": 2
+    },
+    "价格": {
+      "en": "price",
+      "es": "precio",
+      "hsk": 4
+    },
+    "会": {
+      "en": "can / will",
+      "es": "saber / poder / irá a",
+      "hsk": 1
+    },
+    "但是": {
+      "en": "but",
+      "es": "pero",
+      "hsk": 2
+    },
+    "你": {
+      "en": "you",
+      "es": "tú",
+      "hsk": 1
+    },
+    "做": {
+      "en": "to make / do",
+      "es": "hacer / preparar",
+      "hsk": 1
+    },
+    "做饭": {
+      "en": "to cook",
+      "es": "cocinar",
+      "hsk": 2
+    },
+    "先": {
+      "en": "first",
+      "es": "primero",
+      "hsk": 2
+    },
+    "八": {
+      "en": "eight",
+      "es": "ocho",
+      "hsk": 1
+    },
+    "六": {
+      "en": "six",
+      "es": "seis",
+      "hsk": 1
+    },
+    "再": {
+      "en": "again / more",
+      "es": "más / otra vez",
+      "hsk": 2
+    },
+    "冬瓜": {
+      "en": "winter melon",
+      "es": "melón de invierno (calabaza blanca)",
+      "hsk": null
+    },
+    "冰箱": {
+      "en": "refrigerator / fridge",
+      "es": "refrigerador / nevera",
+      "hsk": 3
+    },
+    "几": {
+      "en": "how many / a few",
+      "es": "cuántos / algunos",
+      "hsk": 1
+    },
+    "几点": {
+      "en": "what time",
+      "es": "qué hora",
+      "hsk": 1
+    },
+    "凯": {
+      "en": "Kai (name)",
+      "es": "Kai (nombre)",
+      "hsk": null
+    },
+    "出": {
+      "en": "to go out / come out",
+      "es": "salir",
+      "hsk": 1
+    },
+    "分": {
+      "en": "point / minute / cent",
+      "es": "punto / minuto / centavo",
+      "hsk": 1
+    },
+    "刚": {
+      "en": "just now",
+      "es": "acabar de / recién",
+      "hsk": 2
+    },
+    "别忘了": {
+      "en": "don't forget",
+      "es": "no lo olvides",
+      "hsk": 3
+    },
+    "到": {
+      "en": "to arrive / onto",
+      "es": "llegar a / hacia",
+      "hsk": 1
+    },
+    "加": {
+      "en": "to add",
+      "es": "añadir / servir más",
+      "hsk": 2
+    },
+    "区": {
+      "en": "section / area",
+      "es": "sección / área",
+      "hsk": 4
+    },
+    "十": {
+      "en": "ten",
+      "es": "diez",
+      "hsk": 1
+    },
+    "十二": {
+      "en": "twelve",
+      "es": "doce",
+      "hsk": 1
+    },
+    "十分": {
+      "en": "ten points (or very)",
+      "es": "diez puntos (o muy)",
+      "hsk": 3
+    },
+    "午饭": {
+      "en": "lunch",
+      "es": "almuerzo",
+      "hsk": 2
+    },
+    "南瓜": {
+      "en": "pumpkin / squash",
+      "es": "calabaza / zapallo",
+      "hsk": null
+    },
+    "去": {
+      "en": "to go",
+      "es": "ir",
+      "hsk": 1
+    },
+    "又": {
+      "en": "again",
+      "es": "otra vez",
+      "hsk": 2
+    },
+    "发": {
+      "en": "to send",
+      "es": "enviar / mandar",
+      "hsk": 3
+    },
+    "变": {
+      "en": "to change / become",
+      "es": "cambiar / volverse",
+      "hsk": 3
+    },
+    "口": {
+      "en": "bite / mouthful (measure word)",
+      "es": "bocado (clasificador)",
+      "hsk": 2
+    },
+    "另": {
+      "en": "another / other",
+      "es": "otro",
+      "hsk": 4
+    },
+    "只": {
+      "en": "only / just",
+      "es": "solo / solamente",
+      "hsk": 2
+    },
+    "叫": {
+      "en": "to be named / meow / call",
+      "es": "llamarse / maullar",
+      "hsk": 1
+    },
+    "可不是": {
+      "en": "exactly / you bet",
+      "es": "ya lo creo / así es",
+      "hsk": 4
+    },
+    "可乐": {
+      "en": "cola",
+      "es": "refresco de cola",
+      "hsk": null
+    },
+    "可以": {
+      "en": "can / may / sure",
+      "es": "poder / claro",
+      "hsk": 1
+    },
+    "可是": {
+      "en": "but / however",
+      "es": "pero / sin embargo",
+      "hsk": 2
+    },
+    "吃": {
+      "en": "to eat",
+      "es": "comer",
+      "hsk": 1
+    },
+    "吃饭": {
+      "en": "to eat a meal",
+      "es": "comer",
+      "hsk": 1
+    },
+    "同学": {
+      "en": "classmate",
+      "es": "compañero de clase",
+      "hsk": 1
+    },
+    "吗": {
+      "en": "(question particle)",
+      "es": "(partícula interrogativa)",
+      "hsk": 1
+    },
+    "吧": {
+      "en": "(softening / suggestion particle)",
+      "es": "(partícula de sugerencia)",
+      "hsk": 1
+    },
+    "呀": {
+      "en": "(exclamatory particle)",
+      "es": "(partícula exclamativa)",
+      "hsk": 3
+    },
+    "呢": {
+      "en": "(question particle)",
+      "es": "(partícula interrogativa)",
+      "hsk": 1
+    },
+    "和": {
+      "en": "and",
+      "es": "y",
+      "hsk": 1
+    },
+    "哇": {
+      "en": "wow",
+      "es": "¡guau! / ¡qué bien!",
+      "hsk": null
+    },
+    "哈哈": {
+      "en": "haha",
+      "es": "jaja",
+      "hsk": null
+    },
+    "响": {
+      "en": "to ring / chime",
+      "es": "sonar",
+      "hsk": 3
+    },
+    "啊": {
+      "en": "ah...",
+      "es": "ah...",
+      "hsk": 2
+    },
+    "喜欢": {
+      "en": "to like",
+      "es": "gustar",
+      "hsk": 1
+    },
+    "喝": {
+      "en": "to drink",
+      "es": "beber / tomar",
+      "hsk": 1
+    },
+    "喵": {
+      "en": "meow",
+      "es": "miau",
+      "hsk": null
+    },
+    "嘴巴": {
+      "en": "mouth",
+      "es": "boca",
+      "hsk": 4
+    },
+    "回": {
+      "en": "to return",
+      "es": "volver / regresar",
+      "hsk": 1
+    },
+    "回去": {
+      "en": "to go back",
+      "es": "regresar / volver allá",
+      "hsk": 1
+    },
+    "回复": {
+      "en": "to reply",
+      "es": "responder / contestar",
+      "hsk": null
+    },
+    "回答": {
+      "en": "to answer / reply",
+      "es": "responder",
+      "hsk": 2
+    },
+    "因为": {
+      "en": "because",
+      "es": "porque",
+      "hsk": 2
+    },
+    "在": {
+      "en": "at / in / on",
+      "es": "en / estar",
+      "hsk": 1
+    },
+    "地": {
+      "en": "(adverbial particle -ly)",
+      "es": "(partícula adverbial -mente)",
+      "hsk": 3
+    },
+    "坐": {
+      "en": "to sit",
+      "es": "sentarse",
+      "hsk": 1
+    },
+    "块": {
+      "en": "yuan (colloquial currency)",
+      "es": "yuan (unidad monetaria)",
+      "hsk": 1
+    },
+    "块钱": {
+      "en": "yuan / bucks (currency)",
+      "es": "yuanes / dinero",
+      "hsk": 1
+    },
+    "声": {
+      "en": "sound / voice (measure word)",
+      "es": "sonido / voz (clasificador)",
+      "hsk": 3
+    },
+    "外套": {
+      "en": "jacket / coat",
+      "es": "chaqueta / abrigo",
+      "hsk": 3
+    },
+    "多": {
+      "en": "more / a lot",
+      "es": "mucho / más",
+      "hsk": 1
+    },
+    "多少": {
+      "en": "how much / how many",
+      "es": "cuánto / cuántos",
+      "hsk": 1
+    },
+    "多少钱": {
+      "en": "how much money",
+      "es": "cuánto cuesta",
+      "hsk": 1
+    },
+    "天气": {
+      "en": "weather",
+      "es": "clima / tiempo",
+      "hsk": 1
+    },
+    "太": {
+      "en": "so / extremely",
+      "es": "muy / demasiado",
+      "hsk": 1
+    },
+    "夫妻": {
+      "en": "husband and wife / couple",
+      "es": "esposos / matrimonio",
+      "hsk": 4
+    },
+    "夫妻肺片": {
+      "en": "Fuqi Feipian (spicy Sichuan beef dish)",
+      "es": "Fuqi Feipian (plato picante de res)",
+      "hsk": null
+    },
+    "头": {
+      "en": "head",
+      "es": "cabeza",
+      "hsk": 2
+    },
+    "夸": {
+      "en": "to praise / compliment",
+      "es": "elogiar / alabar",
+      "hsk": 4
+    },
+    "好": {
+      "en": "good / well",
+      "es": "bueno / bien",
+      "hsk": 1
+    },
+    "好吃": {
+      "en": "delicious",
+      "es": "delicioso",
+      "hsk": 2
+    },
+    "好喝": {
+      "en": "delicious (drinks)",
+      "es": "rico (bebidas)",
+      "hsk": 2
+    },
+    "学": {
+      "en": "to study / learn",
+      "es": "aprender / estudiar",
+      "hsk": 1
+    },
+    "学校": {
+      "en": "school",
+      "es": "escuela / colegio",
+      "hsk": 1
+    },
+    "学生": {
+      "en": "student",
+      "es": "estudiante",
+      "hsk": 1
+    },
+    "它": {
+      "en": "it",
+      "es": "ello / eso",
+      "hsk": 2
+    },
+    "完": {
+      "en": "to finish",
+      "es": "terminar",
+      "hsk": 2
+    },
+    "宫保鸡丁": {
+      "en": "Kung Pao chicken",
+      "es": "pollo Kung Pao",
+      "hsk": null
+    },
+    "家": {
+      "en": "home / measure word for shops",
+      "es": "casa / (clasificador de tiendas)",
+      "hsk": 1
+    },
+    "家里": {
+      "en": "at home / home",
+      "es": "en casa",
+      "hsk": 1
+    },
+    "对": {
+      "en": "to / toward",
+      "es": "a / hacia",
+      "hsk": 1
+    },
+    "小": {
+      "en": "little / small",
+      "es": "pequeño",
+      "hsk": 1
+    },
+    "小心": {
+      "en": "be careful",
+      "es": "tener cuidado",
+      "hsk": 3
+    },
+    "就": {
+      "en": "right then / immediately",
+      "es": "justo / enseguida",
+      "hsk": 2
+    },
+    "就是": {
+      "en": "is simply / exactly",
+      "es": "precisamente / solo es",
+      "hsk": 3
+    },
+    "差一点": {
+      "en": "almost / nearly",
+      "es": "casi / por poco",
+      "hsk": 4
+    },
+    "已经": {
+      "en": "already",
+      "es": "ya",
+      "hsk": 2
+    },
+    "帮": {
+      "en": "to help",
+      "es": "ayudar",
+      "hsk": 2
+    },
+    "开心": {
+      "en": "happy / joyful",
+      "es": "contento / feliz",
+      "hsk": 3
+    },
+    "当然": {
+      "en": "of course",
+      "es": "por supuesto",
+      "hsk": 3
+    },
+    "往": {
+      "en": "toward",
+      "es": "hacia",
+      "hsk": 3
+    },
+    "很": {
+      "en": "very",
+      "es": "muy",
+      "hsk": 1
+    },
+    "很多": {
+      "en": "many / a lot",
+      "es": "muchos",
+      "hsk": 1
+    },
+    "很快": {
+      "en": "very quickly / soon",
+      "es": "muy rápido / pronto",
+      "hsk": 2
+    },
+    "得": {
+      "en": "(degree / manner particle)",
+      "es": "(partícula de modo/grado)",
+      "hsk": 2
+    },
+    "快": {
+      "en": "fast / quick",
+      "es": "rápido",
+      "hsk": 1
+    },
+    "怎么": {
+      "en": "how / why",
+      "es": "cómo / por qué",
+      "hsk": 1
+    },
+    "怎么样": {
+      "en": "how about it / how is it",
+      "es": "qué tal / cómo está",
+      "hsk": 1
+    },
+    "您好": {
+      "en": "hello (polite)",
+      "es": "hola (formal)",
+      "hsk": 2
+    },
+    "想": {
+      "en": "to want / think",
+      "es": "querer / pensar",
+      "hsk": 1
+    },
+    "意思": {
+      "en": "meaning / idea",
+      "es": "significado / sentido",
+      "hsk": 2
+    },
+    "慢": {
+      "en": "slow",
+      "es": "lento / despacio",
+      "hsk": 2
+    },
+    "成语": {
+      "en": "Chinese idiom (chengyu)",
+      "es": "modismo chino (chengyu)",
+      "hsk": 4
+    },
+    "我": {
+      "en": "I / me",
+      "es": "yo",
+      "hsk": 1
+    },
+    "我们": {
+      "en": "we / us",
+      "es": "nosotros",
+      "hsk": 1
+    },
+    "手机": {
+      "en": "mobile phone",
+      "es": "teléfono móvil",
+      "hsk": 2
+    },
+    "打开": {
+      "en": "to open",
+      "es": "abrir",
+      "hsk": 2
+    },
+    "把": {
+      "en": "(object-fronting particle)",
+      "es": "(partícula de objeto)",
+      "hsk": 3
+    },
+    "拿": {
+      "en": "to take / grab",
+      "es": "tomar / agarrar",
+      "hsk": 2
+    },
+    "接下来": {
+      "en": "next / then",
+      "es": "a continuación / luego",
+      "hsk": 4
+    },
+    "收银台": {
+      "en": "checkout counter",
+      "es": "caja (mostrador de pago)",
+      "hsk": null
+    },
+    "收银员": {
+      "en": "cashier",
+      "es": "cajero / cajera",
+      "hsk": null
+    },
+    "放": {
+      "en": "to put / place",
+      "es": "poner / colocar",
+      "hsk": 2
+    },
+    "放心": {
+      "en": "rest assured / don't worry",
+      "es": "estar tranquilo / no preocuparse",
+      "hsk": 3
+    },
+    "教": {
+      "en": "to teach",
+      "es": "enseñar",
+      "hsk": 2
+    },
+    "教室": {
+      "en": "classroom",
+      "es": "salón de clases / aula",
+      "hsk": 2
+    },
+    "斤": {
+      "en": "jin (500 grams)",
+      "es": "medio kilo (500 gramos)",
+      "hsk": 3
+    },
+    "旁边": {
+      "en": "beside / next to",
+      "es": "al lado",
+      "hsk": 2
+    },
+    "早": {
+      "en": "early",
+      "es": "temprano",
+      "hsk": 2
+    },
+    "早上": {
+      "en": "morning",
+      "es": "mañana",
+      "hsk": 2
+    },
+    "早上好": {
+      "en": "good morning",
+      "es": "buenos días",
+      "hsk": 1
+    },
+    "早饭": {
+      "en": "breakfast",
+      "es": "desayuno",
+      "hsk": 2
+    },
+    "时候": {
+      "en": "when / time",
+      "es": "cuando / momento",
+      "hsk": 1
+    },
+    "时间": {
+      "en": "time",
+      "es": "tiempo",
+      "hsk": 2
+    },
+    "明白": {
+      "en": "to understand",
+      "es": "entender / comprender",
+      "hsk": 3
+    },
+    "星期": {
+      "en": "week",
+      "es": "semana",
+      "hsk": 1
+    },
+    "星期六": {
+      "en": "Saturday",
+      "es": "sábado",
+      "hsk": 1
+    },
+    "昨天": {
+      "en": "yesterday",
+      "es": "ayer",
+      "hsk": 1
+    },
+    "是": {
+      "en": "to be",
+      "es": "ser / estar",
+      "hsk": 1
+    },
+    "更": {
+      "en": "even more",
+      "es": "aún más",
+      "hsk": 3
+    },
+    "有": {
+      "en": "to have / there is",
+      "es": "tener / haber",
+      "hsk": 1
+    },
+    "有意思": {
+      "en": "interesting / fun",
+      "es": "interesante / divertido",
+      "hsk": 2
+    },
+    "朋友": {
+      "en": "friend",
+      "es": "amigo",
+      "hsk": 1
+    },
+    "服务员": {
+      "en": "waiter / attendant",
+      "es": "mesero / empleado",
+      "hsk": 2
+    },
+    "机会": {
+      "en": "opportunity / chance",
+      "es": "oportunidad",
+      "hsk": 3
+    },
+    "来": {
+      "en": "to come",
+      "es": "venir",
+      "hsk": 1
+    },
+    "果汁": {
+      "en": "fruit juice",
+      "es": "jugo / zumo de fruta",
+      "hsk": 3
+    },
+    "根": {
+      "en": "(measure word for long thin objects)",
+      "es": "(clasificador para objetos alargados)",
+      "hsk": 4
+    },
+    "正在": {
+      "en": "in the middle of (doing)",
+      "es": "estar haciendo",
+      "hsk": 2
+    },
+    "每天": {
+      "en": "every day",
+      "es": "todos los días",
+      "hsk": 2
+    },
+    "比": {
+      "en": "compared to / than",
+      "es": "más que / comparado con",
+      "hsk": 2
+    },
+    "水果": {
+      "en": "fruit",
+      "es": "fruta",
+      "hsk": 1
+    },
+    "没有": {
+      "en": "did not / no one",
+      "es": "no / no hay",
+      "hsk": 1
+    },
+    "没问题": {
+      "en": "no problem",
+      "es": "no hay problema",
+      "hsk": 2
+    },
+    "消息": {
+      "en": "message / news",
+      "es": "mensaje / noticia",
+      "hsk": 3
+    },
+    "点": {
+      "en": "o'clock / to order",
+      "es": "hora / pedir",
+      "hsk": 1
+    },
+    "烫": {
+      "en": "scalding hot",
+      "es": "muy caliente / que quema",
+      "hsk": 4
+    },
+    "热": {
+      "en": "hot",
+      "es": "caliente",
+      "hsk": 1
+    },
+    "熟能生巧": {
+      "en": "practice makes perfect",
+      "es": "la práctica hace al maestro",
+      "hsk": null
+    },
+    "牛奶": {
+      "en": "milk",
+      "es": "leche",
+      "hsk": 2
+    },
+    "牛肉面": {
+      "en": "beef noodles",
+      "es": "fideos con carne de res",
+      "hsk": null
+    },
+    "猫": {
+      "en": "cat",
+      "es": "gato",
+      "hsk": 1
+    },
+    "现在": {
+      "en": "now",
+      "es": "ahora",
+      "hsk": 1
+    },
+    "瓶": {
+      "en": "bottle",
+      "es": "botella",
+      "hsk": 3
+    },
+    "用": {
+      "en": "to use / with",
+      "es": "usar / con",
+      "hsk": 2
+    },
+    "的": {
+      "en": "(possessive / descriptive particle)",
+      "es": "de / que (partícula)",
+      "hsk": 1
+    },
+    "盐": {
+      "en": "salt",
+      "es": "sal",
+      "hsk": 4
+    },
+    "看": {
+      "en": "to look / watch",
+      "es": "mirar / ver",
+      "hsk": 1
+    },
+    "看看": {
+      "en": "to take a look / see",
+      "es": "mirar / conocer",
+      "hsk": 1
+    },
+    "看着": {
+      "en": "looking at",
+      "es": "mirando",
+      "hsk": 2
+    },
+    "真": {
+      "en": "really / truly",
+      "es": "de verdad",
+      "hsk": 2
+    },
+    "真的": {
+      "en": "really?",
+      "es": "¿de verdad? / ¿en serio?",
+      "hsk": 2
+    },
+    "着": {
+      "en": "(continuous state particle)",
+      "es": "(partícula de acción continua)",
+      "hsk": 2
+    },
+    "知道": {
+      "en": "to know",
+      "es": "saber",
+      "hsk": 2
+    },
+    "碗": {
+      "en": "bowl",
+      "es": "tazón / bol",
+      "hsk": 3
+    },
+    "礼物": {
+      "en": "gift / present",
+      "es": "regalo",
+      "hsk": 3
+    },
+    "种": {
+      "en": "kind / type",
+      "es": "tipo / clase",
+      "hsk": 3
+    },
+    "穿着": {
+      "en": "wearing",
+      "es": "llevando puesto",
+      "hsk": 2
+    },
+    "突然": {
+      "en": "suddenly",
+      "es": "de repente",
+      "hsk": 3
+    },
+    "笑": {
+      "en": "to smile / laugh",
+      "es": "sonreír / reír",
+      "hsk": 2
+    },
+    "第一": {
+      "en": "first",
+      "es": "primero",
+      "hsk": 2
+    },
+    "等": {
+      "en": "to wait",
+      "es": "esperar",
+      "hsk": 2
+    },
+    "米洛": {
+      "en": "Miluo (cat's name)",
+      "es": "Miluo (nombre del gato)",
+      "hsk": null
+    },
+    "糖": {
+      "en": "sugar / candy",
+      "es": "azúcar / dulce",
+      "hsk": 3
+    },
+    "红": {
+      "en": "red",
+      "es": "rojo",
+      "hsk": 2
+    },
+    "结束": {
+      "en": "to end / finish",
+      "es": "terminar / finalizar",
+      "hsk": 3
+    },
+    "给": {
+      "en": "to / for",
+      "es": "dar / a / para",
+      "hsk": 2
+    },
+    "绿瓜": {
+      "en": "'green melon' (humorous name for cucumber)",
+      "es": "'melón verde' (broma para el pepino)",
+      "hsk": null
+    },
+    "绿色": {
+      "en": "green",
+      "es": "verde",
+      "hsk": 2
+    },
+    "老婆": {
+      "en": "wife (colloquial)",
+      "es": "esposa",
+      "hsk": 4
+    },
+    "老婆饼": {
+      "en": "wife cake (traditional Cantonese pastry)",
+      "es": "pastelito 'esposa' (dulce tradicional)",
+      "hsk": null
+    },
+    "老师": {
+      "en": "teacher",
+      "es": "profesor / maestro",
+      "hsk": 1
+    },
+    "考试": {
+      "en": "exam / test",
+      "es": "examen / prueba",
+      "hsk": 2
+    },
+    "而且": {
+      "en": "moreover / and also",
+      "es": "además",
+      "hsk": 3
+    },
+    "脸": {
+      "en": "face",
+      "es": "cara / rostro",
+      "hsk": 3
+    },
+    "英语": {
+      "en": "English language",
+      "es": "inglés (idioma)",
+      "hsk": 2
+    },
+    "苹果": {
+      "en": "apple",
+      "es": "manzana",
+      "hsk": 1
+    },
+    "菜": {
+      "en": "dish / vegetable",
+      "es": "plato / verdura",
+      "hsk": 1
+    },
+    "蓝色": {
+      "en": "blue",
+      "es": "azul",
+      "hsk": 2
+    },
+    "蔬菜": {
+      "en": "vegetable(s)",
+      "es": "verdura(s)",
+      "hsk": 4
+    },
+    "袋": {
+      "en": "bag / pouch (measure word)",
+      "es": "bolsa (clasificador)",
+      "hsk": 4
+    },
+    "袋子": {
+      "en": "bag / sack",
+      "es": "bolsa",
+      "hsk": 4
+    },
+    "西瓜": {
+      "en": "watermelon",
+      "es": "sandía",
+      "hsk": 2
+    },
+    "西红柿": {
+      "en": "tomato",
+      "es": "tomate",
+      "hsk": 3
+    },
+    "要": {
+      "en": "to have to / want",
+      "es": "tener que / querer",
+      "hsk": 1
+    },
+    "见": {
+      "en": "to see",
+      "es": "ver",
+      "hsk": 1
+    },
+    "让": {
+      "en": "to let",
+      "es": "dejar",
+      "hsk": 2
+    },
+    "记得": {
+      "en": "to remember",
+      "es": "recordar / acordarse",
+      "hsk": 3
+    },
+    "试试": {
+      "en": "to give it a try",
+      "es": "probar / intentar",
+      "hsk": 3
+    },
+    "说": {
+      "en": "to speak / say",
+      "es": "hablar / decir",
+      "hsk": 1
+    },
+    "说好": {
+      "en": "to agree / deal",
+      "es": "acordar / quedar de acuerdo",
+      "hsk": 2
+    },
+    "请": {
+      "en": "please / to invite / treat",
+      "es": "por favor / invitar",
+      "hsk": 1
+    },
+    "谢谢": {
+      "en": "thank you",
+      "es": "gracias",
+      "hsk": 1
+    },
+    "豆浆": {
+      "en": "soy milk",
+      "es": "leche de soya",
+      "hsk": null
+    },
+    "购物袋": {
+      "en": "shopping bag",
+      "es": "bolsa de compras",
+      "hsk": null
+    },
+    "购物车": {
+      "en": "shopping cart",
+      "es": "carrito de compras",
+      "hsk": null
+    },
+    "走": {
+      "en": "to walk",
+      "es": "caminar",
+      "hsk": 1
+    },
+    "起": {
+      "en": "up / start (complement)",
+      "es": "empezar / levantar",
+      "hsk": 2
+    },
+    "起来": {
+      "en": "to get up",
+      "es": "levantarse",
+      "hsk": 2
+    },
+    "超市": {
+      "en": "supermarket",
+      "es": "supermercado",
+      "hsk": 3
+    },
+    "跑": {
+      "en": "to run",
+      "es": "correr",
+      "hsk": 2
+    },
+    "转": {
+      "en": "to turn",
+      "es": "girar / voltear",
+      "hsk": 4
+    },
+    "辆": {
+      "en": "(measure word for vehicles)",
+      "es": "(clasificador para vehículos)",
+      "hsk": 3
+    },
+    "辣": {
+      "en": "spicy",
+      "es": "picante",
+      "hsk": 4
+    },
+    "过": {
+      "en": "(experienced action particle)",
+      "es": "(partícula de experiencia)",
+      "hsk": 2
+    },
+    "过来": {
+      "en": "to come over",
+      "es": "venir hacia acá",
+      "hsk": 3
+    },
+    "还": {
+      "en": "still / yet",
+      "es": "todavía / aún",
+      "hsk": 2
+    },
+    "还好": {
+      "en": "thankfully / not bad",
+      "es": "menos mal / bastante bien",
+      "hsk": 3
+    },
+    "还是": {
+      "en": "or (in questions) / still",
+      "es": "o (en preguntas) / todavía",
+      "hsk": 2
+    },
+    "还有": {
+      "en": "and also",
+      "es": "y también hay",
+      "hsk": 2
+    },
+    "这": {
+      "en": "this",
+      "es": "este / esto",
+      "hsk": 1
+    },
+    "这个": {
+      "en": "this",
+      "es": "este",
+      "hsk": 1
+    },
+    "这么": {
+      "en": "so / such / like this",
+      "es": "tan / así de",
+      "hsk": 2
+    },
+    "这时": {
+      "en": "at this moment",
+      "es": "en ese momento",
+      "hsk": 3
+    },
+    "这里": {
+      "en": "here",
+      "es": "aquí",
+      "hsk": 1
+    },
+    "进": {
+      "en": "to enter",
+      "es": "entrar",
+      "hsk": 2
+    },
+    "连": {
+      "en": "even (连…也/都)",
+      "es": "incluso / ni siquiera",
+      "hsk": 3
+    },
+    "送给": {
+      "en": "to give as a gift",
+      "es": "regalar / dar a",
+      "hsk": 2
+    },
+    "那": {
+      "en": "that / then",
+      "es": "eso / entonces",
+      "hsk": 1
+    },
+    "那里": {
+      "en": "there",
+      "es": "allí",
+      "hsk": 1
+    },
+    "都": {
+      "en": "all / every",
+      "es": "todos / siempre",
+      "hsk": 1
+    },
+    "醋": {
+      "en": "vinegar",
+      "es": "vinagre",
+      "hsk": 4
+    },
+    "里": {
+      "en": "inside / in",
+      "es": "dentro / en",
+      "hsk": 1
+    },
+    "钱": {
+      "en": "money",
+      "es": "dinero",
+      "hsk": 1
+    },
+    "错": {
+      "en": "wrong / mistake",
+      "es": "mal / equivocado",
+      "hsk": 2
+    },
+    "门口": {
+      "en": "doorway / entrance",
+      "es": "entrada / puerta",
+      "hsk": 2
+    },
+    "问": {
+      "en": "to ask",
+      "es": "preguntar",
+      "hsk": 1
+    },
+    "问题": {
+      "en": "question / problem",
+      "es": "pregunta / problema",
+      "hsk": 2
+    },
+    "难": {
+      "en": "difficult / hard",
+      "es": "difícil",
+      "hsk": 2
+    },
+    "零": {
+      "en": "zero",
+      "es": "cero",
+      "hsk": 2
+    },
+    "零食": {
+      "en": "snack(s)",
+      "es": "botana(s) / snack(s)",
+      "hsk": null
+    },
+    "需要": {
+      "en": "to need",
+      "es": "necesitar",
+      "hsk": 3
+    },
+    "露米": {
+      "en": "Lumi (name)",
+      "es": "Lumi (nombre)",
+      "hsk": null
+    },
+    "非常": {
+      "en": "very / extremely",
+      "es": "muy / sumamente",
+      "hsk": 2
+    },
+    "面条": {
+      "en": "noodles",
+      "es": "fideos",
+      "hsk": 2
+    },
+    "面馆": {
+      "en": "noodle restaurant / shop",
+      "es": "restaurante de fideos",
+      "hsk": null
+    },
+    "题": {
+      "en": "question / topic / problem",
+      "es": "pregunta / problema",
+      "hsk": 2
+    },
+    "饭": {
+      "en": "meal / cooked rice",
+      "es": "comida / arroz",
+      "hsk": 1
+    },
+    "饮料": {
+      "en": "drink / beverage",
+      "es": "bebida",
+      "hsk": 3
+    },
+    "饼干": {
+      "en": "cookie / cracker / biscuit",
+      "es": "galleta",
+      "hsk": 4
+    },
+    "饿": {
+      "en": "hungry",
+      "es": "hambriento / tener hambre",
+      "hsk": 3
+    },
+    "香蕉": {
+      "en": "banana",
+      "es": "plátano / banana",
+      "hsk": 3
+    },
+    "马上": {
+      "en": "immediately / right away",
+      "es": "de inmediato",
+      "hsk": 3
+    },
+    "鱼": {
+      "en": "fish",
+      "es": "pescado / pez",
+      "hsk": 2
+    },
+    "鸡肉": {
+      "en": "chicken (meat)",
+      "es": "pollo (carne)",
+      "hsk": 2
+    },
+    "鸡蛋": {
+      "en": "egg",
+      "es": "huevo",
+      "hsk": 2
+    },
+    "黄瓜": {
+      "en": "cucumber",
+      "es": "pepino",
+      "hsk": 4
+    },
+    "黑色": {
+      "en": "black",
+      "es": "negro",
+      "hsk": 2
+    }
+  }
+}

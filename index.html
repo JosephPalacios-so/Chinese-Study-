@@ -56,6 +56,24 @@
           {
             "@type": "ListItem",
             "position": 3,
+            "name": "Chapter 3 — Sunday Lunch",
+            "url": "https://chinesewithlumi.online/chapter-3/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "name": "Chapter 4 — First Time in Beijing",
+            "url": "https://chinesewithlumi.online/chapter-4/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 5,
+            "name": "Chapter 5 — First Chinese Class",
+            "url": "https://chinesewithlumi.online/chapter-5/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 6,
             "name": "Chapter 6 — Supermarket Chinese Test",
             "url": "https://chinesewithlumi.online/chapter-6/"
           }
@@ -313,6 +331,95 @@
         padding: 14px;
       }
     }
+    .season-panel {
+      margin-bottom: 24px;
+    }
+
+    .season-toggle {
+      width: 100%;
+      appearance: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      text-align: left;
+      color: var(--text);
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .season-toggle:hover {
+      border-color: var(--accent);
+    }
+
+    .season-toggle[aria-expanded="true"] {
+      border-color: var(--accent);
+      background: var(--surface);
+      border-bottom-left-radius: 8px;
+      border-bottom-right-radius: 8px;
+    }
+
+    .season-toggle-main {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .season-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.35;
+    }
+
+    .season-sub {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .season-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .season-count {
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 5px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .season-chevron {
+      display: inline-block;
+      font-size: 1rem;
+      color: var(--accent);
+      transition: transform 0.18s ease;
+    }
+
+    .season-toggle[aria-expanded="true"] .season-chevron {
+      transform: rotate(180deg);
+    }
+
+    .season-chapters {
+      margin-top: 10px;
+      padding-left: 6px;
+      border-left: 3px solid var(--accent-soft);
+    }
+
+    .season-chapters[hidden] {
+      display: none;
+    }
   </style>
 </head>
 <body>
@@ -358,28 +465,67 @@
       </div>
     </section>
 
-    <section class="chapters">
-      <a class="chapter-card" href="chapter-1/">
-        <div>
-          <div class="chapter-title" id="ch1-title">Chapter 1 — Lumi's Daily Life &amp; Hobbies</div>
-          <div class="chapter-meta" id="ch1-meta">61 lines · Synced continuous audio &amp; tap-to-lookup · EN / ES</div>
-        </div>
-        <span class="open-pill" id="ch1-btn">Open Chapter →</span>
-      </a>
-      <a class="chapter-card" href="chapter-2/">
-        <div>
-          <div class="chapter-title" id="ch2-title">Chapter 2 — Lumi Meets Kai at a Café</div>
-          <div class="chapter-meta" id="ch2-meta">87 lines · Synced continuous audio &amp; tap-to-lookup · EN / ES</div>
-        </div>
-        <span class="open-pill" id="ch2-btn">Open Chapter →</span>
-      </a>
-      <a class="chapter-card" href="chapter-6/">
-        <div>
-          <div class="chapter-title" id="ch6-title">Chapter 6 — Supermarket Chinese Test</div>
-          <div class="chapter-meta" id="ch6-meta">154 sentences with audio · 16 underlined vocabulary words · EN / ES</div>
-        </div>
-        <span class="open-pill" id="ch6-btn">Open Chapter →</span>
-      </a>
+    <section class="season-panel" aria-label="Season 1 — Lumi &amp; Kai">
+      <button
+        type="button"
+        class="season-toggle"
+        id="s1-toggle"
+        aria-expanded="false"
+        aria-controls="s1-list"
+      >
+        <span class="season-toggle-main">
+          <span class="season-title" id="s1-title">S1 [Lumi &amp; Kai | Learn Chinese Through Manga Stories]</span>
+          <span class="season-sub" id="s1-sub">6 episodes (Chapters 1–6 · HSK 1-3) — Click to expand chapters</span>
+        </span>
+        <span class="season-right">
+          <span class="season-count" id="s1-count">6 chapters</span>
+          <span class="season-chevron" aria-hidden="true">▾</span>
+        </span>
+      </button>
+      <div class="chapters season-chapters" id="s1-list" hidden>
+        <a class="chapter-card" href="chapter-1/">
+          <div>
+            <div class="chapter-title" id="ch1-title">Chapter 1 — Lumi's Daily Life &amp; Hobbies</div>
+            <div class="chapter-meta" id="ch1-meta">61 lines · Synced continuous audio, word lookup &amp; Anki deck · EN / ES</div>
+          </div>
+          <span class="open-pill" id="ch1-btn">Open Chapter →</span>
+        </a>
+        <a class="chapter-card" href="chapter-2/">
+          <div>
+            <div class="chapter-title" id="ch2-title">Chapter 2 — Lumi Meets Kai at a Café</div>
+            <div class="chapter-meta" id="ch2-meta">87 lines · Synced continuous audio, word lookup &amp; Anki deck · EN / ES</div>
+          </div>
+          <span class="open-pill" id="ch2-btn">Open Chapter →</span>
+        </a>
+        <a class="chapter-card" href="chapter-3/">
+          <div>
+            <div class="chapter-title" id="ch3-title">Chapter 3 — Sunday Lunch</div>
+            <div class="chapter-meta" id="ch3-meta">160 lines · Synced continuous audio, word lookup &amp; Anki deck · EN / ES</div>
+          </div>
+          <span class="open-pill" id="ch3-btn">Open Chapter →</span>
+        </a>
+        <a class="chapter-card" href="chapter-4/">
+          <div>
+            <div class="chapter-title" id="ch4-title">Chapter 4 — First Time in Beijing</div>
+            <div class="chapter-meta" id="ch4-meta">119 lines · Synced continuous audio, word lookup &amp; Anki deck · EN / ES</div>
+          </div>
+          <span class="open-pill" id="ch4-btn">Open Chapter →</span>
+        </a>
+        <a class="chapter-card" href="chapter-5/">
+          <div>
+            <div class="chapter-title" id="ch5-title">Chapter 5 — First Chinese Class</div>
+            <div class="chapter-meta" id="ch5-meta">138 lines · Synced continuous audio, word lookup &amp; Anki deck · EN / ES</div>
+          </div>
+          <span class="open-pill" id="ch5-btn">Open Chapter →</span>
+        </a>
+        <a class="chapter-card" href="chapter-6/">
+          <div>
+            <div class="chapter-title" id="ch6-title">Chapter 6 — Supermarket Chinese Test</div>
+            <div class="chapter-meta" id="ch6-meta">154 lines · Synced continuous audio, word lookup &amp; Anki deck · EN / ES</div>
+          </div>
+          <span class="open-pill" id="ch6-btn">Open Chapter →</span>
+        </a>
+      </div>
     </section>
   </main>
 
@@ -401,14 +547,27 @@
             "4th Tone (ˋ) — Blue",
             "Neutral — Gray"
           ],
+          s1Title: "S1 [Lumi & Kai | Learn Chinese Through Manga Stories]",
+          s1SubOpen: "6 episodes (Chapters 1–6 · HSK 1-3) — Click to collapse",
+          s1SubClosed: "6 episodes (Chapters 1–6 · HSK 1-3) — Click to expand chapters",
+          s1Count: "6 chapters",
           ch1Title: "Chapter 1 — Lumi's Daily Life & Hobbies",
-          ch1Meta: "61 lines · Synced continuous audio & tap-to-lookup · EN / ES",
+          ch1Meta: "61 lines · Synced continuous audio, word lookup & Anki deck · EN / ES",
           ch1Btn: "Open Chapter →",
           ch2Title: "Chapter 2 — Lumi Meets Kai at a Café",
-          ch2Meta: "87 lines · Synced continuous audio & tap-to-lookup · EN / ES",
+          ch2Meta: "87 lines · Synced continuous audio, word lookup & Anki deck · EN / ES",
           ch2Btn: "Open Chapter →",
+          ch3Title: "Chapter 3 — Sunday Lunch",
+          ch3Meta: "160 lines · Synced continuous audio, word lookup & Anki deck · EN / ES",
+          ch3Btn: "Open Chapter →",
+          ch4Title: "Chapter 4 — First Time in Beijing",
+          ch4Meta: "119 lines · Synced continuous audio, word lookup & Anki deck · EN / ES",
+          ch4Btn: "Open Chapter →",
+          ch5Title: "Chapter 5 — First Chinese Class",
+          ch5Meta: "138 lines · Synced continuous audio, word lookup & Anki deck · EN / ES",
+          ch5Btn: "Open Chapter →",
           ch6Title: "Chapter 6 — Supermarket Chinese Test",
-          ch6Meta: "154 sentences with audio · 16 underlined vocabulary words · EN / ES",
+          ch6Meta: "154 lines · Synced continuous audio, word lookup & Anki deck · EN / ES",
           ch6Btn: "Open Chapter →"
         },
         es: {
@@ -426,24 +585,47 @@
             "4.º Tono (ˋ) — Azul",
             "Neutro — Gris"
           ],
+          s1Title: "S1 [Lumi & Kai | Learn Chinese Through Manga Stories]",
+          s1SubOpen: "6 episodios (Capítulos 1–6 · HSK 1-3) — Clic para ocultar",
+          s1SubClosed: "6 episodios (Capítulos 1–6 · HSK 1-3) — Clic para expandir capítulos",
+          s1Count: "6 capítulos",
           ch1Title: "Capítulo 1 — La vida diaria y pasatiempos de Lumi",
-          ch1Meta: "61 frases · Audio continuo sincronizado y consulta por palabra · EN / ES",
+          ch1Meta: "61 frases · Audio continuo sincronizado, consulta y mazo Anki · EN / ES",
           ch1Btn: "Abrir capítulo →",
           ch2Title: "Capítulo 2 — Lumi conoce a Kai en una cafetería",
-          ch2Meta: "87 frases · Audio continuo sincronizado y consulta por palabra · EN / ES",
+          ch2Meta: "87 frases · Audio continuo sincronizado, consulta y mazo Anki · EN / ES",
           ch2Btn: "Abrir capítulo →",
+          ch3Title: "Capítulo 3 — El almuerzo del domingo",
+          ch3Meta: "160 frases · Audio continuo sincronizado, consulta y mazo Anki · EN / ES",
+          ch3Btn: "Abrir capítulo →",
+          ch4Title: "Capítulo 4 — Primera vez en Pekín",
+          ch4Meta: "119 frases · Audio continuo sincronizado, consulta y mazo Anki · EN / ES",
+          ch4Btn: "Abrir capítulo →",
+          ch5Title: "Capítulo 5 — La primera clase de chino",
+          ch5Meta: "138 frases · Audio continuo sincronizado, consulta y mazo Anki · EN / ES",
+          ch5Btn: "Abrir capítulo →",
           ch6Title: "Capítulo 6 — Examen de chino en el supermercado",
-          ch6Meta: "154 frases con audio · 16 palabras de vocabulario subrayadas · EN / ES",
+          ch6Meta: "154 frases · Audio continuo sincronizado, consulta y mazo Anki · EN / ES",
           ch6Btn: "Abrir capítulo →"
         }
       };
 
       const btnLang = document.getElementById("btn-lang");
+      const s1Toggle = document.getElementById("s1-toggle");
+      const s1List = document.getElementById("s1-list");
       let lang = "en";
       try {
         const saved = localStorage.getItem("ch6_lang");
         if (saved === "es" || saved === "en") lang = saved;
       } catch (_) {}
+
+      function renderSeasonState() {
+        const t = I18N[lang];
+        const expanded = s1Toggle.getAttribute("aria-expanded") === "true";
+        document.getElementById("s1-title").textContent = t.s1Title;
+        document.getElementById("s1-sub").textContent = expanded ? t.s1SubOpen : t.s1SubClosed;
+        document.getElementById("s1-count").textContent = t.s1Count;
+      }
 
       function render() {
         const t = I18N[lang];
@@ -458,16 +640,20 @@
         t.tones.forEach(function (label, idx) {
           document.getElementById("t" + (idx + 1) + "-label").textContent = label;
         });
-        document.getElementById("ch1-title").textContent = t.ch1Title;
-        document.getElementById("ch1-meta").textContent = t.ch1Meta;
-        document.getElementById("ch1-btn").textContent = t.ch1Btn;
-        document.getElementById("ch2-title").textContent = t.ch2Title;
-        document.getElementById("ch2-meta").textContent = t.ch2Meta;
-        document.getElementById("ch2-btn").textContent = t.ch2Btn;
-        document.getElementById("ch6-title").textContent = t.ch6Title;
-        document.getElementById("ch6-meta").textContent = t.ch6Meta;
-        document.getElementById("ch6-btn").textContent = t.ch6Btn;
+        [1, 2, 3, 4, 5, 6].forEach(function (num) {
+          document.getElementById("ch" + num + "-title").textContent = t["ch" + num + "Title"];
+          document.getElementById("ch" + num + "-meta").textContent = t["ch" + num + "Meta"];
+          document.getElementById("ch" + num + "-btn").textContent = t["ch" + num + "Btn"];
+        });
+        renderSeasonState();
       }
+
+      s1Toggle.addEventListener("click", function () {
+        const willOpen = s1Toggle.getAttribute("aria-expanded") !== "true";
+        s1Toggle.setAttribute("aria-expanded", willOpen ? "true" : "false");
+        s1List.hidden = !willOpen;
+        renderSeasonState();
+      });
 
       btnLang.addEventListener("click", function () {
         lang = lang === "en" ? "es" : "en";

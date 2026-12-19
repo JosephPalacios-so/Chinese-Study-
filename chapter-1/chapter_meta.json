@@ -9,6 +9,12 @@
   },
   "youtubeId": "5ZL6amo1qfc",
   "youtubeUrl": "https://www.youtube.com/watch?v=5ZL6amo1qfc",
+  "anki": {
+    "file": "Chapter_1_Chinese_with_Lumi.apkg",
+    "words": 10,
+    "cards": 20,
+    "sizeLabel": "~832 KB"
+  },
   "customWords": [
     "露米", "咪洛", "西安", "西红柿", "东北菜", "公共汽车", "中文", "早上",
     "早饭", "午饭", "吃饭", "起床", "洗脸", "刷牙", "睡觉", "上班", "下班",

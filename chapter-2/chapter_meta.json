@@ -9,6 +9,12 @@
   },
   "youtubeId": "cV_jUrWEQis",
   "youtubeUrl": "https://www.youtube.com/watch?v=cV_jUrWEQis",
+  "anki": {
+    "file": "Chapter_2_Chinese_with_Lumi.apkg",
+    "words": 10,
+    "cards": 20,
+    "sizeLabel": "~774 KB"
+  },
   "vocabOutroStart": 405.0,
   "whisperPrompt": "今天是星期六，露米在咖啡馆遇见凯，我的小猫咪洛。",
   "customWords": [

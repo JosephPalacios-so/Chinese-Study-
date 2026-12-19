@@ -295,30 +295,48 @@ def align_sentence_chars(
             result[idx] = (round(st, 3), max(round(st + 0.02, 3), mid))
             result[idx + 1] = (result[idx][1], max(round(result[idx][1] + 0.02, 3), round(nxt_en, 3)))
 
-    # Clamp strictly within [cue_start, cue_end]
+    # Clamp strictly within [cue_start, cue_end] while preserving non-decreasing order
     clamped: list[tuple[float, float]] = []
+    min_step = min(0.015, max(0.002, (cue_end - cue_start) / max(n * 2, 1)))
     prev_end = cue_start
     for idx, (st, en) in enumerate(result):
-        st = max(prev_end, min(cue_end - 0.02, st))
-        en = max(st + 0.02, min(cue_end, en))
+        rem = (n - 1 - idx) * min_step
+        max_end_here = cue_end - rem
+        st = max(prev_end, min(max_end_here - min_step, st))
         if idx == n - 1:
-            en = max(en, cue_end)
-        clamped.append((round(st, 3), round(en, 3)))
-        prev_end = clamped[-1][1]
+            en = cue_end
+        else:
+            en = max(st + min_step, min(max_end_here, en))
+        st_r = round(st, 3)
+        en_r = round(en, 3)
+        if en_r <= st_r:
+            en_r = round(min(cue_end, st_r + 0.002), 3)
+        clamped.append((st_r, en_r))
+        prev_end = en_r
     return clamped
 
 
-def build_chapter(chapter_dir: pathlib.Path, whisper_cache: pathlib.Path | None, force_audio: bool = False) -> None:
+def build_chapter(
+    chapter_dir: pathlib.Path,
+    whisper_cache: pathlib.Path | None,
+    force_audio: bool = False,
+    cues_json: pathlib.Path | None = None,
+) -> None:
     meta = json.loads((chapter_dir / "chapter_meta.json").read_text(encoding="utf-8"))
     for w in meta.get("customWords", []):
         jieba.add_word(w, freq=100000)
 
     mp3_path, duration = ensure_cbr_mp3(chapter_dir, force=force_audio)
 
-    zh_vtt = next(chapter_dir.glob("*_zh-Hans.vtt"))
-    en_vtt = next(chapter_dir.glob("*_en-US.vtt"))
-    zh_cues = parse_vtt(zh_vtt)
-    en_cues = parse_vtt(en_vtt)
+    cues_payload = json.loads(cues_json.read_text(encoding="utf-8")) if cues_json else None
+    if cues_payload:
+        zh_cues = cues_payload["sentences"]
+        en_cues = []
+    else:
+        zh_vtt = next(chapter_dir.glob("*_zh-Hans.vtt"))
+        en_vtt = next(chapter_dir.glob("*_en-US.vtt"))
+        zh_cues = parse_vtt(zh_vtt)
+        en_cues = parse_vtt(en_vtt)
 
     prompt = meta.get("whisperPrompt", "大家好！我叫露米，这是我的小猫咪洛。")
     whisper_segs = run_or_load_whisper(mp3_path, whisper_cache, prompt)
@@ -338,30 +356,58 @@ def build_chapter(chapter_dir: pathlib.Path, whisper_cache: pathlib.Path | None,
         else {}
     )
 
-    # Detect end-of-video key vocabulary timestamps from whisper segments after story end
-    vocab_outro_start = float(meta.get("vocabOutroStart", zh_cues[-1]["end"] - 0.3))
+    # Detect end-of-video key vocabulary timestamps from explicit cues or whisper segments
     vocab_audio_map: dict[str, dict[str, float]] = {}
-    for seg in whisper_segs:
-        if seg["start"] >= vocab_outro_start and (seg["end"] - seg["start"]) >= 0.2:
-            clean_seg = re.sub(r"[，。！？、,.!? ]+", "", seg["text"])
-            if clean_seg in lexicon_meta:
-                vocab_audio_map[clean_seg] = {
-                    "start": round(max(0.0, seg["start"] - 0.15), 3),
-                    "end": round(min(duration, seg["end"] + 0.15), 3),
-                }
+    explicit_vocab_cues = (cues_payload or {}).get("vocabCues") or meta.get("vocabCues")
+    if explicit_vocab_cues:
+        for k, span in explicit_vocab_cues.items():
+            vocab_audio_map[k] = {
+                "start": round(max(0.0, float(span["start"])), 3),
+                "end": round(min(duration, float(span["end"])), 3),
+            }
+    else:
+        t2s = str.maketrans(
+            "機場車學師圖書館間飯認識開緊張課邊紹聽廳複習選擇發現願麵條點東廣說話這裡對歡買賣貴錢號時候沒關係兒雲氣樓號嗎誰問該讀寫醫院機",
+            "机场车学师图书馆间饭认识开紧张课边绍听厅复习选择发现愿面条点东广说话这里对欢买卖贵钱号时候没关系儿云气楼号吗谁问该读写医院机",
+        )
+        vocab_outro_start = float(meta.get("vocabOutroStart", zh_cues[-1]["end"] - 0.3))
+        vocab_outro_end = float(meta.get("vocabOutroEnd", duration + 1.0))
+        allowed_outro = meta.get("vocabOutroWords")
+        allowed_set = set(allowed_outro) if allowed_outro else None
+        raw_outro_map: dict[str, dict[str, float]] = {}
+        for seg in whisper_segs:
+            if vocab_outro_start <= seg["start"] <= vocab_outro_end and (seg["end"] - seg["start"]) >= 0.2:
+                clean_seg = re.sub(r"[，。！？、,.!? ]+", "", seg["text"]).translate(t2s)
+                if clean_seg in lexicon_meta and (allowed_set is None or clean_seg in allowed_set):
+                    if clean_seg not in raw_outro_map:
+                        raw_outro_map[clean_seg] = {
+                            "start": round(max(0.0, seg["start"] - 0.15), 3),
+                            "end": round(min(duration, seg["end"] + 0.15), 3),
+                        }
+        if allowed_outro:
+            for k in allowed_outro:
+                if k in raw_outro_map:
+                    vocab_audio_map[k] = raw_outro_map[k]
+        else:
+            vocab_audio_map = raw_outro_map
 
     lexicon_out: dict[str, Any] = {}
     sentences_out: list[dict[str, Any]] = []
 
     for sent_idx, zc in enumerate(zh_cues, 1):
-        zh_text = zc["text"]
-        en_parts = [
-            ec["text"]
-            for ec in en_cues
-            if min(zc["end"], ec["end"]) - max(zc["start"], ec["start"]) > 0.15
-        ]
-        en_text = " ".join(en_parts).strip()
-        es_text = es_sentences.get(str(sent_idx), en_text)
+        zh_text = zc["text"] if "text" in zc else zc["zh"]
+        if "en" in zc:
+            en_text = zc["en"].strip()
+        else:
+            en_parts = [
+                ec["text"]
+                for ec in en_cues
+                if min(zc["end"], ec["end"]) - max(zc["start"], ec["start"]) > 0.15
+            ]
+            en_text = " ".join(en_parts).strip()
+        es_text = zc.get("es") or es_sentences.get(str(sent_idx), en_text)
+        gt_tones = zc.get("char_tones")
+        gt_idx = 0
 
         char_times = align_sentence_chars(zh_text, zc["start"], zc["end"], whisper_chars)
 
@@ -426,8 +472,16 @@ def build_chapter(chapter_dir: pathlib.Path, whisper_cache: pathlib.Path | None,
                         word_py = "dàjiā hǎo"
                     elif tok == "T恤":
                         word_py = "T-xù"
+                    elif tok == "一言为定":
+                        word_py = "yì yán wéi dìng"
+                    elif tok == "宫保鸡丁":
+                        word_py = "Gōngbǎo jīdīng"
                     else:
                         word_py = format_word_pinyin(syls, proper=(tok in proper_nouns))
+            elif tok.isascii() and any(c.isalpha() for c in tok):
+                syls = [""] * tok_len
+                tones = [0] * tok_len
+                word_py = tok
             else:
                 py_res = pinyin(tok, style=Style.TONE, heteronym=False)
                 syls = [x[0] for x in py_res]
@@ -442,13 +496,19 @@ def build_chapter(chapter_dir: pathlib.Path, whisper_cache: pathlib.Path | None,
             chars_list = []
             for k in range(tok_len):
                 ch_char = tok[k]
+                char_tone = tones[k]
+                if gt_tones is not None and gt_idx + k < len(gt_tones):
+                    if tok in ("一", "不") and gt_tones[gt_idx + k][0] == ch_char:
+                        char_tone = gt_tones[gt_idx + k][1]
                 chars_list.append({
                     "ch": ch_char,
                     "py": "" if (tok.isdigit() or ch_char.isascii()) else syls[k],
-                    "tone": tones[k],
+                    "tone": char_tone,
                     "start": tok_times[k][0],
                     "end": tok_times[k][1],
                 })
+            if gt_tones is not None:
+                gt_idx += tok_len
 
             if tok not in lexicon_out:
                 entry = lexicon_meta.get(tok, {})
@@ -456,7 +516,7 @@ def build_chapter(chapter_dir: pathlib.Path, whisper_cache: pathlib.Path | None,
                 lex_obj: dict[str, Any] = {
                     "zh": tok,
                     "pinyin": word_py,
-                    "tones": [0] if tok.isdigit() else tones,
+                    "tones": [0] * tok_len if (tok.isdigit() or tok.isascii()) else tones,
                     "en": entry["en"],
                     "es": entry["es"],
                     "hsk": entry.get("hsk"),
@@ -479,8 +539,8 @@ def build_chapter(chapter_dir: pathlib.Path, whisper_cache: pathlib.Path | None,
                 "chars": chars_list,
             })
 
-        sent_pinyin = "".join(sent_py_parts).strip()
-        if sent_pinyin:
+        sent_pinyin = zc.get("pinyin") or "".join(sent_py_parts).strip()
+        if sent_pinyin and "pinyin" not in zc:
             sent_pinyin = sent_pinyin[0].upper() + sent_pinyin[1:]
 
         sentences_out.append({
@@ -527,6 +587,8 @@ def build_chapter(chapter_dir: pathlib.Path, whisper_cache: pathlib.Path | None,
         "lexicon": lexicon_out,
         "sentences": sentences_out,
     }
+    if "anki" in meta:
+        data["anki"] = meta["anki"]
 
     out_path = chapter_dir / "data.json"
     out_path.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
@@ -539,11 +601,13 @@ def main() -> None:
     parser.add_argument("--dir", required=True, help="Chapter directory (e.g. chapter-1)")
     parser.add_argument("--whisper-cache", default=None, help="Optional cached Whisper JSON path")
     parser.add_argument("--force-audio", action="store_true", help="Re-encode audio.mp3 even if present")
+    parser.add_argument("--cues-json", default=None, help="Optional explicit cues JSON path instead of VTT")
     args = parser.parse_args()
     build_chapter(
         pathlib.Path(args.dir),
         pathlib.Path(args.whisper_cache) if args.whisper_cache else None,
         force_audio=args.force_audio,
+        cues_json=pathlib.Path(args.cues_json) if args.cues_json else None,
     )
 
 
