@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Chinese with Lumi">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1d4ed8"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#bg)"/>
+  <!-- Stylized Zhong (中) character built from crisp geometric strokes (no font dependency) -->
+  <rect x="29" y="10" width="6" height="34" rx="2.5" fill="#ffffff"/>
+  <rect x="14" y="18" width="36" height="19" rx="3" fill="none" stroke="#ffffff" stroke-width="5.5"/>
+  <!-- 4 Mandarin tone color dots along the bottom -->
+  <circle cx="17" cy="52" r="4" fill="#f87171"/>
+  <circle cx="27" cy="52" r="4" fill="#fbbf24"/>
+  <circle cx="37" cy="52" r="4" fill="#4ade80"/>
+  <circle cx="47" cy="52" r="4" fill="#60a5fa"/>
+</svg>
