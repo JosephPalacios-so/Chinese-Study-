@@ -174,7 +174,15 @@ def flatten_whisper_chars(whisper_segs: list[dict[str, Any]], max_end: float) ->
 
 def normalize_zh_for_align(text: str) -> list[tuple[int, str]]:
     """Return list of (original_char_idx, normalized_char) for non-punctuation characters."""
-    digit_words = {"25": "二十五", "7": "七", "5": "五"}
+    digit_words = {
+        "25": "二十五",
+        "85": "八五",
+        "12": "十二",
+        "7": "七",
+        "5": "五",
+        "8": "八",
+        "1": "一",
+    }
     out: list[tuple[int, str]] = []
     i = 0
     while i < len(text):
@@ -185,13 +193,12 @@ def normalize_zh_for_align(text: str) -> list[tuple[int, str]]:
                 j += 1
             num_str = text[i:j]
             spoken = digit_words.get(num_str, num_str)
-            # Map all spoken syllables to character indices in the digit span
             for k, sc in enumerate(spoken):
                 orig_idx = i + min(k, (j - i) - 1)
                 out.append((orig_idx, sc))
             i = j
             continue
-        if is_cjk(ch):
+        if is_cjk(ch) or (ch.isascii() and ch.isalpha()):
             out.append((i, ch))
         i += 1
     return out
@@ -332,9 +339,10 @@ def build_chapter(chapter_dir: pathlib.Path, whisper_cache: pathlib.Path | None,
     )
 
     # Detect end-of-video key vocabulary timestamps from whisper segments after story end
+    vocab_outro_start = float(meta.get("vocabOutroStart", zh_cues[-1]["end"] - 0.3))
     vocab_audio_map: dict[str, dict[str, float]] = {}
     for seg in whisper_segs:
-        if seg["start"] >= zh_cues[-1]["end"] - 0.3:
+        if seg["start"] >= vocab_outro_start and (seg["end"] - seg["start"]) >= 0.2:
             clean_seg = re.sub(r"[，。！？、,.!? ]+", "", seg["text"])
             if clean_seg in lexicon_meta:
                 vocab_audio_map[clean_seg] = {
@@ -414,7 +422,12 @@ def build_chapter(chapter_dir: pathlib.Path, whisper_cache: pathlib.Path | None,
                     assert len(ov) == tok_len, f"Override length mismatch for {tok}: {ov}"
                     syls = [p[0] for p in ov]
                     tones = [p[1] for p in ov]
-                    word_py = "dàjiā hǎo" if tok == "大家好" else format_word_pinyin(syls, proper=(tok in proper_nouns))
+                    if tok == "大家好":
+                        word_py = "dàjiā hǎo"
+                    elif tok == "T恤":
+                        word_py = "T-xù"
+                    else:
+                        word_py = format_word_pinyin(syls, proper=(tok in proper_nouns))
             else:
                 py_res = pinyin(tok, style=Style.TONE, heteronym=False)
                 syls = [x[0] for x in py_res]
@@ -428,9 +441,10 @@ def build_chapter(chapter_dir: pathlib.Path, whisper_cache: pathlib.Path | None,
 
             chars_list = []
             for k in range(tok_len):
+                ch_char = tok[k]
                 chars_list.append({
-                    "ch": tok[k],
-                    "py": "" if tok.isdigit() else syls[k],
+                    "ch": ch_char,
+                    "py": "" if (tok.isdigit() or ch_char.isascii()) else syls[k],
                     "tone": tones[k],
                     "start": tok_times[k][0],
                     "end": tok_times[k][1],

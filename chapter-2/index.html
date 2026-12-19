@@ -1,0 +1,1918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 2 — Lumi Meets Kai at a Café</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-hover: #f1f5f9;
+      --surface-active: #eff6ff;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --pinyin: #0369a1;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --accent-soft: #dbeafe;
+      --highlight-char: rgba(37, 99, 235, 0.16);
+      --highlight-word: rgba(37, 99, 235, 0.08);
+      --selected-word: rgba(245, 158, 11, 0.22);
+      --danger-soft: #fee2e2;
+      --danger-text: #b91c1c;
+      --lang-bg: #ecfdf5;
+      --lang-text: #047857;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.07);
+      --shadow-lg: 0 14px 32px rgba(15, 23, 42, 0.18);
+
+      --tone-1: #dc2626;
+      --tone-2: #d97706;
+      --tone-3: #16a34a;
+      --tone-4: #2563eb;
+      --tone-5: #64748b;
+
+      --player-height: 92px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f172a;
+        --surface: #1e293b;
+        --surface-hover: #263449;
+        --surface-active: #172554;
+        --text: #f1f5f9;
+        --text-muted: #94a3b8;
+        --pinyin: #38bdf8;
+        --border: #334155;
+        --accent: #3b82f6;
+        --accent-soft: #1e3a5f;
+        --highlight-char: rgba(96, 165, 250, 0.28);
+        --highlight-word: rgba(96, 165, 250, 0.13);
+        --selected-word: rgba(251, 191, 36, 0.24);
+        --danger-soft: #451a1a;
+        --danger-text: #fca5a5;
+        --lang-bg: #064e3b;
+        --lang-text: #6ee7b7;
+        --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+        --shadow-lg: 0 14px 34px rgba(0, 0, 0, 0.45);
+
+        --tone-1: #f87171;
+        --tone-2: #fbbf24;
+        --tone-3: #4ade80;
+        --tone-4: #60a5fa;
+        --tone-5: #94a3b8;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: calc(var(--player-height) + 28px);
+    }
+
+    /* Sticky Top Toolbar */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 9px 14px;
+    }
+
+    .toolbar-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .toolbar-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    a.home-link {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      background: var(--surface-hover);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    a.home-link:hover {
+      background: var(--accent-soft);
+    }
+
+    .toolbar-title {
+      font-size: 0.94rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    button.pill-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.79rem;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.14s ease, color 0.14s ease, transform 0.05s ease;
+    }
+
+    button.pill-btn:hover {
+      filter: brightness(0.96);
+    }
+
+    button.pill-btn:active {
+      transform: scale(0.97);
+    }
+
+    button.pill-btn.is-off {
+      background: var(--danger-soft);
+      color: var(--danger-text);
+      border-color: transparent;
+    }
+
+    button.pill-btn.lang-btn {
+      background: var(--lang-bg);
+      color: var(--lang-text);
+      border-color: transparent;
+    }
+
+    button.pill-btn.yt-btn {
+      background: var(--surface-hover);
+      color: var(--text);
+      flex-shrink: 0;
+    }
+
+    button.pill-btn.yt-btn[aria-expanded="true"] {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    /* Main Reader Container */
+    main {
+      max-width: 820px;
+      margin: 18px auto 32px;
+      padding: 0 14px;
+    }
+
+    .chapter-header {
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: 1.45rem;
+      line-height: 1.28;
+      margin: 0 0 4px;
+    }
+
+    .chapter-sub {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .video-source-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 8px;
+      font-size: 0.84rem;
+    }
+
+    a.video-ext-link {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    a.video-ext-link:hover {
+      text-decoration: underline;
+    }
+
+    .hint {
+      font-size: 0.85rem;
+      color: var(--text);
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      margin: 12px 0;
+    }
+
+    .hint[hidden] {
+      display: none;
+    }
+
+    .status-banner {
+      background: var(--danger-soft);
+      color: var(--danger-text);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      margin: 12px 0;
+    }
+
+    .status-banner[hidden] {
+      display: none;
+    }
+
+    /* Bullet-style Continuous Dialogue List */
+    .section-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin: 18px 0 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .dialogue-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .line {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.15s ease;
+    }
+
+    .line:last-child {
+      border-bottom: none;
+    }
+
+    .line.is-active {
+      background: var(--surface-active);
+    }
+
+    .line-gutter {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding-top: 3px;
+      flex-shrink: 0;
+    }
+
+    button.bullet-btn {
+      appearance: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-hover);
+      color: var(--text-muted);
+      font-size: 0.68rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease, transform 0.08s ease;
+    }
+
+    button.bullet-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .line.is-active button.bullet-btn,
+    button.bullet-btn.is-playing {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    button.peek-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      padding: 2px 4px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: none;
+    }
+
+    body.hide-pinyin button.peek-btn,
+    body.hide-translation button.peek-btn {
+      display: inline-flex;
+    }
+
+    .line.peek button.peek-btn {
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .line-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .zh {
+      font-size: 1.28rem;
+      font-weight: 600;
+      line-height: 1.65;
+      letter-spacing: 0.01em;
+      word-break: keep-all;
+    }
+
+    .word {
+      display: inline;
+      border-radius: 5px;
+      padding: 1px 1px;
+      cursor: pointer;
+      transition: background 0.08s ease;
+    }
+
+    .word:hover {
+      background: var(--highlight-word);
+    }
+
+    .word.is-vocab {
+      text-decoration: underline;
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 4px;
+      text-decoration-style: dotted;
+      text-decoration-color: var(--text-muted);
+    }
+
+    .word.is-speaking-word {
+      background: var(--highlight-word);
+    }
+
+    .word.is-selected {
+      background: var(--selected-word);
+      box-shadow: 0 0 0 1.5px rgba(245, 158, 11, 0.55);
+    }
+
+    .ch {
+      border-radius: 3px;
+      transition: background 0.05s linear;
+    }
+
+    .ch.is-speaking {
+      background: var(--highlight-char);
+      box-shadow: 0 2px 0 var(--accent);
+    }
+
+    .punct {
+      color: var(--text-muted);
+    }
+
+    body.show-colors .ch.t1 { color: var(--tone-1); }
+    body.show-colors .ch.t2 { color: var(--tone-2); }
+    body.show-colors .ch.t3 { color: var(--tone-3); }
+    body.show-colors .ch.t4 { color: var(--tone-4); }
+    body.show-colors .ch.t5 { color: var(--tone-5); }
+
+    .pinyin {
+      margin-top: 2px;
+      color: var(--pinyin);
+      font-style: italic;
+      font-size: 0.92rem;
+      line-height: 1.4;
+    }
+
+    .translation {
+      margin-top: 2px;
+      color: var(--text-muted);
+      font-size: 0.91rem;
+      line-height: 1.42;
+    }
+
+    body.ui-en .lang-es { display: none; }
+    body.ui-es .lang-en { display: none; }
+
+    body.hide-pinyin .pinyin { display: none; }
+    body.hide-translation .translation { display: none; }
+
+    body.hide-pinyin .line.peek .pinyin { display: block; }
+    body.ui-en.hide-translation .line.peek .translation.lang-en,
+    body.ui-es.hide-translation .line.peek .translation.lang-es {
+      display: block;
+    }
+
+    /* Key Vocabulary Section */
+    .vocab-section {
+      margin-top: 22px;
+    }
+
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 8px;
+    }
+
+    .vocab-chip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .vocab-chip-text {
+      min-width: 0;
+    }
+
+    .vocab-chip-zh {
+      font-size: 1.08rem;
+      font-weight: 700;
+    }
+
+    .vocab-chip-py {
+      font-size: 0.84rem;
+      color: var(--pinyin);
+      font-style: italic;
+    }
+
+    .vocab-chip-tr {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Word Lookup Popover (Docked neatly above sticky bottom player) */
+    .word-popover {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: calc(var(--player-height) + 10px);
+      width: min(520px, calc(100vw - 20px));
+      z-index: 45;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow-lg);
+      padding: 12px 14px;
+    }
+
+    .word-popover[hidden] {
+      display: none;
+    }
+
+    .pop-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .pop-title {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pop-zh {
+      font-size: 1.45rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .pop-py {
+      font-size: 1rem;
+      color: var(--pinyin);
+      font-style: italic;
+      font-weight: 600;
+    }
+
+    .pop-hsk {
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    button.pop-speak-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-radius: 999px;
+      height: 30px;
+      min-width: 34px;
+      padding: 0 9px;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.14s ease, color 0.14s ease, transform 0.06s ease;
+    }
+
+    button.pop-speak-btn:hover {
+      filter: brightness(0.95);
+    }
+
+    button.pop-speak-btn:active {
+      transform: scale(0.95);
+    }
+
+    button.pop-speak-btn.is-playing {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    button.pop-close {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-hover);
+      color: var(--text-muted);
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .pop-chars {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 7px;
+    }
+
+    .pop-char-pill {
+      font-size: 0.78rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 2px 7px;
+    }
+
+    .pop-char-pill.is-tapped {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .pop-meaning {
+      margin-top: 7px;
+      font-size: 0.94rem;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .pop-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    button.pop-action-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    button.pop-action-btn.primary {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    /* Sticky Bottom Audio Player */
+    .bottom-player {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -4px 18px rgba(15, 23, 42, 0.08);
+      padding: 8px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .player-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .seek-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .time-label {
+      font-variant-numeric: tabular-nums;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      min-width: 38px;
+    }
+
+    .time-label.end {
+      text-align: right;
+    }
+
+    input[type="range"]#seek-bar {
+      flex: 1;
+      accent-color: var(--accent);
+      cursor: pointer;
+      height: 6px;
+      margin: 0;
+    }
+
+    .player-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .player-now {
+      flex: 1;
+      min-width: 0;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .player-transport {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    button.transport-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-hover);
+      color: var(--text);
+      border-radius: 999px;
+      width: 34px;
+      height: 34px;
+      font-size: 0.86rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    button.transport-btn.play-main {
+      width: 40px;
+      height: 40px;
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+      font-size: 1rem;
+    }
+
+    button.speed-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-hover);
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      min-width: 52px;
+    }
+
+    /* Floating YouTube Mini-Player (positioned cleanly above bottom player) */
+    .video-player-window {
+      position: fixed;
+      right: 14px;
+      bottom: calc(var(--player-height) + 12px);
+      width: min(350px, calc(100vw - 24px));
+      z-index: 50;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+
+    .video-player-window[hidden] {
+      display: none;
+    }
+
+    .video-player-window.is-docked {
+      position: static;
+      width: min(480px, 100%);
+      margin: 10px 0 4px;
+      box-shadow: var(--shadow);
+    }
+
+    .video-window-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 10px;
+      background: var(--surface-hover);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .video-window-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    button.video-win-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .video-frame-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000000;
+    }
+
+    .video-frame-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    @media (max-width: 600px) {
+      .toolbar {
+        padding: 7px 10px;
+      }
+
+      .toolbar-title {
+        font-size: 0.86rem;
+      }
+
+      button.pill-btn {
+        font-size: 0.75rem;
+        padding: 4px 8px;
+      }
+
+      main {
+        margin: 14px auto 24px;
+        padding: 0 10px;
+      }
+
+      h1 {
+        font-size: 1.28rem;
+      }
+
+      .line {
+        padding: 10px 10px;
+        gap: 8px;
+      }
+
+      .zh {
+        font-size: 1.2rem;
+      }
+
+      .player-now {
+        display: none;
+      }
+
+      .player-controls {
+        justify-content: space-between;
+      }
+
+      .video-player-window {
+        right: 10px;
+        width: min(290px, calc(100vw - 20px));
+      }
+    }
+  </style>
+</head>
+<body class="show-colors ui-en">
+  <header class="toolbar">
+    <div class="toolbar-inner">
+      <div class="toolbar-top">
+        <div class="toolbar-left">
+          <a class="home-link" id="home-link" href="../">← Tone Guide</a>
+          <div class="toolbar-title" id="toolbar-title">Ch. 2 · 露米的世界</div>
+        </div>
+        <button id="btn-video" class="pill-btn yt-btn" type="button" aria-expanded="false" aria-controls="video-window">
+          ▶ YouTube
+        </button>
+      </div>
+      <div class="controls">
+        <button id="btn-lang" class="pill-btn lang-btn" type="button">Language: EN</button>
+        <button id="btn-colors" class="pill-btn" type="button" aria-pressed="true">Colors: ON</button>
+        <button id="btn-pinyin" class="pill-btn" type="button" aria-pressed="false">Pinyin: ON</button>
+        <button id="btn-trans" class="pill-btn" type="button" aria-pressed="false">English: ON</button>
+        <button id="btn-follow" class="pill-btn" type="button" aria-pressed="true">Auto-scroll: ON</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="chapter-header">
+      <h1 id="page-heading">Chapter 2 — Lumi Meets Kai at a Café</h1>
+      <p class="chapter-sub" id="chapter-sub">HSK 1-2 · Continuous Interactive Reader · Tap any bullet or word</p>
+      <div class="video-source-row">
+        <a id="video-ext-link" class="video-ext-link" href="https://www.youtube.com/watch?v=cV_jUrWEQis" target="_blank" rel="noopener noreferrer">
+          Open original video on YouTube ↗
+        </a>
+      </div>
+    </div>
+
+    <div id="video-window" class="video-player-window" hidden role="region" aria-label="YouTube Video Player">
+      <div class="video-window-header">
+        <span id="video-win-title">YouTube · Chapter 2</span>
+        <div class="video-window-actions">
+          <button id="btn-video-dock" class="video-win-btn" type="button">Dock</button>
+          <button id="btn-video-close" class="video-win-btn" type="button" aria-label="Close video">✕</button>
+        </div>
+      </div>
+      <div class="video-frame-wrap">
+        <iframe
+          id="yt-player"
+          title="Chapter 2 — Chinese with Lumi (YouTube)"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </div>
+
+    <div class="status-banner" id="status-banner" hidden></div>
+
+    <div class="hint" id="study-hint" hidden>
+      Study mode: tap 👁 on a line to reveal it, or tap any Chinese word for instant lookup.
+    </div>
+
+    <div class="section-title" id="story-heading">Story &amp; Dialogue</div>
+    <ul class="dialogue-list" id="dialogue-list" aria-live="off"></ul>
+
+    <section class="vocab-section" id="vocab-section" hidden>
+      <div class="section-title" id="vocab-heading">Key Vocabulary (End of Video)</div>
+      <div class="vocab-grid" id="vocab-grid"></div>
+    </section>
+  </main>
+
+  <aside class="word-popover" id="word-popover" hidden role="dialog" aria-label="Word details">
+    <div class="pop-head">
+      <div class="pop-title">
+        <span class="pop-zh" id="pop-zh"></span>
+        <span class="pop-py" id="pop-py"></span>
+        <button class="pop-speak-btn" id="pop-speak-word" type="button" title="Pronounce word" aria-label="Pronounce word" hidden>🔊</button>
+        <span class="pop-hsk" id="pop-hsk" hidden></span>
+      </div>
+      <button class="pop-close" id="pop-close" type="button" aria-label="Close">✕</button>
+    </div>
+    <div class="pop-chars" id="pop-chars" hidden></div>
+    <div class="pop-meaning" id="pop-meaning"></div>
+    <div class="pop-actions">
+      <button class="pop-action-btn primary" id="pop-play-word" type="button">▶ Listen from here</button>
+      <button class="pop-action-btn" id="pop-repeat-sent" type="button">↻ Repeat sentence</button>
+      <button class="pop-action-btn" id="pop-play-vocab" type="button" hidden>🔊 Vocab audio</button>
+    </div>
+  </aside>
+
+  <footer class="bottom-player" id="bottom-player">
+    <div class="player-inner">
+      <div class="seek-row">
+        <span class="time-label" id="time-current">00:00</span>
+        <input type="range" id="seek-bar" min="0" max="1000" value="0" aria-label="Audio progress" />
+        <span class="time-label end" id="time-total">00:00</span>
+      </div>
+      <div class="player-controls">
+        <div class="player-now" id="player-now">Tap ▶ or any bullet to start</div>
+        <div class="player-transport">
+          <button class="transport-btn" id="btn-prev" type="button" title="Previous line" aria-label="Previous line">⏮</button>
+          <button class="transport-btn play-main" id="btn-play" type="button" title="Play / Pause" aria-label="Play or Pause">▶</button>
+          <button class="transport-btn" id="btn-next" type="button" title="Next line" aria-label="Next line">⏭</button>
+        </div>
+        <button class="speed-btn" id="btn-speed" type="button" title="Playback speed">1.0x</button>
+      </div>
+    </div>
+  </footer>
+
+  <audio id="chapter-audio" preload="auto"></audio>
+  <audio id="word-audio" preload="none"></audio>
+
+  <script>
+    (function () {
+      const I18N = {
+        en: {
+          homeLink: "← Tone Guide",
+          toolbarTitle: "Ch. 2 · 露米的世界",
+          videoOpen: "▶ YouTube",
+          videoClose: "✕ YouTube",
+          videoExt: "Open original video on YouTube ↗",
+          videoWinTitle: "YouTube · Chapter 2",
+          videoDock: "Dock",
+          videoFloat: "Float",
+          langBtn: "Language: EN",
+          colorsOn: "Colors: ON",
+          colorsOff: "Colors: OFF",
+          pinyinOn: "Pinyin: ON",
+          pinyinOff: "Pinyin: OFF",
+          transOn: "English: ON",
+          transOff: "English: OFF",
+          followOn: "Auto-scroll: ON",
+          followOff: "Auto-scroll: OFF",
+          subMeta: "Continuous Interactive Reader · Tap any bullet or word",
+          studyHint: "Study mode: tap 👁 on any line to peek, or tap a word for instant lookup.",
+          storyHeading: "Story & Dialogue",
+          vocabHeading: "Key Vocabulary (End of Video)",
+          popListenHere: "▶ Listen from here",
+          popRepeatSent: "↻ Repeat sentence",
+          popVocabAudio: "🔊 Vocab clip",
+          playerIdle: "Tap ▶ or any bullet to start",
+          lineLabel: "Line",
+          loadError: "Could not load data.json. Open this page via https://chinesewithlumi.online/chapter-2/ or a local HTTP server."
+        },
+        es: {
+          homeLink: "← Guía de Tonos",
+          toolbarTitle: "Cap. 2 · 露米的世界",
+          videoOpen: "▶ YouTube",
+          videoClose: "✕ YouTube",
+          videoExt: "Abrir video original en YouTube ↗",
+          videoWinTitle: "YouTube · Capítulo 2",
+          videoDock: "Fijar",
+          videoFloat: "Flotar",
+          langBtn: "Idioma: ES",
+          colorsOn: "Colores: SÍ",
+          colorsOff: "Colores: NO",
+          pinyinOn: "Pinyin: SÍ",
+          pinyinOff: "Pinyin: NO",
+          transOn: "Español: SÍ",
+          transOff: "Español: NO",
+          followOn: "Seguir: SÍ",
+          followOff: "Seguir: NO",
+          subMeta: "Lector interactivo continuo · Toca cualquier viñeta o palabra",
+          studyHint: "Modo estudio: toca 👁 en una línea para revelarla o toca cualquier palabra para consultarla.",
+          storyHeading: "Historia y Diálogo",
+          vocabHeading: "Vocabulario clave (Final del video)",
+          popListenHere: "▶ Escuchar desde aquí",
+          popRepeatSent: "↻ Repetir frase",
+          popVocabAudio: "🔊 Audio palabra",
+          playerIdle: "Toca ▶ o cualquier viñeta para iniciar",
+          lineLabel: "Frase",
+          loadError: "No se pudo cargar data.json. Abre esta página desde https://chinesewithlumi.online/chapter-2/ o un servidor HTTP local."
+        }
+      };
+
+      const SPEEDS = [0.75, 1.0, 1.25];
+      const audio = document.getElementById("chapter-audio");
+      const wordAudio = document.getElementById("word-audio");
+      const seekBar = document.getElementById("seek-bar");
+      const timeCurrent = document.getElementById("time-current");
+      const timeTotal = document.getElementById("time-total");
+      const playerNow = document.getElementById("player-now");
+      const btnPlay = document.getElementById("btn-play");
+      const btnPrev = document.getElementById("btn-prev");
+      const btnNext = document.getElementById("btn-next");
+      const btnSpeed = document.getElementById("btn-speed");
+
+      const homeLink = document.getElementById("home-link");
+      const toolbarTitle = document.getElementById("toolbar-title");
+      const pageHeading = document.getElementById("page-heading");
+      const chapterSub = document.getElementById("chapter-sub");
+      const videoExtLink = document.getElementById("video-ext-link");
+      const btnVideo = document.getElementById("btn-video");
+      const videoWindow = document.getElementById("video-window");
+      const videoWinTitle = document.getElementById("video-win-title");
+      const btnVideoDock = document.getElementById("btn-video-dock");
+      const btnVideoClose = document.getElementById("btn-video-close");
+      const ytPlayer = document.getElementById("yt-player");
+
+      const btnLang = document.getElementById("btn-lang");
+      const btnColors = document.getElementById("btn-colors");
+      const btnPinyin = document.getElementById("btn-pinyin");
+      const btnTrans = document.getElementById("btn-trans");
+      const btnFollow = document.getElementById("btn-follow");
+
+      const statusBanner = document.getElementById("status-banner");
+      const studyHint = document.getElementById("study-hint");
+      const storyHeading = document.getElementById("story-heading");
+      const dialogueList = document.getElementById("dialogue-list");
+      const vocabSection = document.getElementById("vocab-section");
+      const vocabHeading = document.getElementById("vocab-heading");
+      const vocabGrid = document.getElementById("vocab-grid");
+
+      const wordPopover = document.getElementById("word-popover");
+      const popZh = document.getElementById("pop-zh");
+      const popPy = document.getElementById("pop-py");
+      const popSpeakWord = document.getElementById("pop-speak-word");
+      const popHsk = document.getElementById("pop-hsk");
+      const popChars = document.getElementById("pop-chars");
+      const popMeaning = document.getElementById("pop-meaning");
+      const popClose = document.getElementById("pop-close");
+      const popPlayWord = document.getElementById("pop-play-word");
+      const popRepeatSent = document.getElementById("pop-repeat-sent");
+      const popPlayVocab = document.getElementById("pop-play-vocab");
+      const bottomPlayer = document.getElementById("bottom-player");
+
+      let chapterData = null;
+      let lang = "en";
+      let showColors = true;
+      let hidePinyin = false;
+      let hideTrans = false;
+      let autoFollow = true;
+      let speedIdx = 1; // 1.0x
+      let isVideoOpen = false;
+      let isVideoDocked = false;
+
+      let activeSentenceIdx = -1;
+      let activeWordEl = null;
+      let activeCharEl = null;
+      let selectedWordEl = null;
+      let selectedWordCtx = null; // { sentence, word, charIndex, lex }
+      let loopStopAt = null;
+      let isSeeking = false;
+      let isPendingSeek = false;
+      let seekSeq = 0;
+      let audioObjectUrl = null;
+      let audioReadyPromise = null;
+      let rafId = null;
+
+      // Indexed DOM nodes for fast sync
+      let sentenceRows = [];
+      let sentenceChars = []; // parallel array of char entries [{ el, wordEl, start, end }]
+
+      try {
+        const savedLang = localStorage.getItem("ch6_lang");
+        if (savedLang === "es" || savedLang === "en") lang = savedLang;
+        const savedColors = localStorage.getItem("ch6_show_colors");
+        if (savedColors !== null) showColors = savedColors === "1";
+        hidePinyin = localStorage.getItem("ch6_hide_pinyin") === "1";
+        hideTrans = localStorage.getItem("ch6_hide_trans") === "1";
+        const savedFollow = localStorage.getItem("lumi_auto_follow");
+        if (savedFollow !== null) autoFollow = savedFollow === "1";
+        const savedSpeed = parseFloat(localStorage.getItem("lumi_speed") || "1");
+        const foundIdx = SPEEDS.indexOf(savedSpeed);
+        if (foundIdx >= 0) speedIdx = foundIdx;
+      } catch (_) {}
+
+      function formatTime(sec) {
+        if (!Number.isFinite(sec) || sec < 0) return "00:00";
+        const whole = Math.floor(sec);
+        const m = Math.floor(whole / 60);
+        const s = whole % 60;
+        return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+      }
+
+      function syncBottomPlayerHeight() {
+        const h = bottomPlayer.offsetHeight || 92;
+        document.documentElement.style.setProperty("--player-height", h + "px");
+      }
+
+      function createColoredZhFragment(chars) {
+        const frag = document.createDocumentFragment();
+        chars.forEach(function (c) {
+          const sp = document.createElement("span");
+          sp.className = "ch" + (c.tone > 0 ? " t" + c.tone : "");
+          sp.textContent = c.ch;
+          frag.appendChild(sp);
+        });
+        return frag;
+      }
+
+      function renderControls() {
+        const t = I18N[lang];
+        document.documentElement.lang = lang;
+
+        document.body.classList.toggle("ui-en", lang === "en");
+        document.body.classList.toggle("ui-es", lang === "es");
+        document.body.classList.toggle("show-colors", showColors);
+        document.body.classList.toggle("hide-pinyin", hidePinyin);
+        document.body.classList.toggle("hide-translation", hideTrans);
+
+        homeLink.textContent = t.homeLink;
+        toolbarTitle.textContent = t.toolbarTitle;
+        btnVideo.textContent = isVideoOpen ? t.videoClose : t.videoOpen;
+        btnVideo.setAttribute("aria-expanded", String(isVideoOpen));
+        videoExtLink.textContent = t.videoExt;
+        videoWinTitle.textContent = t.videoWinTitle;
+        btnVideoDock.textContent = isVideoDocked ? t.videoFloat : t.videoDock;
+        videoWindow.hidden = !isVideoOpen;
+        videoWindow.classList.toggle("is-docked", isVideoDocked);
+
+        btnLang.textContent = t.langBtn;
+
+        btnColors.textContent = showColors ? t.colorsOn : t.colorsOff;
+        btnColors.classList.toggle("is-off", !showColors);
+        btnColors.setAttribute("aria-pressed", String(showColors));
+
+        btnPinyin.textContent = hidePinyin ? t.pinyinOff : t.pinyinOn;
+        btnPinyin.classList.toggle("is-off", hidePinyin);
+        btnPinyin.setAttribute("aria-pressed", String(!hidePinyin));
+
+        btnTrans.textContent = hideTrans ? t.transOff : t.transOn;
+        btnTrans.classList.toggle("is-off", hideTrans);
+        btnTrans.setAttribute("aria-pressed", String(!hideTrans));
+
+        btnFollow.textContent = autoFollow ? t.followOn : t.followOff;
+        btnFollow.classList.toggle("is-off", !autoFollow);
+        btnFollow.setAttribute("aria-pressed", String(autoFollow));
+
+        studyHint.textContent = t.studyHint;
+        studyHint.hidden = !(hidePinyin || hideTrans);
+        storyHeading.textContent = t.storyHeading;
+        vocabHeading.textContent = t.vocabHeading;
+
+        popPlayWord.textContent = t.popListenHere;
+        popRepeatSent.textContent = t.popRepeatSent;
+        popPlayVocab.textContent = t.popVocabAudio;
+
+        const rate = SPEEDS[speedIdx];
+        btnSpeed.textContent = rate + "x";
+        audio.playbackRate = rate;
+
+        if (chapterData) {
+          const title = chapterData.chapter.title[lang] || chapterData.chapter.title.en;
+          document.title = title;
+          pageHeading.textContent = title;
+          chapterSub.textContent = `${chapterData.chapter.level} · ${formatTime(chapterData.audio.duration)} · ${t.subMeta}`;
+          renderVocabSection();
+        }
+        if (selectedWordCtx && !wordPopover.hidden) {
+          updatePopoverContent();
+        }
+        updatePlayerNowLabel();
+        syncBottomPlayerHeight();
+      }
+
+      function renderDialogue() {
+        const frag = document.createDocumentFragment();
+        sentenceRows = [];
+        sentenceChars = [];
+
+        chapterData.sentences.forEach(function (sent, sIdx) {
+          const li = document.createElement("li");
+          li.className = "line";
+          li.dataset.sidx = String(sIdx);
+
+          const gutter = document.createElement("div");
+          gutter.className = "line-gutter";
+
+          const bulletBtn = document.createElement("button");
+          bulletBtn.type = "button";
+          bulletBtn.className = "bullet-btn";
+          bulletBtn.textContent = String(sent.id);
+          bulletBtn.setAttribute("aria-label", "Play line " + sent.id);
+          bulletBtn.addEventListener("click", function () {
+            if (activeSentenceIdx === sIdx && !audio.paused) {
+              audio.pause();
+              loopStopAt = null;
+              return;
+            }
+            playFrom(sent.start, null, sIdx);
+          });
+
+          const peekBtn = document.createElement("button");
+          peekBtn.type = "button";
+          peekBtn.className = "peek-btn";
+          peekBtn.textContent = "👁";
+          peekBtn.title = "Reveal/hide line";
+          peekBtn.addEventListener("click", function () {
+            li.classList.toggle("peek");
+          });
+
+          gutter.appendChild(bulletBtn);
+          gutter.appendChild(peekBtn);
+
+          const body = document.createElement("div");
+          body.className = "line-body";
+
+          const zhDiv = document.createElement("div");
+          zhDiv.className = "zh";
+
+          const charEntries = [];
+
+          sent.words.forEach(function (w) {
+            if (w.punct) {
+              const pSpan = document.createElement("span");
+              pSpan.className = "punct";
+              pSpan.textContent = w.text;
+              zhDiv.appendChild(pSpan);
+              return;
+            }
+
+            const lex = chapterData.lexicon[w.lexId];
+            const wSpan = document.createElement("span");
+            wSpan.className = "word" + (lex && lex.vocab ? " is-vocab" : "");
+            wSpan.setAttribute("role", "button");
+            wSpan.tabIndex = 0;
+
+            w.chars.forEach(function (c, cIdx) {
+              const cSpan = document.createElement("span");
+              cSpan.className = "ch" + (c.tone > 0 ? " t" + c.tone : "");
+              cSpan.textContent = c.ch;
+              cSpan.dataset.cidx = String(cIdx);
+              wSpan.appendChild(cSpan);
+              charEntries.push({
+                el: cSpan,
+                wordEl: wSpan,
+                start: c.start,
+                end: c.end
+              });
+            });
+
+            function selectWord(targetCharIdx) {
+              if (selectedWordEl) {
+                selectedWordEl.classList.remove("is-selected");
+              }
+              selectedWordEl = wSpan;
+              wSpan.classList.add("is-selected");
+              selectedWordCtx = {
+                sentenceIdx: sIdx,
+                sentence: sent,
+                word: w,
+                charIndex: targetCharIdx,
+                lex: lex
+              };
+              updatePopoverContent();
+              wordPopover.hidden = false;
+            }
+
+            wSpan.addEventListener("click", function (e) {
+              e.stopPropagation();
+              const chEl = e.target.closest(".ch");
+              const cIdx = chEl && chEl.dataset.cidx ? parseInt(chEl.dataset.cidx, 10) : 0;
+              selectWord(cIdx);
+            });
+
+            wSpan.addEventListener("keydown", function (e) {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                selectWord(0);
+              }
+            });
+
+            zhDiv.appendChild(wSpan);
+          });
+
+          const pyDiv = document.createElement("div");
+          pyDiv.className = "pinyin";
+          pyDiv.textContent = sent.pinyin;
+
+          const enDiv = document.createElement("div");
+          enDiv.className = "translation lang-en";
+          enDiv.textContent = sent.en;
+
+          const esDiv = document.createElement("div");
+          esDiv.className = "translation lang-es";
+          esDiv.textContent = sent.es;
+
+          body.appendChild(zhDiv);
+          body.appendChild(pyDiv);
+          body.appendChild(enDiv);
+          body.appendChild(esDiv);
+
+          li.appendChild(gutter);
+          li.appendChild(body);
+          frag.appendChild(li);
+
+          sentenceRows.push({ li: li, bulletBtn: bulletBtn, sent: sent });
+          sentenceChars.push(charEntries);
+        });
+
+        dialogueList.innerHTML = "";
+        dialogueList.appendChild(frag);
+      }
+
+      function renderVocabSection() {
+        if (!chapterData || !chapterData.vocabList || !chapterData.vocabList.length) {
+          vocabSection.hidden = true;
+          return;
+        }
+        vocabSection.hidden = false;
+        const frag = document.createDocumentFragment();
+        chapterData.vocabList.forEach(function (key) {
+          const lex = chapterData.lexicon[key];
+          if (!lex) return;
+          const card = document.createElement("div");
+          card.className = "vocab-chip";
+
+          const left = document.createElement("div");
+          left.className = "vocab-chip-text";
+
+          const zh = document.createElement("div");
+          zh.className = "vocab-chip-zh";
+          const chars = Array.from(lex.zh).map(function (ch, idx) {
+            return { ch: ch, tone: (lex.tones && lex.tones[idx]) || 0 };
+          });
+          zh.appendChild(createColoredZhFragment(chars));
+
+          const py = document.createElement("div");
+          py.className = "vocab-chip-py";
+          py.textContent = lex.pinyin;
+
+          const tr = document.createElement("div");
+          tr.className = "vocab-chip-tr";
+          tr.textContent = lang === "es" ? lex.es : lex.en;
+
+          left.appendChild(zh);
+          left.appendChild(py);
+          left.appendChild(tr);
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "bullet-btn";
+          btn.textContent = "🔊";
+          btn.setAttribute("aria-label", "Play " + lex.zh);
+          btn.addEventListener("click", function () {
+            if (lex.wordAudio) {
+              playWordClip(lex.wordAudio, btn);
+            } else if (lex.vocabAudio) {
+              playFrom(lex.vocabAudio.start, lex.vocabAudio.end, -1);
+            }
+          });
+
+          card.appendChild(left);
+          card.appendChild(btn);
+          frag.appendChild(card);
+        });
+        vocabGrid.innerHTML = "";
+        vocabGrid.appendChild(frag);
+      }
+
+      function updatePopoverContent() {
+        if (!selectedWordCtx) return;
+        const w = selectedWordCtx.word;
+        const lex = selectedWordCtx.lex;
+
+        popZh.innerHTML = "";
+        popZh.appendChild(createColoredZhFragment(w.chars));
+        popPy.textContent = lex ? lex.pinyin : "";
+
+        if (lex && lex.hsk) {
+          popHsk.textContent = "HSK " + lex.hsk;
+          popHsk.hidden = false;
+        } else {
+          popHsk.hidden = true;
+        }
+
+        if (w.chars.length > 1) {
+          popChars.innerHTML = "";
+          w.chars.forEach(function (c, idx) {
+            const pill = document.createElement("span");
+            pill.className = "pop-char-pill" + (idx === selectedWordCtx.charIndex ? " is-tapped" : "");
+            const chSpan = document.createElement("span");
+            chSpan.className = "ch" + (c.tone > 0 ? " t" + c.tone : "");
+            chSpan.textContent = c.ch;
+            pill.appendChild(chSpan);
+            pill.appendChild(document.createTextNode(" " + (c.py || "")));
+            popChars.appendChild(pill);
+          });
+          popChars.hidden = false;
+        } else {
+          popChars.hidden = true;
+        }
+
+        popMeaning.textContent = lex ? (lang === "es" ? lex.es : lex.en) : w.text;
+        popSpeakWord.hidden = !(lex && lex.wordAudio);
+        popSpeakWord.classList.remove("is-playing");
+        popPlayVocab.hidden = !(lex && lex.vocabAudio);
+      }
+
+      let activeSpeakBtn = null;
+
+      function clearWordAudioState() {
+        if (activeSpeakBtn) {
+          activeSpeakBtn.classList.remove("is-playing");
+          activeSpeakBtn = null;
+        }
+        popSpeakWord.classList.remove("is-playing");
+      }
+
+      wordAudio.addEventListener("ended", clearWordAudioState);
+      wordAudio.addEventListener("pause", clearWordAudioState);
+      wordAudio.addEventListener("error", clearWordAudioState);
+
+      function playWordClip(src, btnEl) {
+        if (!src) return;
+        audio.pause();
+        loopStopAt = null;
+        clearWordAudioState();
+        activeSpeakBtn = btnEl || popSpeakWord;
+        activeSpeakBtn.classList.add("is-playing");
+        wordAudio.src = src;
+        wordAudio.currentTime = 0;
+        wordAudio.play().catch(clearWordAudioState);
+      }
+
+      function closePopover() {
+        wordPopover.hidden = true;
+        if (selectedWordEl) {
+          selectedWordEl.classList.remove("is-selected");
+          selectedWordEl = null;
+        }
+        selectedWordCtx = null;
+      }
+
+      function waitForAudioReady() {
+        if (audio.readyState >= 1) return Promise.resolve();
+        if (audioReadyPromise) return audioReadyPromise;
+        return new Promise(function (resolve) {
+          audio.addEventListener("loadedmetadata", function () { resolve(); }, { once: true });
+        });
+      }
+
+      function seekToAndPlay(startSec, autoPlay) {
+        const mySeq = ++seekSeq;
+        isPendingSeek = true;
+        const doSeek = function () {
+          if (mySeq !== seekSeq) return;
+          try {
+            if (Math.abs((audio.currentTime || 0) - startSec) > 0.03) {
+              const onSeeked = function () {
+                if (mySeq !== seekSeq) return;
+                isPendingSeek = false;
+                syncToCurrentTime();
+              };
+              audio.addEventListener("seeked", onSeeked, { once: true });
+              audio.currentTime = startSec;
+            } else {
+              isPendingSeek = false;
+              syncToCurrentTime();
+            }
+            if (autoPlay) {
+              audio.playbackRate = SPEEDS[speedIdx];
+              audio.play().catch(function () {});
+            }
+          } catch (_) {
+            if (mySeq === seekSeq) isPendingSeek = false;
+          }
+        };
+        if (audio.readyState >= 1) {
+          doSeek();
+        } else {
+          waitForAudioReady().then(doSeek);
+        }
+      }
+
+      function playFrom(startSec, stopAtSec, hintSentenceIdx) {
+        wordAudio.pause();
+        loopStopAt = stopAtSec;
+        if (typeof hintSentenceIdx === "number" && hintSentenceIdx >= 0) {
+          setActiveSentence(hintSentenceIdx, true);
+        } else if (hintSentenceIdx === -1) {
+          setActiveSentence(-1, false);
+        }
+        seekToAndPlay(startSec, true);
+        updatePlayButton();
+      }
+
+      function binarySearchSentence(t) {
+        const list = chapterData.sentences;
+        let lo = 0;
+        let hi = list.length - 1;
+        while (lo <= hi) {
+          const mid = (lo + hi) >> 1;
+          const s = list[mid];
+          if (t < s.start) {
+            hi = mid - 1;
+          } else if (t > s.end) {
+            lo = mid + 1;
+          } else {
+            return mid;
+          }
+        }
+        return -1;
+      }
+
+      function clearCharHighlight() {
+        if (activeCharEl) {
+          activeCharEl.classList.remove("is-speaking");
+          activeCharEl = null;
+        }
+        if (activeWordEl) {
+          activeWordEl.classList.remove("is-speaking-word");
+          activeWordEl = null;
+        }
+      }
+
+      function setActiveSentence(idx, scrollIfNeeded) {
+        if (activeSentenceIdx === idx) return;
+        if (activeSentenceIdx >= 0 && sentenceRows[activeSentenceIdx]) {
+          const prev = sentenceRows[activeSentenceIdx];
+          prev.li.classList.remove("is-active");
+          prev.bulletBtn.textContent = String(prev.sent.id);
+        }
+        activeSentenceIdx = idx;
+        clearCharHighlight();
+
+        if (idx >= 0 && sentenceRows[idx]) {
+          const cur = sentenceRows[idx];
+          cur.li.classList.add("is-active");
+          cur.bulletBtn.textContent = audio.paused ? "▶" : "❚❚";
+          if (scrollIfNeeded && autoFollow) {
+            cur.li.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+        }
+        updatePlayerNowLabel();
+      }
+
+      function updatePlayerNowLabel() {
+        const t = I18N[lang];
+        if (!chapterData || activeSentenceIdx < 0) {
+          playerNow.textContent = t.playerIdle;
+          return;
+        }
+        const s = chapterData.sentences[activeSentenceIdx];
+        playerNow.textContent = `${t.lineLabel} ${s.id}/${chapterData.sentences.length} · ${s.zh}`;
+      }
+
+      function updatePlayButton() {
+        btnPlay.textContent = audio.paused ? "▶" : "❚❚";
+        if (activeSentenceIdx >= 0 && sentenceRows[activeSentenceIdx]) {
+          sentenceRows[activeSentenceIdx].bulletBtn.textContent = audio.paused
+            ? String(sentenceRows[activeSentenceIdx].sent.id)
+            : "❚❚";
+        }
+      }
+
+      function syncToCurrentTime() {
+        if (!chapterData || isPendingSeek || audio.seeking) return;
+        const t = audio.currentTime || 0;
+
+        if (loopStopAt !== null && t >= loopStopAt && !audio.paused) {
+          audio.pause();
+          loopStopAt = null;
+          clearCharHighlight();
+          updatePlayButton();
+          return;
+        }
+
+        const dur = audio.duration || chapterData.audio.duration || 1;
+        timeCurrent.textContent = formatTime(t);
+        if (!isSeeking) {
+          seekBar.value = String(Math.round((t / dur) * 1000));
+        }
+
+        const sIdx = binarySearchSentence(t);
+        setActiveSentence(sIdx, !audio.paused);
+
+        if (sIdx >= 0) {
+          const chars = sentenceChars[sIdx];
+          let lo = 0;
+          let hi = chars.length - 1;
+          let found = null;
+          while (lo <= hi) {
+            const mid = (lo + hi) >> 1;
+            const c = chars[mid];
+            if (t < c.start) {
+              hi = mid - 1;
+            } else if (t > c.end) {
+              lo = mid + 1;
+            } else {
+              found = c;
+              break;
+            }
+          }
+          if (found) {
+            if (activeCharEl !== found.el) {
+              if (activeCharEl) activeCharEl.classList.remove("is-speaking");
+              activeCharEl = found.el;
+              activeCharEl.classList.add("is-speaking");
+            }
+            if (activeWordEl !== found.wordEl) {
+              if (activeWordEl) activeWordEl.classList.remove("is-speaking-word");
+              activeWordEl = found.wordEl;
+              activeWordEl.classList.add("is-speaking-word");
+            }
+          } else {
+            clearCharHighlight();
+          }
+        }
+      }
+
+      function startSyncLoop() {
+        if (rafId !== null) return;
+        function tick() {
+          syncToCurrentTime();
+          if (!audio.paused) {
+            rafId = requestAnimationFrame(tick);
+          } else {
+            rafId = null;
+          }
+        }
+        rafId = requestAnimationFrame(tick);
+      }
+
+      function stopSyncLoop() {
+        if (rafId !== null) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+      }
+
+      audio.addEventListener("seeking", function () {
+        isPendingSeek = true;
+      });
+
+      audio.addEventListener("seeked", function () {
+        isPendingSeek = false;
+        syncToCurrentTime();
+      });
+
+      audio.addEventListener("play", function () {
+        wordAudio.pause();
+        updatePlayButton();
+        startSyncLoop();
+      });
+
+      audio.addEventListener("pause", function () {
+        stopSyncLoop();
+        updatePlayButton();
+        syncToCurrentTime();
+      });
+
+      audio.addEventListener("ended", function () {
+        stopSyncLoop();
+        loopStopAt = null;
+        clearCharHighlight();
+        updatePlayButton();
+      });
+
+      audio.addEventListener("timeupdate", function () {
+        if (audio.paused) syncToCurrentTime();
+      });
+
+      audio.addEventListener("loadedmetadata", function () {
+        const dur = audio.duration || (chapterData ? chapterData.audio.duration : 0);
+        timeTotal.textContent = formatTime(dur);
+      });
+
+      // Bottom Player Events
+      btnPlay.addEventListener("click", function () {
+        if (!chapterData) return;
+        wordAudio.pause();
+        loopStopAt = null;
+        if (audio.paused) {
+          if ((audio.currentTime || 0) < 0.2 && chapterData.sentences.length) {
+            seekToAndPlay(chapterData.sentences[0].start, true);
+          } else {
+            waitForAudioReady().then(function () {
+              audio.playbackRate = SPEEDS[speedIdx];
+              audio.play().catch(function () {});
+            });
+          }
+        } else {
+          audio.pause();
+        }
+      });
+
+      btnPrev.addEventListener("click", function () {
+        if (!chapterData) return;
+        const targetIdx = activeSentenceIdx > 0 ? activeSentenceIdx - 1 : 0;
+        playFrom(chapterData.sentences[targetIdx].start, null, targetIdx);
+      });
+
+      btnNext.addEventListener("click", function () {
+        if (!chapterData) return;
+        const nextIdx = activeSentenceIdx < chapterData.sentences.length - 1 ? activeSentenceIdx + 1 : 0;
+        playFrom(chapterData.sentences[nextIdx].start, null, nextIdx);
+      });
+
+      btnSpeed.addEventListener("click", function () {
+        speedIdx = (speedIdx + 1) % SPEEDS.length;
+        try { localStorage.setItem("lumi_speed", String(SPEEDS[speedIdx])); } catch (_) {}
+        renderControls();
+      });
+
+      seekBar.addEventListener("input", function () {
+        if (!chapterData) return;
+        isSeeking = true;
+        const dur = audio.duration || chapterData.audio.duration || 1;
+        timeCurrent.textContent = formatTime((Number(seekBar.value) / 1000) * dur);
+      });
+
+      seekBar.addEventListener("change", function () {
+        if (!chapterData) return;
+        const dur = audio.duration || chapterData.audio.duration || 1;
+        const target = (Number(seekBar.value) / 1000) * dur;
+        loopStopAt = null;
+        isSeeking = false;
+        seekToAndPlay(target, !audio.paused);
+      });
+
+      // Popover Actions
+      popClose.addEventListener("click", closePopover);
+
+      popSpeakWord.addEventListener("click", function () {
+        if (!selectedWordCtx || !selectedWordCtx.lex || !selectedWordCtx.lex.wordAudio) return;
+        playWordClip(selectedWordCtx.lex.wordAudio, popSpeakWord);
+      });
+
+      popPlayWord.addEventListener("click", function () {
+        if (!selectedWordCtx) return;
+        playFrom(selectedWordCtx.word.start, null, selectedWordCtx.sentenceIdx);
+      });
+
+      popRepeatSent.addEventListener("click", function () {
+        if (!selectedWordCtx) return;
+        const s = selectedWordCtx.sentence;
+        playFrom(s.start, s.end, selectedWordCtx.sentenceIdx);
+      });
+
+      popPlayVocab.addEventListener("click", function () {
+        if (!selectedWordCtx || !selectedWordCtx.lex || !selectedWordCtx.lex.vocabAudio) return;
+        const va = selectedWordCtx.lex.vocabAudio;
+        playFrom(va.start, va.end, -1);
+      });
+
+      document.addEventListener("click", function (e) {
+        if (!wordPopover.hidden && !wordPopover.contains(e.target) && !e.target.closest(".word")) {
+          closePopover();
+        }
+      });
+
+      // Toolbar Controls
+      btnLang.addEventListener("click", function () {
+        lang = lang === "en" ? "es" : "en";
+        try { localStorage.setItem("ch6_lang", lang); } catch (_) {}
+        renderControls();
+      });
+
+      btnColors.addEventListener("click", function () {
+        showColors = !showColors;
+        try { localStorage.setItem("ch6_show_colors", showColors ? "1" : "0"); } catch (_) {}
+        renderControls();
+      });
+
+      btnPinyin.addEventListener("click", function () {
+        hidePinyin = !hidePinyin;
+        try { localStorage.setItem("ch6_hide_pinyin", hidePinyin ? "1" : "0"); } catch (_) {}
+        renderControls();
+      });
+
+      btnTrans.addEventListener("click", function () {
+        hideTrans = !hideTrans;
+        try { localStorage.setItem("ch6_hide_trans", hideTrans ? "1" : "0"); } catch (_) {}
+        renderControls();
+      });
+
+      btnFollow.addEventListener("click", function () {
+        autoFollow = !autoFollow;
+        try { localStorage.setItem("lumi_auto_follow", autoFollow ? "1" : "0"); } catch (_) {}
+        renderControls();
+      });
+
+      // Floating YouTube Mini-Player
+      function setVideoOpen(open) {
+        isVideoOpen = open;
+        if (open && chapterData) {
+          audio.pause();
+          const ytUrl = `https://www.youtube.com/embed/${chapterData.chapter.youtubeId}?rel=0&playsinline=1`;
+          if (ytPlayer.getAttribute("src") !== ytUrl) {
+            ytPlayer.setAttribute("src", ytUrl);
+          }
+        } else {
+          ytPlayer.removeAttribute("src");
+        }
+        renderControls();
+      }
+
+      btnVideo.addEventListener("click", function () {
+        setVideoOpen(!isVideoOpen);
+      });
+
+      btnVideoClose.addEventListener("click", function () {
+        setVideoOpen(false);
+      });
+
+      btnVideoDock.addEventListener("click", function () {
+        isVideoDocked = !isVideoDocked;
+        renderControls();
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+          if (!wordPopover.hidden) closePopover();
+          else if (isVideoOpen) setVideoOpen(false);
+        } else if (e.key === " " && !e.target.closest("button, input, a, [role='button']")) {
+          e.preventDefault();
+          btnPlay.click();
+        }
+      });
+
+      window.addEventListener("resize", syncBottomPlayerHeight);
+
+      function loadSeekableAudio(src) {
+        audioReadyPromise = fetch(src)
+          .then(function (r) {
+            if (!r.ok) throw new Error("Audio HTTP " + r.status);
+            return r.blob();
+          })
+          .then(function (blob) {
+            if (audioObjectUrl) URL.revokeObjectURL(audioObjectUrl);
+            audioObjectUrl = URL.createObjectURL(blob);
+            return new Promise(function (resolve) {
+              audio.addEventListener("loadedmetadata", function () { resolve(); }, { once: true });
+              audio.src = audioObjectUrl;
+            });
+          })
+          .catch(function () {
+            audio.src = src;
+          });
+      }
+
+      // Load Chapter Data
+      renderControls();
+      fetch("./data.json")
+        .then(function (res) {
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          return res.json();
+        })
+        .then(function (data) {
+          chapterData = data;
+          loadSeekableAudio(data.audio.src);
+          timeTotal.textContent = formatTime(data.audio.duration);
+          videoExtLink.href = data.chapter.youtubeUrl;
+          renderDialogue();
+          renderControls();
+        })
+        .catch(function () {
+          statusBanner.textContent = I18N[lang].loadError;
+          statusBanner.hidden = false;
+        });
+    })();
+  </script>
+</body>
+</html>

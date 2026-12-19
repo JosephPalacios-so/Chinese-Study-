@@ -6,6 +6,7 @@
 *.wav
 *.m4a
 *.vtt
+YTSave.to_YouTube_Media_*
 
 # OS & editor files
 .DS_Store

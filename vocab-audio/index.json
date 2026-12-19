@@ -1348,5 +1348,953 @@
     "pinyin": "bàibài",
     "file": "baibai_15e787.mp3",
     "source": "edge-tts"
+  },
+  "星期六|xīngqīliù": {
+    "zh": "星期六",
+    "pinyin": "xīngqīliù",
+    "file": "xingqiliu_5ccb29.mp3",
+    "source": "anki-hsk"
+  },
+  "已经|yǐjīng": {
+    "zh": "已经",
+    "pinyin": "yǐjīng",
+    "file": "yijing_1f63ae.mp3",
+    "source": "anki-hsk"
+  },
+  "醒|xǐng": {
+    "zh": "醒",
+    "pinyin": "xǐng",
+    "file": "xing_edb2ea.mp3",
+    "source": "anki-hsk"
+  },
+  "脸|liǎn": {
+    "zh": "脸",
+    "pinyin": "liǎn",
+    "file": "lian_0c6522.mp3",
+    "source": "anki-hsk"
+  },
+  "才|cái": {
+    "zh": "才",
+    "pinyin": "cái",
+    "file": "cai_6bd0fb.mp3",
+    "source": "anki-hsk"
+  },
+  "手机|shǒujī": {
+    "zh": "手机",
+    "pinyin": "shǒujī",
+    "file": "shouji_88a58b.mp3",
+    "source": "anki-hsk"
+  },
+  "笑|xiào": {
+    "zh": "笑",
+    "pinyin": "xiào",
+    "file": "xiao_1c2978.mp3",
+    "source": "anki-hsk"
+  },
+  "着|zhe": {
+    "zh": "着",
+    "pinyin": "zhe",
+    "file": "zhe_7da5b8.mp3",
+    "source": "anki-hsk"
+  },
+  "天气|tiānqì": {
+    "zh": "天气",
+    "pinyin": "tiānqì",
+    "file": "tianqi_99a0b6.mp3",
+    "source": "anki-hsk"
+  },
+  "舒服|shūfu": {
+    "zh": "舒服",
+    "pinyin": "shūfu",
+    "file": "shufu_c0842c.mp3",
+    "source": "anki-hsk"
+  },
+  "穿|chuān": {
+    "zh": "穿",
+    "pinyin": "chuān",
+    "file": "chuan_b37a96.mp3",
+    "source": "anki-hsk"
+  },
+  "漂亮|piàoliang": {
+    "zh": "漂亮",
+    "pinyin": "piàoliang",
+    "file": "piaoliang_ec8328.mp3",
+    "source": "anki-hsk"
+  },
+  "裙子|qúnzi": {
+    "zh": "裙子",
+    "pinyin": "qúnzi",
+    "file": "qunzi_ff658a.mp3",
+    "source": "anki-hsk"
+  },
+  "附近|fùjìn": {
+    "zh": "附近",
+    "pinyin": "fùjìn",
+    "file": "fujin_c39ec8.mp3",
+    "source": "anki-hsk"
+  },
+  "安静|ānjìng": {
+    "zh": "安静",
+    "pinyin": "ānjìng",
+    "file": "anjing_277f35.mp3",
+    "source": "anki-hsk"
+  },
+  "书|shū": {
+    "zh": "书",
+    "pinyin": "shū",
+    "file": "shu_0c9025.mp3",
+    "source": "anki-hsk"
+  },
+  "外面|wàimian": {
+    "zh": "外面",
+    "pinyin": "wàimian",
+    "file": "waimian_c2e94f.mp3",
+    "source": "anki-hsk"
+  },
+  "热|rè": {
+    "zh": "热",
+    "pinyin": "rè",
+    "file": "re_142755.mp3",
+    "source": "anki-hsk"
+  },
+  "刚|gāng": {
+    "zh": "刚",
+    "pinyin": "gāng",
+    "file": "gang_f2e71e.mp3",
+    "source": "anki-hsk"
+  },
+  "你好|nǐhǎo": {
+    "zh": "你好",
+    "pinyin": "nǐhǎo",
+    "file": "nihao_0e3012.mp3",
+    "source": "anki-hsk"
+  },
+  "请问|qǐngwèn": {
+    "zh": "请问",
+    "pinyin": "qǐngwèn",
+    "file": "qingwen_57ce5c.mp3",
+    "source": "anki-hsk"
+  },
+  "高|gāo": {
+    "zh": "高",
+    "pinyin": "gāo",
+    "file": "gao_bdb1ae.mp3",
+    "source": "anki-hsk"
+  },
+  "至少|zhìshǎo": {
+    "zh": "至少",
+    "pinyin": "zhìshǎo",
+    "file": "zhishao_45b395.mp3",
+    "source": "anki-hsk"
+  },
+  "米|mǐ": {
+    "zh": "米",
+    "pinyin": "mǐ",
+    "file": "mi_8b2aaa.mp3",
+    "source": "anki-hsk"
+  },
+  "比|bǐ": {
+    "zh": "比",
+    "pinyin": "bǐ",
+    "file": "bi_ed12fa.mp3",
+    "source": "anki-hsk"
+  },
+  "身体|shēntǐ": {
+    "zh": "身体",
+    "pinyin": "shēntǐ",
+    "file": "shenti_1fef4c.mp3",
+    "source": "anki-hsk"
+  },
+  "健康|jiànkāng": {
+    "zh": "健康",
+    "pinyin": "jiànkāng",
+    "file": "jiankang_317c6e.mp3",
+    "source": "anki-hsk"
+  },
+  "精神|jīngshen": {
+    "zh": "精神",
+    "pinyin": "jīngshen",
+    "file": "jingshen_66043c.mp3",
+    "source": "anki-hsk"
+  },
+  "头发|tóufa": {
+    "zh": "头发",
+    "pinyin": "tóufa",
+    "file": "toufa_d2dbd1.mp3",
+    "source": "anki-hsk"
+  },
+  "自然|zìrán": {
+    "zh": "自然",
+    "pinyin": "zìrán",
+    "file": "ziran_c6e71b.mp3",
+    "source": "anki-hsk"
+  },
+  "大|dà": {
+    "zh": "大",
+    "pinyin": "dà",
+    "file": "da_f2c54c.mp3",
+    "source": "anki-hsk"
+  },
+  "照|zhào": {
+    "zh": "照",
+    "pinyin": "zhào",
+    "file": "zhao_0eeb25.mp3",
+    "source": "anki-hsk"
+  },
+  "特别|tèbié": {
+    "zh": "特别",
+    "pinyin": "tèbié",
+    "file": "tebie_c669c3.mp3",
+    "source": "anki-hsk"
+  },
+  "鼻子|bízi": {
+    "zh": "鼻子",
+    "pinyin": "bízi",
+    "file": "bizi_7e732d.mp3",
+    "source": "anki-hsk"
+  },
+  "皮肤|pífū": {
+    "zh": "皮肤",
+    "pinyin": "pífū",
+    "file": "pifu_c66d3e.mp3",
+    "source": "anki-hsk"
+  },
+  "白|bái": {
+    "zh": "白",
+    "pinyin": "bái",
+    "file": "bai_729ec9.mp3",
+    "source": "anki-hsk"
+  },
+  "简单|jiǎndān": {
+    "zh": "简单",
+    "pinyin": "jiǎndān",
+    "file": "jiandan_0f7374.mp3",
+    "source": "anki-hsk"
+  },
+  "深|shēn": {
+    "zh": "深",
+    "pinyin": "shēn",
+    "file": "shen_130bcd.mp3",
+    "source": "anki-hsk"
+  },
+  "裤子|kùzi": {
+    "zh": "裤子",
+    "pinyin": "kùzi",
+    "file": "kuzi_fb2952.mp3",
+    "source": "anki-hsk"
+  },
+  "脚|jiǎo": {
+    "zh": "脚",
+    "pinyin": "jiǎo",
+    "file": "jiao_72eb19.mp3",
+    "source": "anki-hsk"
+  },
+  "一双|yìshuāng": {
+    "zh": "一双",
+    "pinyin": "yìshuāng",
+    "file": "yishuang_bbb132.mp3",
+    "source": "anki-hsk"
+  },
+  "干净|gānjìng": {
+    "zh": "干净",
+    "pinyin": "gānjìng",
+    "file": "ganjing_3e087f.mp3",
+    "source": "anki-hsk"
+  },
+  "帅|shuài": {
+    "zh": "帅",
+    "pinyin": "shuài",
+    "file": "shuai_3e01e5.mp3",
+    "source": "anki-hsk"
+  },
+  "过|guò": {
+    "zh": "过",
+    "pinyin": "guò",
+    "file": "guo_219d95.mp3",
+    "source": "anki-hsk"
+  },
+  "最|zuì": {
+    "zh": "最",
+    "pinyin": "zuì",
+    "file": "zui_e06eb7.mp3",
+    "source": "anki-hsk"
+  },
+  "谢谢|xièxie": {
+    "zh": "谢谢",
+    "pinyin": "xièxie",
+    "file": "xiexie_5e87f6.mp3",
+    "source": "anki-hsk"
+  },
+  "把|bǎ": {
+    "zh": "把",
+    "pinyin": "bǎ",
+    "file": "ba_51365b.mp3",
+    "source": "anki-hsk"
+  },
+  "放|fàng": {
+    "zh": "放",
+    "pinyin": "fàng",
+    "file": "fang_af0d6a.mp3",
+    "source": "anki-hsk"
+  },
+  "说话|shuōhuà": {
+    "zh": "说话",
+    "pinyin": "shuōhuà",
+    "file": "shuohua_176464.mp3",
+    "source": "anki-hsk"
+  },
+  "礼貌|lǐmào": {
+    "zh": "礼貌",
+    "pinyin": "lǐmào",
+    "file": "limao_b05183.mp3",
+    "source": "anki-hsk"
+  },
+  "问|wèn": {
+    "zh": "问",
+    "pinyin": "wèn",
+    "file": "wen_492849.mp3",
+    "source": "anki-hsk"
+  },
+  "美国|Měiguó": {
+    "zh": "美国",
+    "pinyin": "Měiguó",
+    "file": "meiguo_93249a.mp3",
+    "source": "anki-hsk"
+  },
+  "学习|xuéxí": {
+    "zh": "学习",
+    "pinyin": "xuéxí",
+    "file": "xuexi_b599da.mp3",
+    "source": "anki-hsk"
+  },
+  "高兴|gāoxìng": {
+    "zh": "高兴",
+    "pinyin": "gāoxìng",
+    "file": "gaoxing_3a6986.mp3",
+    "source": "anki-hsk"
+  },
+  "开始|kāishǐ": {
+    "zh": "开始",
+    "pinyin": "kāishǐ",
+    "file": "kaishi_c0d1b1.mp3",
+    "source": "anki-hsk"
+  },
+  "为什么|wèishénme": {
+    "zh": "为什么",
+    "pinyin": "wèishénme",
+    "file": "weishenme_04f0ca.mp3",
+    "source": "anki-hsk"
+  },
+  "文化|wénhuà": {
+    "zh": "文化",
+    "pinyin": "wénhuà",
+    "file": "wenhua_af12aa.mp3",
+    "source": "anki-hsk"
+  },
+  "马上|mǎshàng": {
+    "zh": "马上",
+    "pinyin": "mǎshàng",
+    "file": "mashang_7f113b.mp3",
+    "source": "anki-hsk"
+  },
+  "回答|huídá": {
+    "zh": "回答",
+    "pinyin": "huídá",
+    "file": "huida_66ba86.mp3",
+    "source": "anki-hsk"
+  },
+  "饺子|jiǎozi": {
+    "zh": "饺子",
+    "pinyin": "jiǎozi",
+    "file": "jiaozi_449f2e.mp3",
+    "source": "anki-hsk"
+  },
+  "面条|miàntiáo": {
+    "zh": "面条",
+    "pinyin": "miàntiáo",
+    "file": "miantiao_a86544.mp3",
+    "source": "anki-hsk"
+  },
+  "不会|búhuì": {
+    "zh": "不会",
+    "pinyin": "búhuì",
+    "file": "buhui_a85ecb.mp3",
+    "source": "anki-hsk"
+  },
+  "筷子|kuàizi": {
+    "zh": "筷子",
+    "pinyin": "kuàizi",
+    "file": "kuaizi_c0925b.mp3",
+    "source": "anki-hsk"
+  },
+  "没关系|méiguānxi": {
+    "zh": "没关系",
+    "pinyin": "méiguānxi",
+    "file": "meiguanxi_6f3b4d.mp3",
+    "source": "anki-hsk"
+  },
+  "难|nán": {
+    "zh": "难",
+    "pinyin": "nán",
+    "file": "nan_476e3b.mp3",
+    "source": "anki-hsk"
+  },
+  "学|xué": {
+    "zh": "学",
+    "pinyin": "xué",
+    "file": "xue_01bd87.mp3",
+    "source": "anki-hsk"
+  },
+  "多|duō": {
+    "zh": "多",
+    "pinyin": "duō",
+    "file": "duo_12d6c3.mp3",
+    "source": "anki-hsk"
+  },
+  "越来越|yuèláiyuè": {
+    "zh": "越来越",
+    "pinyin": "yuèláiyuè",
+    "file": "yuelaiyue_7e2a32.mp3",
+    "source": "anki-hsk"
+  },
+  "时间|shíjiān": {
+    "zh": "时间",
+    "pinyin": "shíjiān",
+    "file": "shijian_346e15.mp3",
+    "source": "anki-hsk"
+  },
+  "快|kuài": {
+    "zh": "快",
+    "pinyin": "kuài",
+    "file": "kuai_24304e.mp3",
+    "source": "anki-hsk"
+  },
+  "要|yào": {
+    "zh": "要",
+    "pinyin": "yào",
+    "file": "yao_7901d8.mp3",
+    "source": "anki-hsk"
+  },
+  "站|zhàn": {
+    "zh": "站",
+    "pinyin": "zhàn",
+    "file": "zhan_061b1b.mp3",
+    "source": "anki-hsk"
+  },
+  "着急|zháojí": {
+    "zh": "着急",
+    "pinyin": "zháojí",
+    "file": "zhaoji_9767ba.mp3",
+    "source": "anki-hsk"
+  },
+  "当然|dāngrán": {
+    "zh": "当然",
+    "pinyin": "dāngrán",
+    "file": "dangran_4ea344.mp3",
+    "source": "anki-hsk"
+  },
+  "出来|chūlái": {
+    "zh": "出来",
+    "pinyin": "chūlái",
+    "file": "chulai_5cef5d.mp3",
+    "source": "anki-hsk"
+  },
+  "往|wǎng": {
+    "zh": "往",
+    "pinyin": "wǎng",
+    "file": "wang_77b919.mp3",
+    "source": "anki-hsk"
+  },
+  "见面|jiànmiàn": {
+    "zh": "见面",
+    "pinyin": "jiànmiàn",
+    "file": "jianmian_93d1dc.mp3",
+    "source": "anki-hsk"
+  },
+  "些|xiē": {
+    "zh": "些",
+    "pinyin": "xiē",
+    "file": "xie_1764d1.mp3",
+    "source": "anki-hsk"
+  },
+  "8|bā": {
+    "zh": "8",
+    "pinyin": "bā",
+    "file": "ba_bc0ba0.mp3",
+    "source": "edge-tts"
+  },
+  "所以|suǒyǐ": {
+    "zh": "所以",
+    "pinyin": "suǒyǐ",
+    "file": "suoyi_341087.mp3",
+    "source": "edge-tts"
+  },
+  "不用|búyòng": {
+    "zh": "不用",
+    "pinyin": "búyòng",
+    "file": "buyong_100816.mp3",
+    "source": "edge-tts"
+  },
+  "床边|chuángbiān": {
+    "zh": "床边",
+    "pinyin": "chuángbiān",
+    "file": "chuangbian_fb03bf.mp3",
+    "source": "edge-tts"
+  },
+  "跳|tiào": {
+    "zh": "跳",
+    "pinyin": "tiào",
+    "file": "tiao_7db47e.mp3",
+    "source": "edge-tts"
+  },
+  "两声|liǎngshēng": {
+    "zh": "两声",
+    "pinyin": "liǎngshēng",
+    "file": "liangsheng_9fa8c7.mp3",
+    "source": "edge-tts"
+  },
+  "轻轻|qīngqīng": {
+    "zh": "轻轻",
+    "pinyin": "qīngqīng",
+    "file": "qingqing_f8edfd.mp3",
+    "source": "edge-tts"
+  },
+  "睁开|zhēngkāi": {
+    "zh": "睁开",
+    "pinyin": "zhēngkāi",
+    "file": "zhengkai_e6808f.mp3",
+    "source": "edge-tts"
+  },
+  "一会儿|yíhuìr": {
+    "zh": "一会儿",
+    "pinyin": "yíhuìr",
+    "file": "yihuir_9521b4.mp3",
+    "source": "edge-tts"
+  },
+  "枕头|zhěntou": {
+    "zh": "枕头",
+    "pinyin": "zhěntou",
+    "file": "zhentou_c64063.mp3",
+    "source": "edge-tts"
+  },
+  "加|jiā": {
+    "zh": "加",
+    "pinyin": "jiā",
+    "file": "jia_992901.mp3",
+    "source": "edge-tts"
+  },
+  "几声|jǐshēng": {
+    "zh": "几声",
+    "pinyin": "jǐshēng",
+    "file": "jisheng_d42e02.mp3",
+    "source": "edge-tts"
+  },
+  "一些|yìxiē": {
+    "zh": "一些",
+    "pinyin": "yìxiē",
+    "file": "yixie_0a1cf0.mp3",
+    "source": "edge-tts"
+  },
+  "猫粮|māoliáng": {
+    "zh": "猫粮",
+    "pinyin": "māoliáng",
+    "file": "maoliang_ce1695.mp3",
+    "source": "edge-tts"
+  },
+  "阳光|yángguāng": {
+    "zh": "阳光",
+    "pinyin": "yángguāng",
+    "file": "yangguang_f60b1a.mp3",
+    "source": "edge-tts"
+  },
+  "绿色|lǜsè": {
+    "zh": "绿色",
+    "pinyin": "lǜsè",
+    "file": "luse_ed28a6.mp3",
+    "source": "edge-tts"
+  },
+  "出门|chūmén": {
+    "zh": "出门",
+    "pinyin": "chūmén",
+    "file": "chumen_cca0df.mp3",
+    "source": "edge-tts"
+  },
+  "那里|nàlǐ": {
+    "zh": "那里",
+    "pinyin": "nàlǐ",
+    "file": "nali_e343c6.mp3",
+    "source": "edge-tts"
+  },
+  "咖啡店|kāfēidiàn": {
+    "zh": "咖啡店",
+    "pinyin": "kāfēidiàn",
+    "file": "kafeidian_f39092.mp3",
+    "source": "edge-tts"
+  },
+  "好喝|hǎohē": {
+    "zh": "好喝",
+    "pinyin": "hǎohē",
+    "file": "haohe_9192f8.mp3",
+    "source": "edge-tts"
+  },
+  "窗|chuāng": {
+    "zh": "窗",
+    "pinyin": "chuāng",
+    "file": "chuang_6b575a.mp3",
+    "source": "edge-tts"
+  },
+  "边|biān": {
+    "zh": "边",
+    "pinyin": "biān",
+    "file": "bian_9b75f5.mp3",
+    "source": "edge-tts"
+  },
+  "位子|wèizi": {
+    "zh": "位子",
+    "pinyin": "wèizi",
+    "file": "weizi_b7278d.mp3",
+    "source": "edge-tts"
+  },
+  "靠窗|kàochuāng": {
+    "zh": "靠窗",
+    "pinyin": "kàochuāng",
+    "file": "kaochuang_5df13d.mp3",
+    "source": "edge-tts"
+  },
+  "坐下|zuòxià": {
+    "zh": "坐下",
+    "pinyin": "zuòxià",
+    "file": "zuoxia_6160bf.mp3",
+    "source": "edge-tts"
+  },
+  "男人|nánrén": {
+    "zh": "男人",
+    "pinyin": "nánrén",
+    "file": "nanren_702ead.mp3",
+    "source": "edge-tts"
+  },
+  "有人|yǒurén": {
+    "zh": "有人",
+    "pinyin": "yǒurén",
+    "file": "youren_dbeb82.mp3",
+    "source": "edge-tts"
+  },
+  "抬起|táiqǐ": {
+    "zh": "抬起",
+    "pinyin": "táiqǐ",
+    "file": "taiqi_265e98.mp3",
+    "source": "edge-tts"
+  },
+  "头|tóu": {
+    "zh": "头",
+    "pinyin": "tóu",
+    "file": "tou_0a254f.mp3",
+    "source": "edge-tts"
+  },
+  "眼前|yǎnqián": {
+    "zh": "眼前",
+    "pinyin": "yǎnqián",
+    "file": "yanqian_8d3800.mp3",
+    "source": "edge-tts"
+  },
+  "1|yī": {
+    "zh": "1",
+    "pinyin": "yī",
+    "file": "yi_af13fb.mp3",
+    "source": "edge-tts"
+  },
+  "85|bāwǔ": {
+    "zh": "85",
+    "pinyin": "bāwǔ",
+    "file": "bawu_dfc361.mp3",
+    "source": "edge-tts"
+  },
+  "强壮|qiángzhuàng": {
+    "zh": "强壮",
+    "pinyin": "qiángzhuàng",
+    "file": "qiangzhuang_b475ef.mp3",
+    "source": "edge-tts"
+  },
+  "肩膀|jiānbǎng": {
+    "zh": "肩膀",
+    "pinyin": "jiānbǎng",
+    "file": "jianbang_e28584.mp3",
+    "source": "edge-tts"
+  },
+  "宽|kuān": {
+    "zh": "宽",
+    "pinyin": "kuān",
+    "file": "kuan_8fd794.mp3",
+    "source": "edge-tts"
+  },
+  "看起来|kànqǐlai": {
+    "zh": "看起来",
+    "pinyin": "kànqǐlai",
+    "file": "kanqilai_9a247b.mp3",
+    "source": "edge-tts"
+  },
+  "一头|yìtóu": {
+    "zh": "一头",
+    "pinyin": "yìtóu",
+    "file": "yitou_5756ec.mp3",
+    "source": "edge-tts"
+  },
+  "棕色|zōngsè": {
+    "zh": "棕色",
+    "pinyin": "zōngsè",
+    "file": "zongse_4dcaaf.mp3",
+    "source": "edge-tts"
+  },
+  "长|cháng": {
+    "zh": "长",
+    "pinyin": "cháng",
+    "file": "chang_d7d906.mp3",
+    "source": "edge-tts"
+  },
+  "弯|wān": {
+    "zh": "弯",
+    "pinyin": "wān",
+    "file": "wan_532293.mp3",
+    "source": "edge-tts"
+  },
+  "浅|qiǎn": {
+    "zh": "浅",
+    "pinyin": "qiǎn",
+    "file": "qian_4c1595.mp3",
+    "source": "edge-tts"
+  },
+  "明亮|míngliàng": {
+    "zh": "明亮",
+    "pinyin": "míngliàng",
+    "file": "mingliang_443e45.mp3",
+    "source": "edge-tts"
+  },
+  "温暖|wēnnuǎn": {
+    "zh": "温暖",
+    "pinyin": "wēnnuǎn",
+    "file": "wennuan_9ae1f9.mp3",
+    "source": "edge-tts"
+  },
+  "笑容|xiàoróng": {
+    "zh": "笑容",
+    "pinyin": "xiàoróng",
+    "file": "xiaorong_7ef138.mp3",
+    "source": "edge-tts"
+  },
+  "穿着|chuānzhe": {
+    "zh": "穿着",
+    "pinyin": "chuānzhe",
+    "file": "chuanzhe_0ad5f5.mp3",
+    "source": "edge-tts"
+  },
+  "T恤|T-xù": {
+    "zh": "T恤",
+    "pinyin": "T-xù",
+    "file": "txu_ab0b57.mp3",
+    "source": "edge-tts"
+  },
+  "蓝色|lánsè": {
+    "zh": "蓝色",
+    "pinyin": "lánsè",
+    "file": "lanse_cefd11.mp3",
+    "source": "edge-tts"
+  },
+  "外套|wàitào": {
+    "zh": "外套",
+    "pinyin": "wàitào",
+    "file": "waitao_22bf59.mp3",
+    "source": "edge-tts"
+  },
+  "下身|xiàshēn": {
+    "zh": "下身",
+    "pinyin": "xiàshēn",
+    "file": "xiashen_c00f1d.mp3",
+    "source": "edge-tts"
+  },
+  "运动鞋|yùndòngxié": {
+    "zh": "运动鞋",
+    "pinyin": "yùndòngxié",
+    "file": "yundongxie_dfaa58.mp3",
+    "source": "edge-tts"
+  },
+  "说实话|shuōshíhuà": {
+    "zh": "说实话",
+    "pinyin": "shuōshíhuà",
+    "file": "shuoshihua_dbec1f.mp3",
+    "source": "edge-tts"
+  },
+  "好看|hǎokàn": {
+    "zh": "好看",
+    "pinyin": "hǎokàn",
+    "file": "haokan_e5a79a.mp3",
+    "source": "edge-tts"
+  },
+  "男生|nánshēng": {
+    "zh": "男生",
+    "pinyin": "nánshēng",
+    "file": "nansheng_9debc2.mp3",
+    "source": "edge-tts"
+  },
+  "不太|bútài": {
+    "zh": "不太",
+    "pinyin": "bútài",
+    "file": "butai_bb8c61.mp3",
+    "source": "edge-tts"
+  },
+  "好听|hǎotīng": {
+    "zh": "好听",
+    "pinyin": "hǎotīng",
+    "file": "haoting_f302b6.mp3",
+    "source": "edge-tts"
+  },
+  "英语|yīngyǔ": {
+    "zh": "英语",
+    "pinyin": "yīngyǔ",
+    "file": "yingyu_6c16eb.mp3",
+    "source": "edge-tts"
+  },
+  "外国人|wàiguórén": {
+    "zh": "外国人",
+    "pinyin": "wàiguórén",
+    "file": "waiguoren_fcd213.mp3",
+    "source": "edge-tts"
+  },
+  "凯|Kǎi": {
+    "zh": "凯",
+    "pinyin": "Kǎi",
+    "file": "kai_0d00bb.mp3",
+    "source": "edge-tts"
+  },
+  "学好|xuéhǎo": {
+    "zh": "学好",
+    "pinyin": "xuéhǎo",
+    "file": "xuehao_cffd07.mp3",
+    "source": "edge-tts"
+  },
+  "中国菜|Zhōngguócài": {
+    "zh": "中国菜",
+    "pinyin": "Zhōngguócài",
+    "file": "zhongguocai_fe16e1.mp3",
+    "source": "edge-tts"
+  },
+  "太|tài": {
+    "zh": "太",
+    "pinyin": "tài",
+    "file": "tai_23250f.mp3",
+    "source": "edge-tts"
+  },
+  "真的|zhēnde": {
+    "zh": "真的",
+    "pinyin": "zhēnde",
+    "file": "zhende_bc1b77.mp3",
+    "source": "edge-tts"
+  },
+  "教|jiāo": {
+    "zh": "教",
+    "pinyin": "jiāo",
+    "file": "jiao_3ad418.mp3",
+    "source": "edge-tts"
+  },
+  "聊|liáo": {
+    "zh": "聊",
+    "pinyin": "liáo",
+    "file": "liao_edd885.mp3",
+    "source": "edge-tts"
+  },
+  "别着急|biézháojí": {
+    "zh": "别着急",
+    "pinyin": "biézháojí",
+    "file": "biezhaoji_11de4c.mp3",
+    "source": "edge-tts"
+  },
+  "一定|yídìng": {
+    "zh": "一定",
+    "pinyin": "yídìng",
+    "file": "yiding_e17a78.mp3",
+    "source": "edge-tts"
+  },
+  "12|shí'èr": {
+    "zh": "12",
+    "pinyin": "shí'èr",
+    "file": "shier_b70686.mp3",
+    "source": "edge-tts"
+  },
+  "站起来|zhànqǐlai": {
+    "zh": "站起来",
+    "pinyin": "zhànqǐlai",
+    "file": "zhanqilai_965da2.mp3",
+    "source": "edge-tts"
+  },
+  "有点|yǒudiǎn": {
+    "zh": "有点",
+    "pinyin": "yǒudiǎn",
+    "file": "youdian_68e8bc.mp3",
+    "source": "edge-tts"
+  },
+  "下次|xiàcì": {
+    "zh": "下次",
+    "pinyin": "xiàcì",
+    "file": "xiaci_8279f4.mp3",
+    "source": "edge-tts"
+  },
+  "点点头|diǎndiǎntóu": {
+    "zh": "点点头",
+    "pinyin": "diǎndiǎntóu",
+    "file": "diandiantou_8554a1.mp3",
+    "source": "edge-tts"
+  },
+  "微信|Wēixìn": {
+    "zh": "微信",
+    "pinyin": "Wēixìn",
+    "file": "weixin_f1277a.mp3",
+    "source": "edge-tts"
+  },
+  "出|chū": {
+    "zh": "出",
+    "pinyin": "chū",
+    "file": "chu_7fc097.mp3",
+    "source": "edge-tts"
+  },
+  "不错|búcuò": {
+    "zh": "不错",
+    "pinyin": "búcuò",
+    "file": "bucuo_65d5ba.mp3",
+    "source": "edge-tts"
+  },
+  "只是|zhǐshì": {
+    "zh": "只是",
+    "pinyin": "zhǐshì",
+    "file": "zhishi_9a3fd5.mp3",
+    "source": "edge-tts"
+  },
+  "没想到|méixiǎngdào": {
+    "zh": "没想到",
+    "pinyin": "méixiǎngdào",
+    "file": "meixiangdao_1e302e.mp3",
+    "source": "edge-tts"
+  },
+  "而且|érqiě": {
+    "zh": "而且",
+    "pinyin": "érqiě",
+    "file": "erqie_37f282.mp3",
+    "source": "edge-tts"
+  },
+  "这个|zhège": {
+    "zh": "这个",
+    "pinyin": "zhège",
+    "file": "zhege_84e82f.mp3",
+    "source": "edge-tts"
+  },
+  "下|xià": {
+    "zh": "下",
+    "pinyin": "xià",
+    "file": "xia_523404.mp3",
+    "source": "edge-tts"
+  },
+  "一次|yícì": {
+    "zh": "一次",
+    "pinyin": "yícì",
+    "file": "yici_f31fbe.mp3",
+    "source": "edge-tts"
   }
 }
